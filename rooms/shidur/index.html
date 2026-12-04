@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>שידור שבור · דף המורה · חדרי בריחה מנייר</title>
+<meta name="description" content="חדר בריחה מנייר על תקשורת טורית, ביט זוגיות, ייצוג בינארי, ASCII והצפנת הזזה." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik+Spray+Paint&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<style>
+  .back { display:inline-block; margin:1rem 3rem 0; color:#111; font-weight:800; }
+  .hero { min-height:auto; padding-bottom:3rem; }
+  .facts { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.5rem; }
+  .facts span { background:#111; color:#fff; padding:.25rem .8rem; }
+  .facts span:nth-child(2n) { background:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 3rem; }
+  .band { border-bottom:6px solid #111; padding:3rem 0; }
+  .band h2 { font-family:"Suez One"; font-weight:400; font-size:2.4rem; margin:0 0 1.2rem; line-height:1.1; }
+  .band h2 em { font-style:normal; background:var(--yellow); padding:0 .4rem; box-shadow:4px 4px 0 #111; }
+
+  /* print panel */
+  .print { background:var(--pink); }
+  .print h2 { color:#fff; }
+  .print h2 em { color:#111; }
+  .packs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; }
+  .pack { background:var(--paper); border:4px solid #111; padding:1.4rem; box-shadow:8px 8px 0 #111; display:flex; flex-direction:column; }
+  .pack h3 { font-family:"Suez One"; font-weight:400; font-size:1.5rem; margin:0 0 .3rem; }
+  .pack .count { font-family:Karantina; font-size:2rem; line-height:1; color:var(--blue); }
+  .pack p { margin:.5rem 0 1rem; flex:1; }
+  .pbtn { display:block; text-align:center; font-weight:800; font-size:1.15rem; background:var(--yellow); color:#111; border:4px solid #111; padding:.7rem; text-decoration:none; box-shadow:4px 4px 0 #111; }
+  .pbtn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #111; }
+  .pbtn.alt { background:#fff; font-size:.95rem; padding:.4rem; margin-top:.6rem; box-shadow:none; border-width:2px; }
+  .pack ul { margin:.2rem 0 1rem; padding-inline-start:1.2rem; flex:1; }
+  .print .note { color:#fff; margin-top:1.5rem; font-size:1rem; }
+
+  /* flow */
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); border:6px solid #111; }
+  .flow a { color:#111; text-decoration:none; padding:1.2rem; border-inline-start:6px solid #111; display:block; }
+  .flow a:first-child { border-inline-start:0; }
+  .flow a:nth-child(odd) { background:var(--yellow); }
+  .flow b { font-family:"Suez One"; font-weight:400; font-size:3rem; line-height:1; color:var(--pink); mix-blend-mode:multiply; display:block; }
+  .flow strong { display:block; font-family:"Suez One"; font-weight:400; font-size:1.2rem; }
+  .flow small { display:block; margin-top:.3rem; }
+
+  /* stage */
+  .stage-head { display:flex; gap:1.2rem; align-items:center; margin-bottom:1.5rem; }
+  .stage-head .n { font-family:"Suez One"; font-size:5rem; line-height:.9; color:#fff; background:var(--blue); padding:0 1.2rem; transform:rotate(-3deg); box-shadow:6px 6px 0 #111; }
+  .stage-head h2 { margin:0; }
+  .stage-head p { margin:.2rem 0 0; font-weight:800; }
+  .cols { display:grid; grid-template-columns:1.3fr 1fr; gap:2rem; }
+  .card { border:4px solid #111; padding:1.2rem 1.4rem; margin-bottom:1.2rem; background:#fff; }
+  .card h3 { font-family:Karantina; font-size:2rem; line-height:1; margin:0 0 .6rem; }
+  .card.theory { background:#fff; }
+  .card.say { background:#bfe3ff; }
+  .card.gate { background:var(--yellow); }
+  .card.hint { background:#ffe3f3; }
+  .card ul, .card ol { margin:0; padding-inline-start:1.3rem; }
+  .card li { margin-bottom:.35rem; }
+  .card p { margin:0 0 .6rem; }
+
+  /* bit grids on screen */
+  .bits { display:inline-flex; direction:ltr; }
+  .bit { width:22px; height:22px; border:2px solid #111; margin-left:-2px; background:#fff; }
+  .bit:first-child { margin-left:0; }
+  .bit.b1 { background:#111; box-shadow:inset 0 0 0 2px #fff; }
+  .bit.b1.mark { box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 5px var(--pink); }
+  .bit.mark { box-shadow:inset 0 0 0 4px var(--pink); }
+  .bit.par { outline:2px dashed var(--blue); outline-offset:-6px; }
+  .bits.small .bit { width:14px; height:14px; border-width:1.5px; margin-left:-1.5px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; }
+  .sp { font-size:.75em; border:1px solid #111; padding:0 .25rem; }
+  table.key { border-collapse:collapse; width:100%; background:#fff; }
+  table.key th, table.key td { border:3px solid #111; padding:.45rem .6rem; text-align:center; vertical-align:middle; }
+  table.key th { background:#111; color:#fff; font-weight:500; }
+  table.key tr.err td { background:#ffe3f3; }
+  table.key tr.parrow td { background:#e4f3ff; }
+  .bigword { font-family:"Suez One"; font-size:2.2rem; letter-spacing:.3rem; }
+  .answer { background:#111; color:#fff; }
+  .answer h2 em { color:#111; }
+  .answer .card { color:#111; }
+  footer { padding:2rem 3rem 3rem; }
+
+  @media (max-width:900px) {
+    .wrap { padding:0 1.2rem; }
+    .back { margin:1rem 1.2rem 0; }
+    .packs, .cols { grid-template-columns:1fr; }
+    .flow { grid-template-columns:1fr; }
+    .flow a { border-inline-start:0; border-top:6px solid #111; }
+    .flow a:first-child { border-top:0; }
+    .band h2 { font-size:1.9rem; }
+    .stage-head .n { font-size:3.5rem; }
+    table.key { font-size:.85rem; }
+    .bit { width:16px; height:16px; }
+  }
+</style>
+<script src="room.js"></script>
+</head>
+<body>
+<a class="back" href="../../">→ לכל החדרים</a>
+<header class="hero">
+  <div class="blob1"></div><div class="blob2 halftone"></div>
+  <div class="ransom"><span class="r1">שידור</span><span class="r3">שבור</span></div>
+  <p>הכיתה קולטת שידור דיגיטלי: סרט ארוך של אפסים ואחדות. ביט אחד התהפך בדרך, וההודעה מוצפנת. הקבוצות משחזרות אותה כמו שמחשב עושה, שלב אחרי שלב, עד שהן אומרות לכם את ההודעה.</p>
+  <div class="facts"><span>כיתות ט׳ ומעלה</span><span>60 עד 80 דקות</span><span>קבוצות של 3 עד 5</span><span>תקשורת טורית</span><span>ביט זוגיות</span><span>בינארי</span><span>ASCII</span><span>הצפנה</span></div>
+</header>
+
+<div class="strip">דף המורה · כל מה שצריך כדי להכין, להפעיל ולהסביר · דף המורה · כל מה שצריך כדי להכין, להפעיל ולהסביר</div>
+
+<!-- PRINT -->
+<section class="band print" id="print">
+  <div class="wrap">
+    <h2><em>הדפסה</em></h2>
+    <div class="packs">
+      <div class="pack">
+        <span class="count">6 דפים × קבוצה</span>
+        <h3>דפי התלמידים</h3>
+        <p>הסיפור וחמש המשימות: הסבר, דוגמה, מה עושים ורמז לעבודה בקבוצה. כולל לוח הזיכרון וטבלת ה-ASCII. <b>נייר A4 רגיל.</b></p>
+        <a class="pbtn" href="students.html?print" target="_blank">הדפסת דפי התלמידים</a>
+        <a class="pbtn alt" href="students.html" target="_blank">רק להציץ</a>
+      </div>
+      <div class="pack">
+        <span class="count">3 דפים × קבוצה</span>
+        <h3>דפי הבריסטול</h3>
+        <p>סרט השידור בשלושה חלקים, השבלונה, הגלגל הגדול והגלגל הקטן. <b>בריסטול A4, הדפסה לרוחב.</b></p>
+        <a class="pbtn" href="bristol.html?print" target="_blank">הדפסת דפי הבריסטול</a>
+        <a class="pbtn alt" href="bristol.html" target="_blank">רק להציץ</a>
+      </div>
+      <div class="pack">
+        <span class="count">לכל קבוצה</span>
+        <h3>ציוד</h3>
+        <ul><li>מספריים (שניים, אם יש)</li><li>סלוטייפ</li><li>סיכה מתפצלת אחת</li><li>עט ועיפרון, טוש שחור</li><li>מעטפה גדולה לכל הסט</li></ul>
+        <a class="pbtn" href="#answer">לדף הפתרונות</a>
+      </div>
+    </div>
+    <p class="note"><b>חשוב:</b> מדפיסים בגודל 100%, בלי "התאם לדף", כדי שהרצועות ייכנסו בדיוק במשבצות של לוח הזיכרון. שווה להדפיס סט אחד ולעבור עליו לבד לפני השיעור: זה לוקח כ-20 דקות ומראה איפה התלמידים ייתקעו.</p>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="band">
+  <div class="wrap">
+    <h2>המסלול, <em>בחמישה שלבים</em></h2>
+    <div class="flow">
+      <a href="#s1"><b>1</b><strong>מטורי למקבילי</strong><small>סרט של 72 ביטים הופך ל-9 שורות בזיכרון · 10-15 דק׳</small></a>
+      <a href="#s2"><b>2</b><strong>תיקון שגיאה</strong><small>זוגיות בשורות ובעמודות, מהפכים ביט אחד · 15-20 דק׳</small></a>
+      <a href="#s3"><b>3</b><strong>בינארי לעשרוני</strong><small>8 שורות הופכות ל-8 מספרים · 15-20 דק׳</small></a>
+      <a href="#s4"><b>4</b><strong>ASCII</strong><small>מספרים הופכים לג'יבריש. בודקים ונותנים מפתח · 10 דק׳</small></a>
+      <a href="#s5"><b>5</b><strong>פענוח</strong><small>גלגל הזזה, וההודעה נחשפת · 10-15 דק׳</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING -->
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>פתיחה, <em>2 דקות</em></h2>
+      <div class="card say"><h3>מה אומרים לכיתה</h3>
+        <p>"לפני שעה תחנת הקשר שלנו קלטה שידור. הוא הגיע כמו כל שידור דיגיטלי, כסרט ארוך של אפסים ואחדות. יש שלוש בעיות: רעש בקו הפך ביט אחד, ההודעה מוצפנת, ואת המפתח יש רק לי. כל קבוצה מקבלת עותק של השידור. מי שאומרת לי ראשונה את ההודעה המקורית, בורחת."</p>
+      </div>
+    </div>
+    <div>
+      <h2>&nbsp;</h2>
+      <div class="card"><h3>חוקי המשחק</h3>
+        <ul><li>הקבוצות עובדות לפי הסדר של דפי המשימה.</li><li>בכל שלב אפשר לבקש רמז אחד מכם. רמז נוסף עולה דקה של המתנה, אם רוצים תחרות.</li><li>בסוף שלב 4 הקבוצה חייבת לעבור אצלכם כדי לקבל את המפתח.</li><li>בשלבים 2, 3 ו-4 כדאי להסביר לכל הכיתה כשרוב הקבוצות מגיעות. ההסברים מופיעים למטה, בכל שלב.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 1 -->
+<section class="band" id="s1">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">1</span><div><h2>מטורי למקבילי</h2><p>הסרט הארוך הופך לזיכרון מסודר</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>גוזרים את שלושת חלקי הסרט מבריסטול 1, מדביקים אותם קצה לקצה לסרט של 72 ביטים, גוזרים אותו לרצועות של 8 ביטים מהקצה שכתוב עליו "התחלה", ומדביקים את 9 הרצועות לפי הסדר בלוח הזיכרון (דף 2), מכתובת 0 עד כתובת 8.</p>
+        </div>
+        <div class="card theory"><h3>רקע למורה: טורי ומקבילי</h3>
+          <p><b>תקשורת טורית</b> שולחת ביט אחרי ביט בקו אחד. כך עובדים USB (ה-S הוא Serial), כבל רשת, Wi-Fi ובלוטות'. היתרון: מעט חוטים ומרחק ארוך. הקושי: המקלט צריך לדעת איפה מתחילה כל מילה. בתקשורת אמיתית יש לזה ביט התחלה וקצב מוסכם מראש. אצלנו זה הסימון "התחלה" והידיעה שכל מילה היא 8 ביטים.</p>
+          <p><b>זיכרון המחשב עובד במקביל</b>: הוא שומר מילים שלמות, כל אחת בכתובת משלה, ושולף מילה שלמה בבת אחת. רכיב בשם <b>אוגר הזזה</b> (shift register) הופך את הזרם הטורי למילים מקבילות. הקבוצה עושה בדיוק את העבודה שלו, עם מספריים.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר</h3>
+          <ul><li>למה שולחים בטור? כי חוט אחד זול יותר מ-8, ובמרחקים ארוכים קשה לשמור על 8 חוטים מסונכרנים.</li><li>מה קורה אם מתחילים לספור ממקום אחר? כל המילים זזות וכל ההודעה משתבשת. לכן כל פרוטוקול תקשורת מגדיר בדיוק איפה מתחילה מילה.</li><li>"מילה" ו"כתובת" הן מילים אמיתיות מעולם המחשבים.</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר</h3>
+          <p>אין חובה לעצור כאן, כי שלב 2 בודק את עצמו: סידור שגוי יוצר כמה שורות שבורות ולא אחת. אם רוצים לבדוק בעין, שורה 0 צריכה להיראות כך:</p>
+          <div id="row0"></div>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"מאיזה צד מתחיל השידור? חפשו את המילה התחלה."</li><li>"כמה ביטים יש במילה? סמנו בעיפרון כל 8 לפני שגוזרים."</li><li>"72 ביטים לחלק ל-8, כמה רצועות יוצאות?"</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="band" id="s2">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">2</span><div><h2>תיקון שגיאה</h2><p>זוגיות בשורות ובעמודות, וביט אחד מתהפך בחזרה</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>סופרים את המשבצות השחורות בכל אחת מ-9 השורות וב-8 העמודות. שורה אחת ועמודה אחת יוצאות אי זוגיות. הביט בהצטלבות התהפך, והם מתקנים אותו: מדביקים ריבוע לבן או צובעים בשחור.</p>
+        </div>
+        <div class="card theory"><h3>רקע למורה: ביט זוגיות</h3>
+          <p>השולח מוסיף לכל מילה ביט אחד, ובוחר אותו כך שמספר האחדות במילה יהיה <b>זוגי</b> (even parity). המקלט סופר: יצא אי זוגי? משהו התהפך. ביט זוגיות אחד <b>מגלה</b> שגיאה, אבל לא אומר <b>איפה</b> היא. הוא גם לא מגלה שתי שגיאות באותה מילה, כי הן מבטלות זו את זו.</p>
+          <p><b>זוגיות דו ממדית</b> פותרת את זה: מוסיפים גם מילת זוגיות בסוף, שבודקת כל עמודה. שגיאה אחת שוברת שורה אחת ועמודה אחת, וההצטלבות מגלה את המקום המדויק. כשיודעים איפה, מתקנים, כי ביט יכול להיות רק 0 או 1. זה עובד גם אם התהפך ביט זוגיות.</p>
+          <p>זה הרעיון שמאחורי <b>קודים לתיקון שגיאות</b>: זיכרון ECC בשרתים, קוד המינג, ו-QR שאפשר לסרוק גם כשחלק ממנו קרוע. המחיר: שלחנו 72 ביטים כדי להעביר 56 ביטים של מידע.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר</h3>
+          <ul><li>למה דווקא זוגי? זו מוסכמה. אפשר גם אי זוגי, העיקר ששני הצדדים מסכימים.</li><li>מה אם התהפכו שני ביטים? אולי נגלה, אבל לא נדע לתקן. בעולם האמיתי משתמשים בקודים חזקים יותר.</li><li>רעש בקו הוא דבר אמיתי: ברק, מנוע חשמלי, קרינה מהחלל שהופכת ביטים בזיכרון.</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר</h3>
+          <p>הקבוצה מראה את השורה והעמודה עם ה-✗: <b>כתובת <span id="errRow"></span></b>, ו<b>העמודה של הערך <span id="errVal"></span></b> (העמודה ה-<span id="errCol"></span> משמאל). הביט שם היה <span id="errWas"></span> וצריך להפוך ל-<span id="errNow"></span>. אחרי התיקון כל השורות והעמודות זוגיות.</p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"יצאו לכם כמה שורות שבורות? בדקו שהרצועות בסדר הנכון ושכל אחת באורך 8."</li><li>"מצאתם שורה אבל לא עמודה? תספרו גם את השורה האחרונה, מילת הזוגיות."</li><li>"איפה שורה שבורה ועמודה שבורה נפגשות?"</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="band" id="s3">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">3</span><div><h2>מבינארי לעשרוני</h2><p>כל שורה הופכת למספר</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>מניחים את השבלונה (64, 32, 16, 8, 4, 2, 1) מעל כל אחת מ-8 שורות המידע, מחברים את הערכים שמעל המשבצות השחורות וכותבים את המספר בטבלה שבדף 4. את ביט הבדיקה ואת מילת הזוגיות לא מחשבים.</p>
+        </div>
+        <div class="card theory"><h3>רקע למורה: בסיס 2</h3>
+          <p>בבסיס 10 כל ספרה שווה פי 10 מזו שמימינה: אחדות, עשרות, מאות. בבסיס 2 כל ביט שווה <b>פי 2</b>: 1, 2, 4, 8 וכן הלאה. יש רק שתי ספרות, 0 ו-1, ולכן מחשב, שבנוי ממתגים של כבוי ודלוק, מתאים לזה בדיוק.</p>
+          <p>עם 7 ביטים אפשר לכתוב 128 מספרים שונים, מ-0 עד 127. עם 8 ביטים (בייט) 256. כל ביט נוסף מכפיל את מספר האפשרויות. זה גם התשובה לשאלה "למה 1024 ולא 1000?".</p>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר</h3>
+          <ul><li>לכתוב על הלוח 1101 ולבקש מהכיתה לפענח: 8 + 4 + 1 = 13.</li><li>מה המספר הכי גדול ב-7 ביטים? כל השחורים: 127.</li><li>אתגר בונוס: איך כותבים את הגיל שלכם בבינארי?</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר</h3>
+          <p>8 המספרים, לפי הסדר מכתובת 0:</p>
+          <p class="bigword ltr" id="nums" style="font-size:1.5rem;letter-spacing:0"></p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"השבלונה צריכה לשבת בדיוק מעל המשבצות, 64 מעל המשבצת השמאלית."</li><li>"כל אחד לוקח שתי שורות, ומישהו אחר בודק."</li><li>"יצא מספר מעל 127? ספרתם גם את משבצת הבדיקה."</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 4 -->
+<section class="band" id="s4">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">4</span><div><h2>ממספרים לאותיות</h2><p>טבלת ASCII, ג'יבריש, ומפתח</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>מחפשים כל אחד מ-8 המספרים בטבלה שבדף 5 וכותבים את האות שלו. יוצא ג'יבריש, כי ההודעה מוצפנת. הקבוצה מביאה אותו אליכם, ואם הוא נכון, מקבלת את המפתח.</p>
+        </div>
+        <div class="card theory"><h3>רקע למורה: ASCII ועברית</h3>
+          <p><b>ASCII</b> (1963) הוא טבלה של 128 תווים, מ-0 עד 127, כלומר 7 ביטים: אותיות באנגלית, ספרות, סימני פיסוק ו<b>רווח, שהוא 32</b>. אין בו עברית.</p>
+          <p>לעברית נוספו טבלאות של 8 ביטים, כמו <b>Windows-1255</b>, שבה א היא 224 ות היא 250, כלומר בחצי העליון של הבייט. הטבלה בדף התלמידים היא בדיוק הטבלה הזאת <b>בלי הביט העליון</b> (פחות 128), כדי שתיכנס ב-7 ביטים: א = 96 עד ת = 122, כולל אותיות סופיות. היום משתמשים ב-<b>Unicode</b>, שבו יש מקום לכל השפות ולאימוג'ים, ו-א היא U+05D0.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר</h3>
+          <ul><li>מחשב לא יודע מה זו אות. הוא מכיר רק מספרים, והטבלה היא הסכם.</li><li>מה קורה כששני מחשבים משתמשים בטבלאות שונות? ג'יבריש. מי שקיבל פעם מייל בעברית עם סימנים מוזרים ראה את זה.</li><li>שימו לב: ג'יבריש נכון הוא סימן טוב. המחשב עשה הכל נכון, פשוט ההודעה מוצפנת.</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר: נותנים מפתח</h3>
+          <p>הג'יבריש הנכון:</p>
+          <p class="bigword" id="gib"></p>
+          <p id="wrongNote"></p>
+          <p>אם הוא נכון, אומרים: <b>"המפתח הוא <span id="keyNum"></span>."</b> אפשר גם לתת לקבוצה רק עכשיו את בריסטול 2 ו-3 (הגלגלים), במעטפה נפרדת.</p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"החלק העברי בטבלה מתחיל ב-96."</li><li>"32 זה לא טעות. מה כתוב לידו?"</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 5 -->
+<section class="band" id="s5">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">5</span><div><h2>פענוח</h2><p>גלגל הזזה, וההודעה נחשפת</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>גוזרים את שני הגלגלים, מחברים אותם בסיכה המתפצלת, מסובבים את הגלגל הקטן עד שה-א שלו מול המספר <span class="keyN"></span> בגלגל הגדול, ואז מוצאים כל סימן מהג'יבריש בגלגל הגדול וקוראים את מה שמולו בגלגל הקטן.</p>
+        </div>
+        <div class="card theory"><h3>רקע למורה: הצפנת הזזה</h3>
+          <p>יוליוס קיסר הצפין מכתבים לגנרלים שלו בהזזה של 3, ומכאן השם <b>צופן קיסר</b>. בגלגל שלנו יש 23 סימנים, 22 האותיות והרווח, וכל סימן הוזז <span class="keyN"></span> מקומות קדימה. גם הרווח מוצפן, ולכן בג'יבריש לא רואים איפה נגמרת מילה.</p>
+          <p>הצופן הזה חלש: יש רק 22 מפתחות אפשריים, ואפשר לנסות את כולם בכמה דקות. זה נקרא <b>התקפת כוח גס</b>. בהצפנה מודרנית, כמו זו שמגינה על וואטסאפ ועל הבנק, המפתח ארוך כל כך שגם כל המחשבים בעולם לא יספיקו לנסות את כל האפשרויות.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר</h3>
+          <ul><li>מה ההבדל בין תיקון שגיאות להצפנה? תיקון שגיאות מגן מפני <b>רעש</b>, הצפנה מגנה מפני <b>מי שמקשיב</b>. בשידור שלנו היו שניהם, כמו בכל תקשורת אמיתית.</li><li>איך הייתם פורצים את הצופן בלי מפתח? מנסים את כל 22 ההזזות, או מחפשים את האות הנפוצה ביותר.</li><li>למה המפתח עבר בעל פה ולא בשידור? כי מי שקולט את השידור היה קולט גם אותו. זו הבעיה הגדולה של הצפנה: איך מעבירים מפתח.</li></ul>
+        </div>
+        <div class="card gate"><h3>הניצחון</h3>
+          <p>הקבוצה ניגשת ואומרת בקול:</p>
+          <p class="bigword" id="plain"></p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"איפה הא׳ של הגלגל הקטן? החץ הוורוד מסמן אותה."</li><li>"מחפשים את הסימן מהג'יבריש בגלגל הגדול, וקוראים בקטן, לא הפוך."</li><li>"יצא רווח באמצע? מצוין, זה אומר שזו הודעה של שתי מילים."</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANSWER KEY -->
+<section class="band answer" id="answer">
+  <div class="wrap">
+    <h2><em>דף הפתרונות</em></h2>
+    <div class="card" style="overflow-x:auto">
+      <table class="key" id="keyTable"></table>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>השרשרת כולה</h3><div id="chain"></div></div>
+      <div class="card"><h3>הגלגל</h3><p>מפתח <b class="keyN"></b>: ה-א של הגלגל הקטן מול המספר <b class="keyN"></b> בגלגל הגדול, שעליו כתוב <b id="keyLetter"></b>.</p><p>להצפנה מזיזים <span class="keyN"></span> קדימה, לפענוח <span class="keyN"></span> אחורה, מסביב לגלגל של 23 סימנים.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>חדרי בריחה מנייר · <a href="../../" style="color:#111">לכל החדרים</a></p>
+</footer>
+
+<script>
+  const R = window.ROOM;
+  const $ = (id) => document.getElementById(id);
+  const vals = [64, 32, 16, 8, 4, 2, 1];
+  $('row0').innerHTML = bitRow(R.received[0], { parity: true });
+  $('errRow').textContent = R.ERROR.row;
+  $('errVal').textContent = vals[R.ERROR.col];
+  $('errCol').textContent = R.ERROR.col + 1;
+  $('errWas').textContent = R.received[R.ERROR.row][R.ERROR.col] ? 'שחור (1)' : 'לבן (0)';
+  $('errNow').textContent = R.correct[R.ERROR.row][R.ERROR.col] ? 'שחור (1)' : 'לבן (0)';
+  $('nums').textContent = R.codes.join(' · ');
+  $('gib').innerHTML = R.cipher.map(showChar).join(' ');
+  const wrongGib = R.cipher.map((c, i) => (i === R.ERROR.row ? R.wrongChar || '?' : c));
+  $('wrongNote').innerHTML = 'קבוצה שדילגה על תיקון השגיאה תביא <b>' + wrongGib.map(showChar).join(' ') + '</b>: בכתובת ' + R.ERROR.row + ' יצא לה ' + R.wrongCode + ' במקום ' + R.codes[R.ERROR.row] + '. לא נותנים מפתח, מחזירים לשלב 2.';
+  $('keyNum').textContent = R.KEY;
+  document.querySelectorAll('.keyN').forEach((e) => (e.textContent = R.KEY));
+  $('keyLetter').textContent = R.keyLetter;
+  $('plain').innerHTML = [...R.PLAIN].map(showChar).join(' ');
+
+  let t = '<tr><th>כתובת</th><th>מה שהתקבל</th><th>אחרי תיקון</th><th>מספר</th><th>ASCII</th><th>מפוענח</th></tr>';
+  R.received.forEach((w, r) => {
+    const isPar = r === 8, isErr = r === R.ERROR.row;
+    t += '<tr class="' + (isErr ? 'err' : '') + (isPar ? ' parrow' : '') + '"><td>' + r + (isPar ? '<br><small>מילת זוגיות</small>' : '') + '</td>' +
+      '<td>' + bitRow(w, { parity: true, mark: isErr ? R.ERROR.col : -1 }) + '</td>' +
+      '<td>' + bitRow(R.correct[r], { parity: true }) + '</td>' +
+      '<td>' + (isPar ? '-' : R.codes[r]) + '</td>' +
+      '<td>' + (isPar ? '-' : showChar(R.cipher[r])) + '</td>' +
+      '<td>' + (isPar ? '-' : showChar([...R.PLAIN][r])) + '</td></tr>';
+  });
+  $('keyTable').innerHTML = t;
+
+  $('chain').innerHTML =
+    '<p><b>מספרים:</b> <span class="ltr">' + R.codes.join(', ') + '</span></p>' +
+    '<p><b>ג׳יבריש:</b> ' + R.cipher.map(showChar).join(' ') + '</p>' +
+    '<p><b>מפתח:</b> ' + R.KEY + '</p>' +
+    '<p><b>הודעה:</b> ' + [...R.PLAIN].map(showChar).join(' ') + '</p>' +
+    '<p><b>השגיאה:</b> כתובת ' + R.ERROR.row + ', העמודה של ' + vals[R.ERROR.col] + ' (מסומנת בוורוד בטבלה).</p>';
+</script>
+</body>
+</html>

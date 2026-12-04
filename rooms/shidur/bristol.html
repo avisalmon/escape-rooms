@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>שידור שבור · דפי בריסטול לגזירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size:A4 landscape; margin:0; }
+  .sheet-title { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1.2mm solid #111; padding-bottom:2mm; margin-bottom:6mm; }
+  .sheet-title h2 { margin:0; font-size:18pt; }
+  .sheet-title span { font-size:10pt; color:#555; }
+  .seg { margin:0 0 9mm; direction:ltr; width:fit-content; }
+  .seg .lab { display:flex; justify-content:space-between; font-size:10pt; margin-bottom:1.5mm; direction:ltr; }
+  .seg .lab b { font-family:"Suez One"; font-weight:400; background:var(--yellow); padding:0 2mm; border:.4mm solid #111; }
+  .cut { display:inline-block; outline:.4mm dashed #777; outline-offset:2.5mm; }
+  .start { color:var(--pink); font-weight:800; }
+  .stencils { display:flex; gap:20mm; margin-top:4mm; align-items:flex-end; }
+  .stencil { display:flex; direction:ltr; }
+  .stencil span { width:10mm; height:10mm; border:.35mm solid #111; margin-left:-.35mm; display:grid; place-items:center; font-weight:800; font-size:11pt; background:var(--yellow); }
+  .stencil span.par { background:#ddd; font-size:6.5pt; font-weight:500; }
+  .wheel-wrap { display:flex; justify-content:center; align-items:center; gap:12mm; height:180mm; }
+  .wheel-note { max-width:60mm; font-size:10.5pt; }
+  .wheel-note h3 { font-size:15pt; }
+  svg text { font-family:"Suez One", serif; }
+</style>
+<script src="room.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <span><b>שידור שבור · דפי בריסטול</b> &nbsp; <span class="note">3 דפים לרוחב, על בריסטול A4. סט אחד לכל קבוצה. להדפיס בגודל 100% (בלי "התאם לדף").</span></span>
+  <span><a href="index.html">לדף המורה</a> &nbsp; <button onclick="window.print()">הדפסה</button></span>
+</div>
+
+<section class="sheet landscape">
+  <div class="sheet-title"><h2>בריסטול 1 · סרט השידור והשבלונה</h2><span>גוזרים לאורך הקווים המקווקווים</span></div>
+  <div id="segments"></div>
+  <div class="stencils">
+    <div><p style="font-size:10pt;margin-bottom:2mm"><b>השבלונה</b> (למשימה 3) · מניחים מעל כל שורה</p><div class="cut"><div class="stencil" id="st1"></div></div></div>
+    <div><p style="font-size:10pt;margin-bottom:2mm">שבלונה נוספת, לעבודה במקביל</p><div class="cut"><div class="stencil" id="st2"></div></div></div>
+  </div>
+</section>
+
+<section class="sheet landscape">
+  <div class="wheel-wrap">
+    <div class="wheel-note"><h3>בריסטול 2 · הגלגל הגדול</h3><p>גוזרים לאורך העיגול החיצוני. המספרים הקטנים עוזרים לכוון את המפתח.</p><p>את הנקודה שבמרכז מנקבים בזהירות עם קצה העט או המספריים.</p></div>
+    <div id="outer"></div>
+  </div>
+</section>
+
+<section class="sheet landscape">
+  <div class="wheel-wrap">
+    <div id="inner"></div>
+    <div class="wheel-note"><h3>בריסטול 3 · הגלגל הקטן</h3><p>גוזרים לאורך העיגול, מנקבים את המרכז, מניחים מעל הגלגל הגדול ומחברים בסיכה המתפצלת.</p><p>החץ הוורוד מסמן את הא׳ של הגלגל הקטן.</p></div>
+  </div>
+</section>
+
+<script>
+  const R = window.ROOM;
+
+  // Tape segments
+  let pos = 0, html = '';
+  R.SEGMENTS.forEach((len, i) => {
+    const bits = R.stream.slice(pos, pos + len);
+    pos += len;
+    const left = i === 0 ? '<span class="start">▶ התחלה</span>' : '<span>מדביקים לסוף חלק ' + i + ' ◀</span>';
+    const right = i === R.SEGMENTS.length - 1 ? '<span>סוף השידור</span>' : '<span>▶ ממשיך בחלק ' + (i + 2) + '</span>';
+    html += '<div class="seg"><div class="lab">' + left + '<b>חלק ' + (i + 1) + '</b>' + right + '</div><div class="cut">' + bitRow(bits) + '</div></div>';
+  });
+  document.getElementById('segments').innerHTML = html;
+
+  const st = [64, 32, 16, 8, 4, 2, 1].map((v) => '<span>' + v + '</span>').join('') + '<span class="par">בדיקה</span>';
+  document.getElementById('st1').innerHTML = st;
+  document.getElementById('st2').innerHTML = st;
+
+  // Wheels
+  const N = R.WHEEL.length, step = 360 / N;
+  const rad = (deg) => (deg - 90) * Math.PI / 180;
+  const pt = (r, deg) => [r * Math.cos(rad(deg)), r * Math.sin(rad(deg))];
+  const sym = (ch, r, deg, size) => {
+    const [x, y] = pt(r, deg);
+    const label = ch === ' ' ? 'רווח' : ch;
+    const fs = ch === ' ' ? size * 0.42 : size;
+    return '<text x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + deg + ' ' + x.toFixed(2) + ' ' + y.toFixed(2) + ')">' + label + '</text>';
+  };
+  const lines = (r1, r2) => R.WHEEL.map((_, i) => {
+    const d = (i + 0.5) * step, [a, b] = pt(r1, d), [c, e] = pt(r2, d);
+    return '<line x1="' + a.toFixed(2) + '" y1="' + b.toFixed(2) + '" x2="' + c.toFixed(2) + '" y2="' + e.toFixed(2) + '" stroke="#111" stroke-width=".35"/>';
+  }).join('');
+  const band = (r1, r2, colors) => R.WHEEL.map((_, i) => {
+    const a0 = (i - 0.5) * step, a1 = (i + 0.5) * step;
+    const [x0, y0] = pt(r2, a0), [x1, y1] = pt(r2, a1), [x2, y2] = pt(r1, a1), [x3, y3] = pt(r1, a0);
+    return '<path d="M' + x0 + ' ' + y0 + ' A' + r2 + ' ' + r2 + ' 0 0 1 ' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + ' A' + r1 + ' ' + r1 + ' 0 0 0 ' + x3 + ' ' + y3 + 'Z" fill="' + colors[i % colors.length] + '"/>';
+  }).join('');
+
+  const outer =
+    '<svg width="180mm" height="180mm" viewBox="-90 -90 180 180">' +
+    '<circle r="89.5" fill="#fff" stroke="#111" stroke-width=".6" stroke-dasharray="2 1.2"/>' +
+    band(64, 89, ['#ffe800', '#fff6a8']) +
+    '<circle r="64" fill="none" stroke="#111" stroke-width=".35"/>' + lines(64, 89) +
+    R.WHEEL.map((ch, i) => sym(ch, 81, i * step, 9) + (() => { const [x, y] = pt(69, i * step); return '<text x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" font-size="4.2" font-family="Rubik" text-anchor="middle" dominant-baseline="central" transform="rotate(' + (i * step) + ' ' + x.toFixed(2) + ' ' + y.toFixed(2) + ')">' + i + '</text>'; })()).join('') +
+    '<text y="-30" font-size="7" text-anchor="middle" fill="#999">הגלגל הקטן יושב כאן</text>' +
+    '<circle r="1.6" fill="#111"/>' +
+    '</svg>';
+  document.getElementById('outer').innerHTML = outer;
+
+  const inner =
+    '<svg width="128mm" height="128mm" viewBox="-64 -64 128 128">' +
+    '<circle r="62.5" fill="#fff" stroke="#111" stroke-width=".6" stroke-dasharray="2 1.2"/>' +
+    band(42, 62, ['#bfe3ff', '#e4f3ff']) + lines(42, 62) +
+    R.WHEEL.map((ch, i) => sym(ch, 53, i * step, 8.5)).join('') +
+    '<path d="M0 -40 L-3 -33 L3 -33Z" fill="#ff48b0"/>' +
+    '<text y="-14" font-size="6" text-anchor="middle">מסובבים את הא׳</text><text y="-6" font-size="6" text-anchor="middle">מול מספר המפתח</text>' +
+    '<circle r="1.6" fill="#111"/>' +
+    '</svg>';
+  document.getElementById('inner').innerHTML = inner;
+
+  if (location.search.includes('print')) document.fonts.ready.then(() => setTimeout(() => window.print(), 300));
+</script>
+</body>
+</html>

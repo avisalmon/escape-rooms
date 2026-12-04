@@ -22,3 +22,12 @@ Every room is a story, and every room has three parts:
 3. **Cut-and-build sheets (print on A4 bristol).** Sheets the teacher cuts, folds and assembles; these are the puzzles the students physically use (wheels with split pins, windows, folds, tape).
 
 First room (planned): a computer message that was sent, encrypted, and arrived with errors. Topics: communication, encryption, error correction.
+
+## Room 1: שידור שבור (`rooms/shidur/`)
+
+- One data source, `room.js`: message "כל הכבוד", key 7, flipped bit at address 3 in the column worth 2. Every bit, table and the answer key are computed from it, so the three parts always agree.
+- Words are 8 bits: 7 data bits (64 on the left) and an even-parity bit on the right. 8 words plus a column-parity word = 72 bits, printed as tape pieces of 26, 26 and 20.
+- "Hebrew ASCII": Windows-1255 minus 128 (א = 96 to ת = 122, finals included); space = 32.
+- Wheel: 23 symbols (22 letters and the space, the space is encrypted too). Decrypt: inner א opposite outer number = key.
+- Cipher text: צקזלצטמכ. A group that skips the bit fix gets מ instead of ל at address 3.
+- Parts: `index.html` (teacher), `students.html` (6 pages, plain A4 portrait), `bristol.html` (3 pages, A4 bristol landscape). Print at 100%; cells are 10 mm.
