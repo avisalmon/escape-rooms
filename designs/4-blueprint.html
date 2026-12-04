@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>עיצוב 4: שרטוט טכני</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;500;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --bp:#13407a; --line:rgba(255,255,255,.85); --faint:rgba(255,255,255,.12); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:#fff; font-family:Rubik, sans-serif; font-weight:300; font-size:18px; line-height:1.6;
+    background-color:var(--bp);
+    background-image:linear-gradient(var(--faint) 1px, transparent 1px), linear-gradient(90deg, var(--faint) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  }
+  .sheet { max-width:1150px; margin:2rem auto; border:2px solid var(--line); outline:1px solid var(--line); outline-offset:8px; padding:3rem; position:relative; }
+  .hero { display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; }
+  h1 { font-weight:800; font-size:clamp(3rem,7vw,5.8rem); line-height:1.05; margin:0 0 1rem; color:transparent; -webkit-text-stroke:2px #fff; }
+  .lead { max-width:32rem; font-size:1.15rem; }
+  .dim { display:flex; align-items:center; gap:.6rem; font-size:.85rem; letter-spacing:.1em; opacity:.8; margin:1rem 0; }
+  .dim::before, .dim::after { content:""; flex:1; height:1px; background:var(--line); }
+  svg { width:100%; height:auto; }
+  .label { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; opacity:.75; }
+  h2 { font-weight:500; font-size:1.5rem; margin:0 0 1rem; display:flex; gap:.8rem; align-items:baseline; }
+  h2 span { font-weight:800; font-size:2.4rem; color:transparent; -webkit-text-stroke:1.5px #fff; }
+  section { margin-top:3.5rem; border-top:1px dashed var(--line); padding-top:2rem; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+  .steps div { border:1px solid var(--line); padding:1.4rem; margin-inline-start:-1px; }
+  .steps b { font-weight:500; display:block; }
+  .parts { columns:3; column-rule:1px solid var(--faint); list-style:none; padding:0; margin:0; }
+  .parts li { padding:.2rem 0; }
+  .parts li::before { content:attr(data-n); display:inline-block; width:2.2rem; height:2.2rem; line-height:2.1rem; text-align:center; border:1px solid var(--line); border-radius:50%; margin-inline-end:.7rem; font-size:.8rem; }
+  .rooms { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+  .room { border:1px dashed var(--line); padding:1.2rem; aspect-ratio:1; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .room::after { content:""; position:absolute; inset:12px; border:1px solid var(--faint); }
+  .room h3 { font-weight:500; margin:0; font-size:1.3rem; }
+  .titleblock { position:absolute; bottom:-2px; left:-2px; border:2px solid var(--line); display:grid; grid-template-columns:auto auto; font-size:.75rem; background:var(--bp); }
+  .titleblock div { border:1px solid var(--line); padding:.3rem .8rem; }
+  @media (max-width:800px) {
+    .sheet { margin:1rem .6rem; padding:1.5rem 1.2rem 5rem; }
+    .hero, .steps { grid-template-columns:1fr; }
+    .rooms { grid-template-columns:repeat(2,1fr); }
+    .parts { columns:2; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="hero">
+    <div>
+      <p class="label">שרטוט מס׳ ER-001 · מבט על</p>
+      <h1>חדרי בריחה<br />מנייר</h1>
+      <p class="lead">חדר בריחה שלם, בנוי מנייר, בריסטול וציוד משרדי. המורה מדפיס, גוזר ומרכיב לפי השרטוט, וכל קבוצה מקבלת ערכה משלה. בלי מחשבים ובלי חדר מיוחד.</p>
+      <div class="dim">כיתה אחת = חדר בריחה אחד</div>
+    </div>
+    <svg viewBox="0 0 400 400" fill="none" stroke="#fff" stroke-width="1.5">
+      <circle cx="200" cy="200" r="160" />
+      <circle cx="200" cy="200" r="110" stroke-dasharray="4 4" />
+      <circle cx="200" cy="200" r="14" fill="#fff" />
+      <g font-family="Rubik" font-size="22" fill="#fff" stroke="none" text-anchor="middle">
+        <text x="200" y="72">א</text><text x="290" y="110">ב</text><text x="330" y="208">ג</text><text x="290" y="305">ד</text>
+        <text x="200" y="345">ה</text><text x="110" y="305">ו</text><text x="70" y="208">ז</text><text x="110" y="110">ח</text>
+      </g>
+      <line x1="200" y1="200" x2="200" y2="95" stroke-width="3" />
+      <line x1="20" y1="380" x2="380" y2="380" stroke-dasharray="2 6" />
+      <line x1="40" y1="200" x2="40" y2="380" />
+      <text x="200" y="396" font-family="Rubik" font-size="12" fill="#fff" stroke="none" text-anchor="middle">גלגל צופן · בריסטול + סיכה מתפצלת</text>
+    </svg>
+  </div>
+
+  <section>
+    <h2><span>01</span> סדר הרכבה</h2>
+    <div class="steps">
+      <div><b>מדפיסים ומכינים</b>דפי הכנה והוראות: מה גוזרים, מקפלים ומחברים.</div>
+      <div><b>מחלקים לקבוצות</b>לכל קבוצה ערכה עם חידות, רמזים ומנעולי נייר.</div>
+      <div><b>בורחים</b>חידה אחר חידה עד הקוד האחרון.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>02</span> רשימת חלקים</h2>
+    <ul class="parts">
+      <li data-n="1">דפי A4</li><li data-n="2">בריסטול</li><li data-n="3">מספריים</li><li data-n="4">סיכות ושדכן</li><li data-n="5">סלוטייפ</li>
+      <li data-n="6">איזולירבנד</li><li data-n="7">סיכות מתפצלות</li><li data-n="8">מעטפות</li><li data-n="9">טושים</li>
+    </ul>
+  </section>
+
+  <section id="rooms">
+    <h2><span>03</span> חדרים</h2>
+    <div class="rooms">
+      <div class="room"><span class="label">ER-101</span><h3>שם החדר</h3><span class="label">בתכנון</span></div>
+      <div class="room"><span class="label">ER-102</span><h3>שם החדר</h3><span class="label">בתכנון</span></div>
+      <div class="room"><span class="label">ER-103</span><h3>שם החדר</h3><span class="label">בתכנון</span></div>
+      <div class="room"><span class="label">ER-104</span><h3>שם החדר</h3><span class="label">בתכנון</span></div>
+    </div>
+  </section>
+
+  <div class="titleblock"><div>פרויקט</div><div>חדרי בריחה מנייר</div><div>קנה מידה</div><div>1:1 כיתה</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>עיצוב 7: כספת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Iso&family=Heebo:wght@300;500;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --steel:#1b1f24; --steel2:#2a3038; --brass:#c9a227; --brass2:#f0d27a; --text:#e7e2d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0f1215; color:var(--text); font-family:Heebo, sans-serif; font-weight:300; font-size:18px; line-height:1.6; }
+  .door {
+    max-width:1150px; margin:2rem auto; padding:3rem; border-radius:24px; position:relative;
+    background:linear-gradient(145deg, var(--steel2), var(--steel)); box-shadow:inset 0 0 0 3px #3a424c, inset 0 0 0 14px var(--steel), inset 0 0 0 16px #3a424c, 0 30px 70px rgba(0,0,0,.7);
+  }
+  .bolt { position:absolute; width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #8a939c, #3a424c); }
+  .hero { display:grid; grid-template-columns:1fr 380px; gap:3rem; align-items:center; padding:1rem 1rem 2rem; }
+  h1 { font-family:"Rubik Iso"; font-weight:400; font-size:clamp(3rem,7vw,5.6rem); line-height:1; margin:0 0 1rem; color:var(--brass2); }
+  .lead { color:#b9b3a6; max-width:32rem; font-size:1.15rem; }
+  .dial { position:relative; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle, #2f353d 0 38%, #22272d 39% 60%, #14171b 61%); box-shadow:0 0 0 10px #3a424c, 0 0 0 14px #11141a, 0 20px 40px rgba(0,0,0,.6); }
+  .ticks { position:absolute; inset:0; animation:spin 18s linear infinite; }
+  .ticks i { position:absolute; top:6px; left:50%; width:2px; height:18px; background:var(--brass); transform-origin:50% 174px; }
+  .ticks i:nth-child(5n+1) { height:30px; width:3px; background:var(--brass2); }
+  .knob { position:absolute; inset:110px; border-radius:50%; background:radial-gradient(circle at 35% 30%, var(--brass2), var(--brass) 55%, #7a5f12); box-shadow:0 8px 18px rgba(0,0,0,.6); }
+  .marker { position:absolute; top:-18px; left:50%; margin-left:-10px; border:10px solid transparent; border-top:16px solid #e53935; }
+  @keyframes spin { 0%{transform:rotate(0)} 30%{transform:rotate(140deg)} 55%{transform:rotate(60deg)} 80%{transform:rotate(250deg)} 100%{transform:rotate(360deg)} }
+  @media (prefers-reduced-motion:reduce) { .ticks { animation:none; } }
+  .code { display:flex; gap:.6rem; margin:1.5rem 0; direction:ltr; justify-content:flex-end; }
+  .code span { width:54px; height:70px; display:grid; place-items:center; background:#0b0d10; border:2px solid #3a424c; border-radius:8px; font-weight:800; font-size:2.2rem; color:var(--brass2); box-shadow:inset 0 6px 10px rgba(0,0,0,.7); }
+  h2 { font-weight:800; font-size:1.2rem; letter-spacing:.2em; color:var(--brass); margin:0 0 1.2rem; }
+  section { margin-top:2.5rem; padding:2rem; border-radius:14px; background:rgba(0,0,0,.25); box-shadow:inset 0 2px 8px rgba(0,0,0,.6); }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .steps b { font-family:"Rubik Iso"; font-size:3rem; color:var(--brass2); font-weight:400; display:block; line-height:1; }
+  .steps strong { font-weight:500; color:#fff; display:block; }
+  .supplies { display:flex; flex-wrap:wrap; gap:.7rem; }
+  .supplies span { border:1px solid #4a535e; border-radius:6px; padding:.3rem .9rem; background:#191d22; }
+  .boxes { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+  .box { border-radius:10px; padding:1.3rem; aspect-ratio:1; display:flex; flex-direction:column; justify-content:space-between;
+    background:linear-gradient(145deg, #2c323a, #1a1e23); box-shadow:inset 0 0 0 2px #3a424c, 0 10px 20px rgba(0,0,0,.5); position:relative; }
+  .box::before { content:""; position:absolute; top:50%; left:1.2rem; width:44px; height:44px; margin-top:-22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, var(--brass2), var(--brass) 60%, #7a5f12); }
+  .box h3 { margin:0; font-weight:500; font-size:1.25rem; color:#fff; }
+  .box small { color:var(--brass); letter-spacing:.15em; }
+  @media (max-width:850px) {
+    .door { margin:.8rem; padding:1.5rem 1.1rem; }
+    .hero { grid-template-columns:1fr; justify-items:center; text-align:center; }
+    .dial { width:260px; height:260px; } .knob { inset:80px; } .ticks i { transform-origin:50% 124px; }
+    .code { justify-content:center; }
+    .steps { grid-template-columns:1fr; } .boxes { grid-template-columns:repeat(2,1fr); gap:.8rem; }
+    section { padding:1.3rem 1rem; }
+    .box { aspect-ratio:auto; min-height:140px; padding:1rem; }
+    .box::before { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="door">
+  <span class="bolt" style="top:24px;right:24px"></span><span class="bolt" style="top:24px;left:24px"></span>
+  <span class="bolt" style="bottom:24px;right:24px"></span><span class="bolt" style="bottom:24px;left:24px"></span>
+  <div class="hero">
+    <div>
+      <h1>חדרי בריחה מנייר</h1>
+      <p class="lead">הכיתה ננעלת. הדרך החוצה עוברת דרך חידות מנייר, גלגלי צופן מבריסטול ומעטפות סגורות. בלי מחשבים ובלי חדר מיוחד, רק מורה שמכין וקבוצות שפותרות.</p>
+      <div class="code"><span>?</span><span>?</span><span>?</span><span>?</span></div>
+    </div>
+    <div class="dial" aria-hidden="true">
+      <div class="marker"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="knob"></div>
+    </div>
+  </div>
+
+  <section><h2>שלושה שלבים לפתיחה</h2>
+    <div class="steps">
+      <div><b>1</b><strong>מדפיסים ומכינים</strong>דפי הכנה והוראות: מה לגזור, לקפל ולחבר.</div>
+      <div><b>2</b><strong>מחלקים לקבוצות</strong>לכל קבוצה ערכה עם חידות, רמזים ומנעולי נייר.</div>
+      <div><b>3</b><strong>בורחים</strong>חידה אחר חידה עד הקוד האחרון.</div>
+    </div>
+  </section>
+
+  <section><h2>מה צריך</h2>
+    <div class="supplies"><span>דפי A4</span><span>בריסטול</span><span>מספריים</span><span>סיכות ושדכן</span><span>סלוטייפ</span><span>איזולירבנד</span><span>סיכות מתפצלות</span><span>מעטפות</span><span>טושים</span></div>
+  </section>
+
+  <section id="rooms"><h2>הכספות</h2>
+    <div class="boxes">
+      <div class="box"><small>כספת 1</small><h3>שם החדר</h3><small>נעולה · בתכנון</small></div>
+      <div class="box"><small>כספת 2</small><h3>שם החדר</h3><small>נעולה · בתכנון</small></div>
+      <div class="box"><small>כספת 3</small><h3>שם החדר</h3><small>נעולה · בתכנון</small></div>
+      <div class="box"><small>כספת 4</small><h3>שם החדר</h3><small>נעולה · בתכנון</small></div>
+    </div>
+  </section>
+</div>
+<script>
+  const t = document.getElementById('ticks');
+  for (let i = 0; i < 60; i++) { const el = document.createElement('i'); el.style.transform = `rotate(${i * 6}deg)`; t.appendChild(el); }
+</script>
+</body>
+</html>

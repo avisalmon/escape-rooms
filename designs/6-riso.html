@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>עיצוב 6: פוסטר ריזוגרף</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik+Spray+Paint&family=Rubik:wght@500;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --pink:#ff48b0; --blue:#0078bf; --yellow:#ffe800; --paper:#f6f2ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:#111; font-family:Rubik, sans-serif; font-weight:500; font-size:18px; line-height:1.5; overflow-x:hidden; }
+  .halftone { background-image:radial-gradient(var(--pink) 30%, transparent 32%); background-size:12px 12px; }
+  .hero { position:relative; min-height:620px; padding:3rem 3rem 2rem; overflow:hidden; border-bottom:6px solid #111; }
+  .blob1 { position:absolute; width:520px; height:520px; border-radius:50%; background:var(--blue); mix-blend-mode:multiply; top:-120px; left:-80px; opacity:.9; }
+  .blob2 { position:absolute; width:420px; height:420px; border-radius:50%; top:140px; left:240px; mix-blend-mode:multiply; }
+  .ransom { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:.4rem; max-width:760px; }
+  .ransom span { display:inline-block; padding:.1rem .6rem; font-size:clamp(2.6rem,7vw,5.4rem); line-height:1.1; box-shadow:4px 4px 0 #111; }
+  .r1 { font-family:"Suez One"; background:var(--yellow); transform:rotate(-3deg); }
+  .r2 { font-family:"Rubik Spray Paint"; background:#111; color:var(--paper); transform:rotate(2deg); }
+  .r3 { font-family:Karantina; background:var(--pink); color:#fff; transform:rotate(-1deg); font-size:clamp(3.4rem,9vw,7rem)!important; }
+  .r4 { font-family:Rubik; font-weight:800; background:#fff; transform:rotate(4deg); border:3px solid #111; }
+  .r5 { font-family:"Suez One"; background:var(--blue); color:#fff; transform:rotate(-2deg); }
+  .hero p { position:relative; z-index:2; max-width:30rem; background:var(--paper); padding:1rem 1.2rem; border:3px solid #111; margin-top:2.5rem; font-size:1.15rem; }
+  .strip { background:var(--yellow); border-bottom:6px solid #111; white-space:nowrap; overflow:hidden; font-family:Karantina; font-size:2.6rem; padding:.2rem 0; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:6px solid #111; }
+  .grid3 > div { padding:2.2rem 2rem; border-inline-start:6px solid #111; }
+  .grid3 > div:first-child { border-inline-start:0; }
+  .grid3 b { font-family:"Suez One"; font-size:5rem; line-height:.9; color:var(--pink); mix-blend-mode:multiply; display:block; }
+  .grid3 h3 { font-family:"Suez One"; font-size:1.7rem; margin:0; }
+  .supplies { padding:2.5rem 3rem; border-bottom:6px solid #111; display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; }
+  .supplies h2 { font-family:Karantina; font-size:3.4rem; margin:0 0 0 1rem; line-height:1; }
+  .supplies span { border:3px solid #111; padding:.3rem .9rem; border-radius:999px; background:#fff; }
+  .supplies span:nth-child(3n) { background:var(--yellow); } .supplies span:nth-child(3n+1) { background:#bfe3ff; }
+  .rooms { display:grid; grid-template-columns:repeat(4,1fr); }
+  .room { aspect-ratio:3/4; border-inline-start:6px solid #111; position:relative; overflow:hidden; padding:1.4rem; display:flex; flex-direction:column; justify-content:flex-end; }
+  .room:first-child { border-inline-start:0; }
+  .room .num { position:absolute; top:-.5rem; right:.6rem; font-family:"Suez One"; font-size:10rem; line-height:1; color:var(--blue); mix-blend-mode:multiply; opacity:.85; }
+  .room h3 { font-family:"Suez One"; font-size:1.6rem; margin:0; position:relative; background:var(--paper); display:inline-block; padding:0 .4rem; }
+  .room small { position:relative; background:#111; color:#fff; padding:.1rem .5rem; align-self:flex-start; }
+  @media (max-width:800px) {
+    .hero { padding:2rem 1.2rem; min-height:auto; }
+    .blob1 { width:300px; height:300px; } .blob2 { width:240px; height:240px; left:80px; }
+    .grid3 { grid-template-columns:1fr; } .grid3 > div { border-inline-start:0; border-top:6px solid #111; }
+    .rooms { grid-template-columns:repeat(2,1fr); }
+    .room:nth-child(3) { border-inline-start:0; } .room:nth-child(n+3) { border-top:6px solid #111; }
+    .supplies { padding:2rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="blob1"></div><div class="blob2 halftone"></div>
+    <div class="ransom"><span class="r1">חדרי</span><span class="r2">בריחה</span><span class="r3">מנייר</span><span class="r4">לכל</span><span class="r5">כיתה</span></div>
+    <p>בלי מחשבים. בלי חדר מיוחד. בלי תקציב. נייר, בריסטול, מספריים וסיכות, ומורה אחד שמכין. כל קבוצה מקבלת מעטפה, והכיתה הופכת לחדר בריחה.</p>
+  </header>
+  <div class="strip">גוזרים · מקפלים · מצמידים · פותרים · בורחים · גוזרים · מקפלים · מצמידים · פותרים · בורחים</div>
+  <section class="grid3">
+    <div><b>1</b><h3>מדפיסים ומכינים</h3><p>דפי הכנה והוראות: מה לגזור, לקפל ולחבר.</p></div>
+    <div><b>2</b><h3>מחלקים לקבוצות</h3><p>לכל קבוצה ערכה עם חידות, רמזים ומנעולי נייר.</p></div>
+    <div><b>3</b><h3>בורחים</h3><p>חידה אחר חידה עד הקוד האחרון.</p></div>
+  </section>
+  <section class="supplies"><h2>מה צריך?</h2><span>דפי A4</span><span>בריסטול</span><span>מספריים</span><span>סיכות ושדכן</span><span>סלוטייפ</span><span>איזולירבנד</span><span>סיכות מתפצלות</span><span>מעטפות</span><span>טושים</span></section>
+  <section class="rooms" id="rooms">
+    <div class="room"><span class="num">1</span><small>בתכנון</small><h3>שם החדר</h3></div>
+    <div class="room halftone"><span class="num">2</span><small>בתכנון</small><h3>שם החדר</h3></div>
+    <div class="room" style="background:var(--yellow)"><span class="num">3</span><small>בתכנון</small><h3>שם החדר</h3></div>
+    <div class="room"><span class="num">4</span><small>בתכנון</small><h3>שם החדר</h3></div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>עיצוב 5: מפת אוצר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root { --parch:#ecdcb4; --ink:#3b2412; --red:#8e1b12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#2c1d12; font-family:"Bona Nova", serif; color:var(--ink); font-size:19px; line-height:1.6; padding:2rem 1rem; }
+  .map {
+    position:relative; max-width:1150px; margin:0 auto; padding:3.5rem 4rem 4rem;
+    background:radial-gradient(ellipse at center, #f3e6c4 0%, var(--parch) 55%, #c9a86a 100%);
+    clip-path:polygon(1% 2%,8% 0,22% 1.5%,40% 0,58% 1.8%,77% .3%,92% 1.6%,100% 0,99% 20%,100% 45%,98.5% 70%,100% 99%,85% 98%,63% 100%,44% 98.4%,23% 100%,6% 98.6%,0 100%,1.4% 75%,0 50%,1.2% 25%);
+  }
+  header { text-align:center; }
+  .amatic { font-family:"Amatic SC"; }
+  header p.amatic { font-size:2rem; margin:0; color:var(--red); }
+  h1 { font-size:clamp(3rem,7vw,5.5rem); margin:0; line-height:1; font-weight:700; }
+  .lead { max-width:38rem; margin:1rem auto 0; font-size:1.15rem; }
+  .compass { position:absolute; top:2rem; left:2.5rem; width:130px; opacity:.85; }
+  .trail { position:relative; margin-top:3rem; }
+  .trail svg.path { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .stops { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; padding:2rem 0; }
+  .stop { text-align:center; }
+  .stop:nth-child(2) { margin-top:5rem; } .stop:nth-child(4) { margin-top:4rem; } .stop:nth-child(3) { margin-top:-1rem; }
+  .x { font-family:"Amatic SC"; font-size:5rem; line-height:.8; color:var(--red); }
+  .stop h3 { margin:.2rem 0 0; font-size:1.4rem; }
+  .stop small { font-family:"Amatic SC"; font-size:1.5rem; }
+  .legend { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:3rem; }
+  .box { border:2px solid var(--ink); padding:1.4rem 1.6rem; position:relative; }
+  .box::before { content:""; position:absolute; inset:5px; border:1px solid var(--ink); pointer-events:none; }
+  .box h2 { font-family:"Amatic SC"; font-size:2.4rem; margin:0 0 .4rem; line-height:1; }
+  .box ol { margin:0; padding-inline-start:1.3rem; }
+  .box ul { margin:0; padding:0; list-style:none; columns:2; }
+  .box ul li::before { content:"✕ "; color:var(--red); }
+  @media (max-width:800px) {
+    .map { padding:3rem 1.4rem 3rem; }
+    .compass { width:70px; top:1rem; left:1rem; }
+    .stops { grid-template-columns:repeat(2,1fr); }
+    .stop:nth-child(n) { margin-top:0; }
+    .legend { grid-template-columns:1fr; }
+    .trail svg.path { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="map">
+  <svg class="compass" viewBox="0 0 100 100" fill="none" stroke="#3b2412" stroke-width="1.5">
+    <circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="36" stroke-dasharray="2 3" />
+    <path d="M50 8 L57 50 L50 92 L43 50Z" fill="#3b2412" /><path d="M8 50 L50 43 L92 50 L50 57Z" />
+    <text x="50" y="6" font-size="9" text-anchor="middle" fill="#3b2412" stroke="none">צ</text>
+  </svg>
+  <header>
+    <p class="amatic">מסע לכל כיתה</p>
+    <h1>חדרי בריחה מנייר</h1>
+    <p class="lead">בלי מחשבים ובלי חדר מיוחד. נייר, בריסטול וציוד משרדי, ומפה שמובילה את הקבוצות מחידה לחידה עד האוצר.</p>
+  </header>
+
+  <div class="trail" id="rooms">
+    <svg class="path" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M900 60 C780 250 640 40 520 200 S260 40 120 220" stroke="#8e1b12" stroke-width="3" stroke-dasharray="10 10" fill="none" /></svg>
+    <div class="stops">
+      <div class="stop"><div class="x">✕</div><h3>שם החדר</h3><small>חדר 1 · בתכנון</small></div>
+      <div class="stop"><div class="x">✕</div><h3>שם החדר</h3><small>חדר 2 · בתכנון</small></div>
+      <div class="stop"><div class="x">✕</div><h3>שם החדר</h3><small>חדר 3 · בתכנון</small></div>
+      <div class="stop"><div class="x">✕</div><h3>שם החדר</h3><small>חדר 4 · בתכנון</small></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="box"><h2>הוראות המסע</h2><ol><li>מדפיסים, גוזרים ומרכיבים.</li><li>מחלקים ערכה לכל קבוצה.</li><li>פותרים חידה אחר חידה עד הקוד האחרון.</li></ol></div>
+    <div class="box"><h2>ציוד למסע</h2><ul><li>דפי A4</li><li>בריסטול</li><li>מספריים</li><li>סיכות ושדכן</li><li>סלוטייפ</li><li>איזולירבנד</li><li>סיכות מתפצלות</li><li>מעטפות</li><li>טושים</li></ul></div>
+  </div>
+</div>
+</body>
+</html>

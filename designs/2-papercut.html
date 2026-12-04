@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>עיצוב 2: נייר חתוך בשכבות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --l1:#1f3b4d; --l2:#2c5d63; --l3:#3f8f7f; --l4:#f2b134; --l5:#ef6f3c; --cream:#fbf3e4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Rubik, sans-serif; font-size:19px; line-height:1.6; color:var(--l1); background:var(--cream); }
+  .scene { position:relative; height:640px; overflow:hidden; background:var(--l1); }
+  .layer { position:absolute; inset:auto 0 0 0; filter:drop-shadow(0 -10px 14px rgba(0,0,0,.35)); }
+  .layer svg { display:block; width:100%; height:100%; }
+  .title { position:absolute; inset:0; display:grid; place-items:center; text-align:center; z-index:9; padding-bottom:180px; }
+  .title h1 { font-family:"Secular One"; color:var(--cream); font-size:clamp(3rem,8vw,6.5rem); line-height:.95; margin:0; text-shadow:0 6px 0 rgba(0,0,0,.25); }
+  .title p { color:#cfe3dc; font-size:1.25rem; margin:.8rem 0 0; }
+  .keyhole { width:90px; height:130px; margin:0 auto 1.4rem; position:relative; }
+  .keyhole::before { content:""; position:absolute; top:0; left:15px; width:60px; height:60px; border-radius:50%; background:var(--l4); box-shadow:0 0 0 14px var(--l5); }
+  .keyhole::after { content:""; position:absolute; top:42px; left:28px; width:34px; height:80px; background:var(--l4); clip-path:polygon(25% 0,75% 0,100% 100%,0 100%); }
+  .wrap { width:min(1100px,100% - 2.5rem); margin-inline:auto; }
+  section { padding:4.5rem 0 0; }
+  h2 { font-family:"Secular One"; font-size:2.4rem; margin:0 0 1.5rem; }
+  .lead { font-size:1.3rem; max-width:44rem; margin:0 auto; text-align:center; padding-top:3.5rem; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+  .step { position:relative; padding:2.5rem 2rem 2.2rem; color:var(--cream); }
+  .step:nth-child(1){ background:var(--l2); clip-path:polygon(0 4%,100% 0,100% 100%,0 96%); }
+  .step:nth-child(2){ background:var(--l3); clip-path:polygon(0 0,100% 6%,100% 94%,0 100%); }
+  .step:nth-child(3){ background:var(--l5); clip-path:polygon(0 6%,100% 0,100% 100%,0 92%); }
+  .step b { font-family:"Secular One"; font-size:4rem; line-height:1; opacity:.35; display:block; }
+  .step h3 { font-family:"Secular One"; font-size:1.6rem; margin:.2rem 0 .4rem; }
+  .supplies { display:flex; flex-wrap:wrap; gap:1rem; list-style:none; padding:0; }
+  .supplies li { padding:.7rem 1.3rem; background:#fff; box-shadow:4px 4px 0 var(--l4); clip-path:polygon(2% 0,100% 3%,98% 100%,0 96%); font-weight:500; }
+  .rooms { display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; padding-bottom:5rem; }
+  .room { position:relative; aspect-ratio:3/4; display:flex; flex-direction:column; justify-content:flex-end; padding:1.4rem; color:var(--cream); overflow:hidden; border-radius:6px; }
+  .room .bg { position:absolute; inset:0; }
+  .room .bg i { position:absolute; inset-inline:-10%; border-radius:50% 50% 0 0; box-shadow:0 -6px 12px rgba(0,0,0,.3); }
+  .room > * { position:relative; }
+  .room h3 { font-family:"Secular One"; font-size:1.5rem; margin:0; }
+  .room span { font-size:.9rem; opacity:.85; }
+  @media (max-width:800px) {
+    .steps { grid-template-columns:1fr; }
+    .rooms { grid-template-columns:repeat(2,1fr); }
+    .scene { height:520px; }
+  }
+</style>
+</head>
+<body>
+  <header class="scene">
+    <div class="layer" style="height:78%"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path fill="#2c5d63" d="M0 120 Q150 40 300 110 T600 90 T900 120 T1200 70 V400 H0Z"/></svg></div>
+    <div class="layer" style="height:58%"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path fill="#3f8f7f" d="M0 160 Q200 60 380 150 T760 130 T1200 150 V400 H0Z"/></svg></div>
+    <div class="layer" style="height:38%"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path fill="#f2b134" d="M0 180 Q260 80 520 170 T1000 150 T1200 170 V400 H0Z"/></svg></div>
+    <div class="layer" style="height:20%"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path fill="#fbf3e4" d="M0 200 Q300 90 600 190 T1200 170 V400 H0Z"/></svg></div>
+    <div class="title"><div><div class="keyhole"></div><h1>חדרי בריחה<br />מנייר</h1><p>לכל כיתה. בלי מחשבים, בלי חדר, בלי תקציב.</p></div></div>
+  </header>
+
+  <p class="lead wrap">כל חדר בריחה כאן בנוי מנייר, בריסטול וציוד משרדי. המורה מדפיס, גוזר ומרכיב, מחלק ערכה לכל קבוצה, והכיתה כולה הופכת לחדר בריחה.</p>
+
+  <section class="wrap">
+    <h2>איך זה עובד</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>מדפיסים ומכינים</h3><p>דפי הכנה והוראות הרכבה: מה לגזור, לקפל ולחבר.</p></div>
+      <div class="step"><b>2</b><h3>מחלקים לקבוצות</h3><p>לכל קבוצה ערכה עם חידות, רמזים ומנעולי נייר.</p></div>
+      <div class="step"><b>3</b><h3>בורחים</h3><p>חידה אחר חידה עד הקוד האחרון.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>מה צריך</h2>
+    <ul class="supplies"><li>דפי A4</li><li>בריסטול</li><li>מספריים</li><li>סיכות ושדכן</li><li>סלוטייפ</li><li>איזולירבנד</li><li>סיכות מתפצלות</li><li>מעטפות</li><li>טושים</li></ul>
+  </section>
+
+  <section class="wrap">
+    <h2>החדרים</h2>
+    <div class="rooms">
+      <div class="room" style="background:#1f3b4d"><div class="bg"><i style="top:45%;height:80%;background:#2c5d63"></i><i style="top:65%;height:60%;background:#3f8f7f"></i></div><span>חדר 1 · בתכנון</span><h3>שם החדר</h3></div>
+      <div class="room" style="background:#ef6f3c"><div class="bg"><i style="top:40%;height:80%;background:#f2b134"></i><i style="top:68%;height:60%;background:#fbf3e4"></i></div><span style="color:#1f3b4d">חדר 2 · בתכנון</span><h3 style="color:#1f3b4d">שם החדר</h3></div>
+      <div class="room" style="background:#2c5d63"><div class="bg"><i style="top:50%;height:80%;background:#3f8f7f"></i><i style="top:70%;height:60%;background:#f2b134"></i></div><span>חדר 3 · בתכנון</span><h3>שם החדר</h3></div>
+      <div class="room" style="background:#3f8f7f"><div class="bg"><i style="top:42%;height:80%;background:#ef6f3c"></i><i style="top:66%;height:60%;background:#1f3b4d"></i></div><span>חדר 4 · בתכנון</span><h3>שם החדר</h3></div>
+    </div>
+  </section>
+</body>
+</html>

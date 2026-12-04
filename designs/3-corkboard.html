@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>עיצוב 3: לוח חקירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Karantina:wght@400;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; font-family:Heebo, sans-serif; font-size:18px; line-height:1.5; color:#222;
+    background-color:#b98a57;
+    background-image:
+      radial-gradient(#9c6f3f 1.2px, transparent 1.6px), radial-gradient(#cfa06c 1px, transparent 1.4px), radial-gradient(#a57846 1.5px, transparent 2px);
+    background-size:13px 13px, 17px 17px, 23px 23px; background-position:0 0, 5px 8px, 11px 3px;
+    border:22px solid #6b4a2b; min-height:100vh;
+  }
+  .board { position:relative; max-width:1200px; margin:0 auto; padding:3rem 2rem 5rem; }
+  svg.strings { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  .note, .polaroid { z-index:1; }
+  .pin { position:absolute; top:-10px; left:50%; width:22px; height:22px; margin-left:-11px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #ff8a80, #c62828 60%); box-shadow:2px 4px 4px rgba(0,0,0,.4); z-index:3; }
+  .note { position:relative; background:#fff; padding:1.4rem 1.4rem 1.2rem; box-shadow:3px 8px 14px rgba(0,0,0,.35); }
+  .hero { display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; align-items:start; }
+  .headline { background:#f5f1e6; transform:rotate(-1.5deg); padding:2rem 2.2rem; }
+  .headline small { font-family:Karantina; font-size:1.6rem; color:#c62828; letter-spacing:.05em; }
+  .headline h1 { font-family:Karantina; font-weight:700; font-size:clamp(3.5rem,8vw,6.5rem); line-height:.85; margin:.3rem 0 .8rem; }
+  .sticky { background:#fff176; font-family:"Amatic SC"; font-size:1.9rem; line-height:1.15; transform:rotate(3deg); width:300px; justify-self:center; margin-top:2rem; }
+  .polaroids { display:grid; grid-template-columns:repeat(4,1fr); gap:2.2rem; margin-top:4rem; }
+  .polaroid { position:relative; background:#fff; padding:.8rem .8rem 1.2rem; box-shadow:3px 8px 14px rgba(0,0,0,.35); text-align:center; }
+  .polaroid .ph { aspect-ratio:1; background:#2b2b2b repeating-linear-gradient(45deg, #333 0 10px, #2b2b2b 10px 20px); display:grid; place-items:center; color:#888; font-family:Karantina; font-size:4rem; }
+  .polaroid p { font-family:"Amatic SC"; font-size:1.7rem; margin:.4rem 0 0; }
+  .polaroid:nth-child(1){transform:rotate(-4deg)} .polaroid:nth-child(2){transform:rotate(3deg) translateY(20px)}
+  .polaroid:nth-child(3){transform:rotate(-2deg)} .polaroid:nth-child(4){transform:rotate(5deg) translateY(12px)}
+  .row2 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.5rem; margin-top:4.5rem; align-items:start; }
+  .card-index { background:#fff; background-image:linear-gradient(#e57373 0 0), repeating-linear-gradient(#fff 0 27px, #9ecae1 27px 28px); background-size:100% 2px, 100% 100%; background-repeat:no-repeat, repeat; background-position:0 44px, 0 0; padding-top:.6rem; }
+  .card-index h2 { font-family:Karantina; font-size:2.2rem; margin:0 0 .6rem; line-height:1; }
+  .card-index ol, .card-index ul { margin:0; padding-inline-start:1.2rem; line-height:28px; }
+  .tape { position:absolute; top:-14px; right:30%; width:110px; height:30px; background:rgba(255,255,255,.55); transform:rotate(-4deg); z-index:3; }
+  .clipping { background:#efe9da; font-family:Heebo; transform:rotate(2deg); }
+  .clipping h2 { font-family:Karantina; font-size:2.2rem; margin:0 0 .4rem; }
+  @media (max-width:800px) {
+    body { border-width:10px; }
+    .hero, .row2 { grid-template-columns:1fr; }
+    .polaroids { grid-template-columns:repeat(2,1fr); }
+    .sticky { width:auto; }
+    svg.strings { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+  <svg class="strings" viewBox="0 0 1200 1070" preserveAspectRatio="none">
+    <g stroke="#d32f2f" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M857 48 Q960 230 1027 398" /><path d="M857 48 Q560 40 272 81" /><path d="M272 81 Q200 240 173 410" />
+      <path d="M754 418 Q690 600 603 781" /><path d="M173 410 Q170 600 205 781" />
+    </g>
+  </svg>
+
+  <div class="hero">
+    <div class="note headline"><span class="pin"></span>
+      <small>תיק פתוח · כיתה ח׳3</small>
+      <h1>חדרי בריחה מנייר</h1>
+      <p>בלי מחשבים, בלי חדר מיוחד ובלי תקציב. נייר, בריסטול וציוד משרדי, ומורה אחד שמכין. כל קבוצה מקבלת מעטפה, והכיתה הופכת לחדר בריחה.</p>
+    </div>
+    <div class="note sticky"><span class="pin"></span>מי שפותר ראשון את הקוד האחרון, בורח! לשאול את המורה על רמז רק פעמיים.</div>
+  </div>
+
+  <div class="polaroids" id="rooms">
+    <div class="polaroid" style="position:relative"><span class="pin"></span><div class="ph">?</div><p>חדר 1 · בתכנון</p></div>
+    <div class="polaroid" style="position:relative"><span class="pin"></span><div class="ph">?</div><p>חדר 2 · בתכנון</p></div>
+    <div class="polaroid" style="position:relative"><span class="pin"></span><div class="ph">?</div><p>חדר 3 · בתכנון</p></div>
+    <div class="polaroid" style="position:relative"><span class="pin"></span><div class="ph">?</div><p>חדר 4 · בתכנון</p></div>
+  </div>
+
+  <div class="row2">
+    <div class="note card-index" style="transform:rotate(-2deg)"><span class="tape"></span>
+      <h2>איך זה עובד</h2>
+      <ol><li>מדפיסים, גוזרים ומרכיבים</li><li>מחלקים מעטפה לכל קבוצה</li><li>פותרים חידה אחר חידה עד הקוד</li></ol>
+    </div>
+    <div class="note clipping"><span class="pin"></span>
+      <h2>מה צריך</h2>
+      <p>דפי A4 · בריסטול · מספריים · סיכות ושדכן · סלוטייפ · איזולירבנד · סיכות מתפצלות · מעטפות · טושים</p>
+    </div>
+    <div class="note sticky" style="background:#80deea;transform:rotate(-3deg);width:auto;margin-top:0"><span class="pin"></span>המורה מחזיק את מפתח הפתרונות. אף אחד לא מציץ!</div>
+  </div>
+</div>
+</body>
+</html>
