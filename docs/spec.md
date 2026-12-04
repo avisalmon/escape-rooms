@@ -31,3 +31,4 @@ First room (planned): a computer message that was sent, encrypted, and arrived w
 - Wheel: 23 symbols (22 letters and the space, the space is encrypted too). Decrypt: inner א opposite outer number = key.
 - Cipher text: צקזלצטמכ. A group that skips the bit fix gets מ instead of ל at address 3.
 - Parts: `index.html` (teacher), `students.html` (6 pages, plain A4 portrait), `bristol.html` (3 pages, A4 bristol landscape). Print at 100%; cells are 10 mm.
+- Printables are delivered as PDF: `rooms/<slug>/pdf/<slug>-students.pdf` and `-bristol.pdf`, built from the HTML print pages by `scripts/build_pdfs.py` (Playwright). Rebuild and commit the PDFs whenever a room changes.
