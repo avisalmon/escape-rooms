@@ -46,6 +46,19 @@ nav.toc ol { padding-inline-start: 1.4rem; font-size: 1.1rem; }
 .toolbar { position: sticky; top: 0; background: #111; color: #fff; padding: .6rem 1.2rem; display: flex; gap: 1.2rem; z-index: 5; }
 .toolbar a { color: #ffe800; font-weight: 800; }
 section.chapter { margin-top: 3rem; }
+figure { margin: 1.4rem 0 1.6rem; padding: .8rem; background: #fff; border: 2px solid #111; text-align: center; }
+figcaption { margin-top: .5rem; font-size: .85em; color: #444; }
+figcaption::before { content: ""; display: inline-block; width: .55rem; height: .55rem; background: #0078bf; margin-inline-end: .4rem; }
+div.try, div.sum, div.say { margin: 1.2rem 0; padding: .7rem 1rem; border: 3px solid #111; }
+div.try { background: #e4f3ff; border-style: dashed; border-color: #0078bf; }
+div.sum { background: #ffe3f2; }
+div.say { background: #fff; border-inline-start: 10px solid #ff48b0; }
+div.try::before, div.sum::before, div.say::before { display: block; font-family: Karantina; font-size: 1.5rem; line-height: 1; margin-bottom: .3rem; }
+div.try::before { content: "נסו בעצמכם"; color: #0078bf; }
+div.sum::before { content: "בקצרה"; color: #ff48b0; }
+div.say::before { content: "בכיתה אפשר להגיד"; color: #111; }
+div.try p, div.sum p, div.say p { margin: .3rem 0; }
+div.sum ul, div.try ol { margin: .2rem 0; }
 @media screen and (max-width: 640px) {
   table { display: block; overflow-x: auto; font-size: .85rem; }
   td, th { padding: .25rem .4rem; }
@@ -61,10 +74,19 @@ section.chapter { margin-top: 3rem; }
   section.chapter { margin: 0; break-before: page; }
   h2, h3 { break-after: avoid; }
   h2.ops { break-before: page; }
-  blockquote, table { break-inside: avoid; }
+  blockquote, table, figure, div.try, div.sum, div.say { break-inside: avoid; }
   a { color: #111; text-decoration: none; }
 }
 """ % {"w": PAGE_W, "h": PAGE_H}
+
+
+FIG_RE = re.compile(r'<p>\s*<img alt="([^"]*)" src="(img/[^"]+\.svg)"\s*/?>\s*</p>')
+
+
+def inline_figure(m: re.Match) -> str:
+    """Put the SVG itself in the page (so it uses the page fonts) with its caption."""
+    svg = (BOOK / m.group(2)).read_text(encoding="utf-8")
+    return f'<figure>{svg}<figcaption>{m.group(1)}</figcaption></figure>'
 
 
 def chapters() -> list[Path]:
@@ -80,7 +102,8 @@ def build_html() -> str:
         title = m.group(1).strip() if m else path.stem
         cid = f"ch-{path.stem}"
         toc.append(f'<li><a href="#{cid}">{html.escape(title)}</a></li>')
-        body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists"])
+        body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html"])
+        body = FIG_RE.sub(inline_figure, body)
         parts.append(f'<section class="chapter" id="{cid}">{body}</section>')
     today = datetime.date.today().strftime("%d.%m.%Y")
     return f"""<!DOCTYPE html>
@@ -105,6 +128,8 @@ def build_html() -> str:
 
 
 def main() -> None:
+    import runpy
+    runpy.run_path(str(ROOT / "scripts" / "book_figures.py"), run_name="__main__")  # figures first
     out_html = BOOK / "index.html"
     out_html.write_text(build_html(), encoding="utf-8")
     out_pdf = BOOK / "pdf" / "escape-rooms-book.pdf"
