@@ -27,6 +27,7 @@ main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.4rem 5rem; }
 h1, h2, h3 { font-family: "Suez One", serif; font-weight: 400; line-height: 1.2; }
 h1 { font-size: 2.3rem; margin: 0 0 1rem; padding-bottom: .4rem; border-bottom: 6px solid #111; }
 h2 { font-size: 1.45rem; margin: 2rem 0 .6rem; }
+h2.ops { margin-top: 3rem; padding-top: 1rem; border-top: 6px solid #111; }
 h2::before { content: ""; display: inline-block; width: .7rem; height: .7rem; background: #ff48b0; margin-inline-end: .5rem; }
 h3 { font-size: 1.1rem; margin: 1.4rem 0 .4rem; color: #0078bf; }
 blockquote { margin: 1rem 0; padding: .8rem 1rem; background: #ffe800; border: 3px solid #111; }
@@ -34,6 +35,7 @@ blockquote p { margin: .2rem 0; }
 table { border-collapse: collapse; margin: 1rem 0; }
 td, th { border: 2px solid #111; padding: .3rem .6rem; }
 code { font-family: Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+bdi { white-space: nowrap; }
 a { color: #0078bf; }
 .cover { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; border-bottom: 6px solid #111; margin-bottom: 2rem; }
 .cover .t { font-family: "Suez One"; font-size: 3.4rem; line-height: 1; }
@@ -52,6 +54,7 @@ section.chapter { margin-top: 3rem; }
   nav.toc { break-after: page; }
   section.chapter { margin: 0; break-before: page; }
   h2, h3 { break-after: avoid; }
+  h2.ops { break-before: page; }
   blockquote, table { break-inside: avoid; }
   a { color: #111; text-decoration: none; }
 }

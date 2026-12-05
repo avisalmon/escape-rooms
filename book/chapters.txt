@@ -1,2 +1,2 @@
-00-intro.md
+# 00-intro.md  (waits for its direction discussion)
 01-shidur.md
