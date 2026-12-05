@@ -18,6 +18,7 @@ BOOK = ROOT / "book"
 TITLE = "חדרי בריחה מנייר"
 SUBTITLE = "הספר המלווה למורה"
 PAGE_W, PAGE_H = "170mm", "240mm"
+SITE = "https://avisalmon.github.io/escape-rooms/"
 
 CSS = """
 @page { size: %(w)s %(h)s; margin: 20mm 18mm 22mm; }
@@ -69,6 +70,7 @@ div.footnote li { margin-bottom: .35rem; }
 div.footnote li p { unicode-bidi: plaintext; text-align: start; }
 div.footnote a { word-break: break-all; }
 a.footnote-backref { text-decoration: none; }
+p.print-sources { display: none; }
 @media screen and (max-width: 640px) {
   table { display: block; overflow-x: auto; font-size: .85rem; }
   td, th { padding: .25rem .4rem; }
@@ -86,8 +88,8 @@ a.footnote-backref { text-decoration: none; }
   h2.ops { break-before: page; }
   blockquote, table, figure, div.try, div.sum, div.say { break-inside: avoid; }
   a { color: #111; text-decoration: none; }
-  a.footnote-backref { display: none; }
-  div.footnote { break-before: page; }
+  div.footnote, sup[id^="fnref"] { display: none; }
+  p.print-sources { display: block; margin-top: 2rem; padding-top: .5rem; border-top: 2px solid #111; font-size: .85em; }
 }
 """ % {"w": PAGE_W, "h": PAGE_H}
 
@@ -117,6 +119,12 @@ def build_html() -> str:
         body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html", "footnotes"],
                                  extension_configs={"footnotes": {"BACKLINK_TEXT": "↩", "SEPARATOR": "-", "UNIQUE_IDS": True}})
         body = FIG_RE.sub(inline_figure, body)
+        # Sources live on the site only: the printed book gets one line pointing to them.
+        if '<div class="footnote">' in body:
+            sid = f"sources-{path.stem}"
+            body = body.replace('<div class="footnote">', f'<div class="footnote" id="{sid}">', 1)
+            body += (f'<p class="print-sources">כל העובדות בפרק מגובות במקורות. רשימת המקורות המלאה נמצאת באתר: '
+                     f'{SITE}book/#{sid}</p>')
         parts.append(f'<section class="chapter" id="{cid}">{body}</section>')
     today = datetime.date.today().strftime("%d.%m.%Y")
     return f"""<!DOCTYPE html>

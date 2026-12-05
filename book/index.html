@@ -55,6 +55,7 @@ div.footnote li { margin-bottom: .35rem; }
 div.footnote li p { unicode-bidi: plaintext; text-align: start; }
 div.footnote a { word-break: break-all; }
 a.footnote-backref { text-decoration: none; }
+p.print-sources { display: none; }
 @media screen and (max-width: 640px) {
   table { display: block; overflow-x: auto; font-size: .85rem; }
   td, th { padding: .25rem .4rem; }
@@ -72,8 +73,8 @@ a.footnote-backref { text-decoration: none; }
   h2.ops { break-before: page; }
   blockquote, table, figure, div.try, div.sum, div.say { break-inside: avoid; }
   a { color: #111; text-decoration: none; }
-  a.footnote-backref { display: none; }
-  div.footnote { break-before: page; }
+  div.footnote, sup[id^="fnref"] { display: none; }
+  p.print-sources { display: block; margin-top: 2rem; padding-top: .5rem; border-top: 2px solid #111; font-size: .85em; }
 }
 </style>
 </head>
@@ -516,7 +517,7 @@ a.footnote-backref { text-decoration: none; }
 <li><strong>שתי הגנות שונות.</strong> הזוגיות הגנה מפני הרעש, ההצפנה מפני מי שמקשיב (איור 1.4).</li>
 <li><strong>שאלה פתוחה לבית.</strong> הצופן שלנו נשבר בכמה דקות. מה הייתם משנים כדי שיהיה קשה יותר לפרוץ אותו? (זו בדיוק השאלה שפותחת את החדר "אניגמה מנייר".)</li>
 </ol>
-<div class="footnote">
+<div class="footnote" id="sources-01-shidur">
 <hr />
 <ol>
 <li id="fn-2-shannon">
@@ -631,7 +632,7 @@ a.footnote-backref { text-decoration: none; }
 <p>CS Unplugged, "Parity magic". https://www.csunplugged.org/en/topics/error-detection-and-correction/parity-magic/&#160;<a class="footnote-backref" href="#fnref-2-unplugged" title="Jump back to footnote 37 in the text">↩</a></p>
 </li>
 </ol>
-</div></section>
+</div><p class="print-sources">כל העובדות בפרק מגובות במקורות. רשימת המקורות המלאה נמצאת באתר: https://avisalmon.github.io/escape-rooms/book/#sources-01-shidur</p></section>
 </main>
 </body>
 </html>
