@@ -17,3 +17,6 @@ student pages, bristol sheets, and the PDFs.
 | 10 | מולקולת המסתורין | covalent bonds, valence, single/double/triple | atom cards with "hands" by valence, paper-strip bonds |
 | 11 | מד המהירות | derivatives, slope at a moment | printed zoom series of a distance-time graph, bristol tangent ruler |
 | 12 | החדר החשוך | camera obscura, light in straight lines, similar triangles | bristol box, foil pinhole, baking-paper screen |
+| 13 | הצל המדבר | sundial, Earth's rotation, 15 degrees an hour, latitude tilt | bristol sundial with folded gnomon, aligned north outdoors |
+| 14 | המכונה התקועה | gear ratios and direction, levers, force multipliers | bristol gears on split pins, ruler-and-coins lever |
+| 15 | גובה המגדל | similar triangles, measuring a building's height | stick shadow vs building shadow, bristol clinometer with straw and plumb line |
