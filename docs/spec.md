@@ -32,3 +32,7 @@ First room (planned): a computer message that was sent, encrypted, and arrived w
 - Cipher text: צקזלצטמכ. A group that skips the bit fix gets מ instead of ל at address 3.
 - Parts: `index.html` (teacher), `students.html` (6 pages, plain A4 portrait), `bristol.html` (3 pages, A4 bristol landscape). Print at 100%; cells are 10 mm.
 - Printables are delivered as PDF: `rooms/<slug>/pdf/<slug>-students.pdf` and `-bristol.pdf`, built from the HTML print pages by `scripts/build_pdfs.py` (Playwright). Rebuild and commit the PDFs whenever a room changes.
+
+## Companion book
+
+A teacher's book that grows with the rooms: one chapter per room with background (science, technology, math, history, ethics) and, at the end, how to operate the room. Source is Markdown in `book/`; `scripts/build_book.py` builds `book/index.html` and `book/pdf/escape-rooms-book.pdf` (17×24 cm, page numbers). Process and review gates: `docs/plan.md`.

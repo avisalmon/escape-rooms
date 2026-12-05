@@ -1,0 +1,17 @@
+# Escape rooms: instructions for every chat
+
+Read `docs/plan.md` first. It is the plan we follow: the rooms and the companion book are built together, one room + one chapter at a time.
+
+## The rule that matters most
+
+**Before every room and before every book chapter, stop and review the direction with Avi.** Present a short proposal (story, learning goals, stages, final message, age, time, chapter outline) and wait for his approval before writing or building. Also stop for review between the steps of the cycle in `docs/plan.md` (background draft, built room, operating section).
+
+## Where things are
+
+- Rooms: `rooms/<slug>/` (teacher `index.html`, `students.html`, `bristol.html`, `room.js`, `pdf/`). PDFs: `.\env\Scripts\python.exe scripts\build_pdfs.py`.
+- Book: Markdown chapters in `book/` (order in `book/chapters.txt`, template `book/_template.md`). Build HTML + PDF: `.\env\Scripts\python.exe scripts\build_book.py`. The `.md` files are the source; never hand-edit `book/index.html` or the PDF.
+- Main page room cards: `index.html`; rooms not built yet carry the "בבנייה" badge. Backlog: `docs/backlog.md`. Design and room decisions: `docs/spec.md`.
+
+## Style
+
+Hebrew, right to left, riso design (see `docs/spec.md`). Plain human writing: no em dashes, no emojis. Virtualenv is `env`.
