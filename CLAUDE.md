@@ -6,6 +6,10 @@ Read `docs/plan.md` first. It is the plan we follow: the rooms and the companion
 
 **Before every room and before every book chapter, stop and review the direction with Avi.** Present a short proposal (story, learning goals, stages, final message, age, time, chapter outline) and wait for his approval before writing or building. Also stop for review between the steps of the cycle in `docs/plan.md` (background draft, built room, operating section).
 
+## Every fact has a source (Avi, 2026-12-05)
+
+Nothing is written from memory. Every fact in the book, the teacher pages and the student pages (dates, names, numbers, standards, history, claims about technology) is checked against a reliable source (standards bodies, original papers, official sites, reputable encyclopedias) and cited in the chapter's numbered source list (`## מקורות`), with a marker like [3] in the text. A claim that cannot be verified is removed. Facts computed from the room's own data need no source.
+
 ## Where things are
 
 - Rooms: `rooms/<slug>/` (teacher `index.html`, `students.html`, `bristol.html`, `room.js`, `pdf/`). PDFs: `.\env\Scripts\python.exe scripts\build_pdfs.py`.

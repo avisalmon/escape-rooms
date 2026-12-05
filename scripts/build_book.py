@@ -59,6 +59,16 @@ div.sum::before { content: "בקצרה"; color: #ff48b0; }
 div.say::before { content: "בכיתה אפשר להגיד"; color: #111; }
 div.try p, div.sum p, div.say p { margin: .3rem 0; }
 div.sum ul, div.try ol { margin: .2rem 0; }
+sup a.footnote-ref { text-decoration: none; font-size: .75em; font-weight: 800; color: #0078bf; padding: 0 .1em; }
+sup a.footnote-ref::before { content: "["; } sup a.footnote-ref::after { content: "]"; }
+div.footnote { margin-top: 2.5rem; border-top: 6px solid #111; padding-top: .6rem; font-size: .85em; }
+div.footnote hr { display: none; }
+div.footnote::before { content: "מקורות"; display: block; font-family: "Suez One", serif; font-size: 1.45rem; margin-bottom: .4rem; }
+div.footnote ol { padding-inline-start: 1.6rem; }
+div.footnote li { margin-bottom: .35rem; }
+div.footnote li p { unicode-bidi: plaintext; text-align: start; }
+div.footnote a { word-break: break-all; }
+a.footnote-backref { text-decoration: none; }
 @media screen and (max-width: 640px) {
   table { display: block; overflow-x: auto; font-size: .85rem; }
   td, th { padding: .25rem .4rem; }
@@ -76,6 +86,8 @@ div.sum ul, div.try ol { margin: .2rem 0; }
   h2.ops { break-before: page; }
   blockquote, table, figure, div.try, div.sum, div.say { break-inside: avoid; }
   a { color: #111; text-decoration: none; }
+  a.footnote-backref { display: none; }
+  div.footnote { break-before: page; }
 }
 """ % {"w": PAGE_W, "h": PAGE_H}
 
@@ -102,7 +114,8 @@ def build_html() -> str:
         title = m.group(1).strip() if m else path.stem
         cid = f"ch-{path.stem}"
         toc.append(f'<li><a href="#{cid}">{html.escape(title)}</a></li>')
-        body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html"])
+        body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html", "footnotes"],
+                                 extension_configs={"footnotes": {"BACKLINK_TEXT": "↩", "SEPARATOR": "-", "UNIQUE_IDS": True}})
         body = FIG_RE.sub(inline_figure, body)
         parts.append(f'<section class="chapter" id="{cid}">{body}</section>')
     today = datetime.date.today().strftime("%d.%m.%Y")
