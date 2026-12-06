@@ -1063,6 +1063,47 @@ def f9_numberline():
     return svg(W, 240, s, "ציר מספרים לינארי ולוגריתמי")
 
 
+def f9_kit():
+    W = 680
+    s = t(660, 22, "לכל קבוצה", 16, anchor="end", weight=800, font=HEAD)
+    for i in range(6):
+        x = 600 - i * 22
+        s += rect(x, 40 + i * 4, 52, 72, "#fff", INK, 1.8)
+    s += t(560, 150, "דפי תלמידים 1-6", 13, weight=800) + t(560, 168, "A4 רגיל", 12)
+    s += rect(318, 50, 110, 62, "#fff6a8", INK, 1.8) + rect(318, 66, 110, 10, LBLUE, INK, 1)
+    s += t(373, 150, "בריסטול אחד", 13, weight=800) + t(373, 168, "לרוחב, 100%", 12)
+    env = lambda x, y, col: rect(x, y, 110, 70, col, INK, 2) + f'<path d="M{x} {y} L{x + 55} {y + 38} L{x + 110} {y}" fill="none" stroke="{INK}" stroke-width="2"/>'
+    s += env(170, 45, YEL) + t(225, 140, "מעטפה 2: אצלכם", 13, weight=800, fill=PINK) + t(225, 158, "דף 7, כרטיס ההצתה", 11.5) + t(225, 174, "ניתנת עם המילה", 11.5)
+    s += env(20, 45, YEL) + t(75, 140, "מעטפה 3: אצלכם", 13, weight=800, fill=PINK) + t(75, 158, "דף 8, הסוף", 11.5) + t(75, 174, "ניתנת עם הקוד", 11.5)
+    s += t(660, 205, "ציוד: מספריים, עט, סרגל רגיל למדידה, נייר טיוטה", 12.5, anchor="end")
+    return svg(W, 215, s, "מה מכינים לכל קבוצה")
+
+
+def f9_lesson():
+    W = 680
+    parts = [("פתיחה", 2, "#ddd"), ("1 · בונים", 12, LBLUE), ("2 · כפל ראשון", 12, YEL), ("3 · כפל", 13, LBLUE),
+             ("4 · נקודה", 17, YEL), ("5 · הצתה", 12, LBLUE), ("סיכום", 5, "#ddd")]
+    total = sum(p[1] for p in parts)
+    sc = 640 / total
+    x = 660
+    s = t(660, 22, f"שיעור של כ-{total} דקות (זמנים ממוצעים)", 14, anchor="end", weight=800)
+    for i, (name, m, col) in enumerate(parts):
+        w = m * sc
+        s += rect(x - w, 40, w, 46, col, INK, 2)
+        if m > 5:
+            s += t(x - w / 2, 60, name, 12, weight=800) + t(x - w / 2, 78, f"{m} דק׳", 11)
+        else:
+            s += t(x - w / 2, 106, name, 10.5)
+        if i in (2, 4):
+            s += t(x - w + 8, 124, "▲", 12, fill=BLUE, rtl=False)
+        if i in (4, 5):
+            s += line(x - w, 30, x - w, 96, PINK, 4)
+            s += t(x - w, 146 if i == 4 else 166, "המילה + מעטפה 2" if i == 4 else "הקוד + מעטפה 3", 12, weight=800, fill=PINK)
+        x -= w
+    s += t(660, 146, "▲ הסבר קצר לכל הכיתה", 11.5, anchor="end", fill=BLUE)
+    return svg(W, 178, s, "מהלך השיעור")
+
+
 FIGS = {
     "01-chain": f_chain, "01-bit": f_bit, "01-noise": f_noise, "01-guards": f_guards,
     "01-serial": f_serial_parallel, "01-tape": f_tape, "01-parity": f_parity, "01-grid": f_grid2d,
@@ -1074,7 +1115,7 @@ FIGS = {
     "09-gunter": f9_gunter, "09-anatomy": f9_anatomy, "09-multiply": f9_multiply, "09-why": f9_why,
     "09-build": f9_build, "09-shrink": f9_shrink, "09-decimal": f9_decimal, "09-divide": f9_divide,
     "09-precision": f9_precision, "09-timeline": f9_timeline, "09-newcomb": f9_newcomb, "09-benford": f9_benford,
-    "09-scales": f9_scales, "09-numberline": f9_numberline,
+    "09-scales": f9_scales, "09-numberline": f9_numberline, "09-kit": f9_kit, "09-lesson": f9_lesson,
 }
 
 

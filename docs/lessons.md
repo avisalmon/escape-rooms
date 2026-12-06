@@ -2,6 +2,12 @@
 
 What went wrong or got better while building the rooms and the book, and the rule that came out of it. Newest first. The rules themselves live in `CLAUDE.md` and `docs/plan.md`.
 
+## 2026-12-06 · A class deck can give away the room
+
+Building the room 9 deck: the word the groups must discover at stage 4 is "logarithm", the name of the very idea the deck explains, and two book figures show one of the room's own exercises (23 × 41). A deck projected before the room would have handed out the answer.
+
+**Rule:** a class deck takes its facts only from the chapter, and never shows a room answer, the password, the key, or a figure drawn from the room's own data. If the room's answer is the name of the idea, the deck is split: the first part never uses the word and may be shown before the room, a divider slide says "after stage N", and the rest comes after. Check the early slides by searching their visible text for the answer.
+
 ## 2026-12-06 · A hint about a value the room never produces
 
 Solving room 1 from the printed PDF found a stage 4 hint ("32 is not a mistake") about the space code. 32 never appears, because the space is encrypted too. The room had been checked against the code that generates it, and the hints were written from the design.
