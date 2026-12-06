@@ -47,6 +47,8 @@ nav.toc ol { padding-inline-start: 1.4rem; font-size: 1.1rem; }
 .toolbar { position: sticky; top: 0; background: #111; color: #fff; padding: .6rem 1.2rem; display: flex; gap: 1.2rem; z-index: 5; }
 .toolbar a { color: #ffe800; font-weight: 800; }
 section.chapter { margin-top: 3rem; }
+div.footnote li { overflow-wrap: anywhere; word-break: break-word; }
+.en { white-space: nowrap; unicode-bidi: isolate; direction: ltr; }
 figure { margin: 1.4rem 0 1.6rem; padding: .8rem; background: #fff; border: 2px solid #111; text-align: center; }
 figcaption { margin-top: .5rem; font-size: .85em; color: #444; }
 figcaption::before { content: ""; display: inline-block; width: .55rem; height: .55rem; background: #0078bf; margin-inline-end: .4rem; }
@@ -103,6 +105,44 @@ def inline_figure(m: re.Match) -> str:
     return f'<figure>{svg}<figcaption>{m.group(1)}</figcaption></figure>'
 
 
+TEACHER_FIG_RE = re.compile(r"<!--fig:([\w-]+)-->.*?<!--/fig-->", re.S)
+CAPTION_RE = re.compile(r"!\[איור [\d.]+: ([^\]]*)\]\(img/([\w-]+)\.svg\)")
+
+
+def inject_teacher_figures() -> None:
+    """Put the book's figures into each room's teacher page, between <!--fig:NAME--> and <!--/fig-->.
+
+    The book is the single source: same SVG, same caption (without the figure number).
+    """
+    captions = {}
+    for path in chapters():
+        for cap, name in CAPTION_RE.findall(path.read_text(encoding="utf-8")):
+            captions[name] = cap
+    for page in sorted((ROOT / "rooms").glob("*/*.html")):
+        text = page.read_text(encoding="utf-8")
+
+        def fill(m: re.Match) -> str:
+            name = m.group(1)
+            svg = (BOOK / "img" / f"{name}.svg").read_text(encoding="utf-8")
+            return (f'<!--fig:{name}--><figure class="fig">{svg}'
+                    f'<figcaption>{captions.get(name, "")}</figcaption></figure><!--/fig-->')
+
+        new = wrap_english(TEACHER_FIG_RE.sub(fill, text))
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            print(f"{page.relative_to(ROOT)}  {len(TEACHER_FIG_RE.findall(new))} figures")
+
+
+EN_RE = re.compile(r"(?<![\w>])\(([A-Za-z][A-Za-z0-9 .,'+-]*)\)")
+SKIP_RE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<[^>]+>)", re.S)
+
+
+def wrap_english(text: str) -> str:
+    """Keep "(English term)" in one left-to-right piece, so it never breaks or flips in right-to-left text."""
+    parts = SKIP_RE.split(text)
+    return "".join(pt if i % 2 else EN_RE.sub(r'<span class="en">(\1)</span>', pt) for i, pt in enumerate(parts))
+
+
 def chapters() -> list[Path]:
     names = [l.strip() for l in (BOOK / "chapters.txt").read_text(encoding="utf-8").splitlines()]
     return [BOOK / n for n in names if n and not n.startswith("#")]
@@ -119,6 +159,7 @@ def build_html() -> str:
         body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html", "footnotes"],
                                  extension_configs={"footnotes": {"BACKLINK_TEXT": "↩", "SEPARATOR": "-", "UNIQUE_IDS": True}})
         body = FIG_RE.sub(inline_figure, body)
+        body = wrap_english(body)
         # Sources live on the site only: the printed book gets one line pointing to them.
         if '<div class="footnote">' in body:
             sid = f"sources-{path.stem}"
@@ -153,6 +194,7 @@ def main() -> None:
     runpy.run_path(str(ROOT / "scripts" / "book_figures.py"), run_name="__main__")  # figures first
     out_html = BOOK / "index.html"
     out_html.write_text(build_html(), encoding="utf-8")
+    inject_teacher_figures()
     out_pdf = BOOK / "pdf" / "escape-rooms-book.pdf"
     out_pdf.parent.mkdir(exist_ok=True)
     footer = '<div style="width:100%;text-align:center;font-size:8pt;color:#666;"><span class="pageNumber"></span></div>'

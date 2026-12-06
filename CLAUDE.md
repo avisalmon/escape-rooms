@@ -16,6 +16,8 @@ Nothing is written from memory. Every fact in the book, the teacher pages and th
 - Book: Markdown chapters in `book/` (order in `book/chapters.txt`, template `book/_template.md`). Build HTML + PDF: `.\env\Scripts\python.exe scripts\build_book.py`. The `.md` files are the source; never hand-edit `book/index.html` or the PDF.
 - Main page room cards: `index.html`; rooms not built yet carry the "בבנייה" badge. Backlog: `docs/backlog.md`. Design and room decisions: `docs/spec.md`.
 
+Lessons learned (what went wrong and the rule that came out of it) go in `docs/lessons.md`. This repo is independent: nothing about it goes into babook.
+
 ## Style
 
 Hebrew, right to left, riso design (see `docs/spec.md`). Plain human writing: no em dashes, no emojis. Virtualenv is `env`.

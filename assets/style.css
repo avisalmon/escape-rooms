@@ -50,3 +50,4 @@ a.room:hover h3 { background:var(--pink); color:#fff; }
   .room { min-height:0; padding-top:7rem; border-inline-start:0 !important; }
   .room:nth-child(n+2) { border-top:6px solid #111 !important; }
 }
+.en { white-space: nowrap; unicode-bidi: isolate; direction: ltr; }

@@ -52,3 +52,4 @@ table.grid td, table.grid th { border:.4mm solid #111; padding:1.5mm 2mm; text-a
   .sheet { margin:0; box-shadow:none; break-after:page; page-break-after:always; }
   .sheet:last-child { break-after:auto; page-break-after:auto; }
 }
+.en { white-space: nowrap; unicode-bidi: isolate; direction: ltr; }
