@@ -21,7 +21,7 @@ body { font-family:Rubik, sans-serif; font-weight:500; color:#111; }
 .slide figure, .slide .fig { margin:0; }
 .slide figure svg, .slide .art svg { width:100%; height:auto; max-height:600px; display:block; }
 .slide .solo figure svg { max-height:600px; }
-.slide .two .art svg { max-height:470px; }
+.slide .two .art svg { max-height:470px; max-width:none !important; }
 .slide figcaption { display:none; }
 .slide .art { background:#fff; border:5px solid #111; box-shadow:12px 12px 0 #111; padding:28px; }
 .slide .num { white-space:nowrap; direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; }

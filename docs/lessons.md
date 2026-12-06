@@ -2,6 +2,12 @@
 
 What went wrong or got better while building the rooms and the book, and the rule that came out of it. Newest first. The rules themselves live in `CLAUDE.md` and `docs/plan.md`.
 
+## 2026-12-06 · A trap view drawn by hand logic, not by the projection
+
+Room 12's trap is a photo turned half a circle. The first drawing of the "turned" view flipped only left and right, because it was written as its own case instead of as the same projection with the paper turned. It looked plausible on the teacher page and was caught only by looking at the three views side by side.
+
+**Rule:** every view of a physical object (as printed, as turned, as it really is) is drawn by one projection function with the physical action applied to it (turn = both axes, look from the other side = one axis), and the views are checked side by side against the physical action before publishing. Rooms that depend on measuring the printed page also check, in print media, that the measured drawing is exactly its size in millimetres.
+
 ## 2026-12-06 · A class deck can give away the room
 
 Building the room 9 deck: the word the groups must discover at stage 4 is "logarithm", the name of the very idea the deck explains, and two book figures show one of the room's own exercises (23 × 41). A deck projected before the room would have handed out the answer.

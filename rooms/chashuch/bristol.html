@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>החדר החשוך · דף בריסטול לגזירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size:A4 landscape; margin:0; }
+  .sheet-title { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1.2mm solid #111; padding-bottom:2mm; margin-bottom:2mm; }
+  .sheet-title h2 { margin:0; font-size:16pt; }
+  .sheet-title span { font-size:9.5pt; color:#555; }
+  #cam { display:block; direction:ltr; }
+  svg text { font-family:Rubik, sans-serif; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span><b>החדר החשוך · דף בריסטול</b> &nbsp; <span class="note">דף אחד לרוחב, על בריסטול A4. מצלמה אחת לכל קבוצה. להדפיס בגודל 100% (בלי "התאם לדף").</span></span>
+  <span><a href="index.html">לדף המורה</a> &nbsp; <button onclick="window.print()">הדפסה</button></span>
+</div>
+
+<section class="sheet landscape">
+  <div class="sheet-title"><h2>בריסטול · מצלמת החריר</h2><span>גוזרים לאורך הקווים האפורים המקווקווים · מקפלים לאורך הקווים הוורודים · <b>הצד המודפס, הכהה, בפנים</b></span></div>
+  <svg id="cam" width="277mm" height="178mm" viewBox="0 0 277 178"></svg>
+</section>
+
+<script>
+  const PINK = '#ff48b0', BLUE = '#0078bf', DARK = '#333';
+  const t = (x, y, s, fs, o = {}) =>
+    '<text x="' + x + '" y="' + y + '" font-size="' + fs + '" text-anchor="' + (o.anchor || 'middle') + '"' +
+    (o.weight ? ' font-weight="' + o.weight + '"' : '') + ' fill="' + (o.fill || '#111') + '"' +
+    (o.ltr ? ' direction="ltr"' : ' direction="rtl"') + (o.tr ? ' transform="' + o.tr + '"' : '') + '>' + s + '</text>';
+  const cutPoly = (pts) => '<polygon points="' + pts.map((p) => p.join(',')).join(' ') + '" fill="none" stroke="#777" stroke-width=".35" stroke-dasharray="2 1.2"/>';
+  const fold = (x1, y1, x2, y2) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + PINK + '" stroke-width=".45" stroke-dasharray="5 1.5 1 1.5"/>';
+
+  /* One square tube, unrolled: a glue tab on top, four panels, and (optional) four
+     front flaps on the left end that fold in to leave a square window. */
+  function tube(x, y, len, side, flaps, labels) {
+    const tab = 8, f = flaps ? 10 : 0, x0 = x + f, x1 = x + f + len, yP = y + tab, yE = yP + 4 * side;
+    let s = '';
+    // glue tab
+    s += '<polygon points="' + [[x0 + 3, y], [x1 - 3, y], [x1, yP], [x0, yP]].map((p) => p.join(',')).join(' ') + '" fill="#f1ede4"/>';
+    s += t((x0 + x1) / 2, y + 5.6, 'לשונית הדבקה', 3, { fill: '#777' });
+    // panels, dark: this side goes inside
+    s += '<rect x="' + x0 + '" y="' + yP + '" width="' + len + '" height="' + (4 * side) + '" fill="' + DARK + '"/>';
+    // flaps
+    const outline = [[x0 + 3, y], [x1 - 3, y], [x1, yP], [x1, yE], [x0, yE]];
+    if (flaps) {
+      for (let i = 3; i >= 0; i--) {
+        const a = yP + i * side;
+        s += '<polygon points="' + [[x0, a], [x, a + f], [x, a + side - f], [x0, a + side]].map((p) => p.join(',')).join(' ') + '" fill="' + DARK + '"/>';
+        outline.push([x, a + side - f], [x, a + f], [x0, a]);
+      }
+      s += fold(x0, yP, x0, yE);
+    }
+    outline.push([x0, yP]);
+    s += cutPoly(outline);
+    for (let i = 0; i <= 3; i++) s += fold(x0, yP + i * side, x1, yP + i * side);
+    s += labels(x0, x1, yP, side);
+    return s;
+  }
+
+  let s = '';
+  const W = { fill: '#fff', weight: 800 }, w = { fill: '#cfcfcf' };
+  // Tube A: the camera, 120 mm deep, 40 mm square, with front flaps.
+  s += tube(4, 3, 120, 40, true, (x0, x1, yP, sd) => {
+    let q = '';
+    q += t((x0 + x1) / 2, yP + sd * 1.5 + 2, 'A · צינור המצלמה', 6, W);
+    q += t((x0 + x1) / 2, yP + sd * 2.5 + 2, 'עומק 120 מ״מ: מהחריר עד המסך', 3.6, w);
+    q += t(x0 + 3, yP + sd * 0.5 + 1.5, '← חזית: הכנפיים פנימה, ועליהן נייר כסף', 3.2, { fill: '#ffe800', weight: 800, anchor: 'end' });
+    q += t(x1 - 3, yP + sd * 3.5 + 1.5, 'כאן המסך: נייר אפייה מתוח →', 3.2, { fill: '#ffe800', weight: 800, anchor: 'start' });
+    return q;
+  });
+  // Tube B: the eye tube, a little wider so it slides over A's screen end.
+  s += tube(150, 2, 95, 41.5, false, (x0, x1, yP, sd) => {
+    let q = '';
+    q += t((x0 + x1) / 2, yP + sd * 1.5 + 2, 'B · צינור העין', 6, W);
+    q += t((x0 + x1) / 2, yP + sd * 2.5 + 2, 'קצת רחב יותר, כדי שיחליק על A', 3.4, w);
+    q += t(x0 + 3, yP + sd * 0.5 + 1.5, '← הקצה הזה על המסך של A', 3.2, { fill: '#ffe800', weight: 800, anchor: 'end' });
+    q += t(x1 - 3, yP + sd * 3.5 + 1.5, 'הקצה הזה לעין →', 3.2, { fill: '#ffe800', weight: 800, anchor: 'start' });
+    return q;
+  });
+  // Calibration line, upright on the right.
+  const cx = 262, c0 = 40, c1 = 140;
+  s += '<line x1="' + cx + '" y1="' + c0 + '" x2="' + cx + '" y2="' + c1 + '" stroke="' + BLUE + '" stroke-width=".8"/>';
+  s += '<line x1="' + (cx - 2) + '" y1="' + c0 + '" x2="' + (cx + 2) + '" y2="' + c0 + '" stroke="' + BLUE + '" stroke-width=".6"/><line x1="' + (cx - 2) + '" y1="' + c1 + '" x2="' + (cx + 2) + '" y2="' + c1 + '" stroke="' + BLUE + '" stroke-width=".6"/>';
+  s += t(cx + 6, 90, 'בדיקת הדפסה: הקו הכחול צריך להיות 10 ס״מ בדיוק', 3, { fill: BLUE, weight: 800, tr: 'rotate(-90 ' + (cx + 6) + ' 90)' });
+  s += t(cx + 11, 90, 'מכינים גם: ריבוע נייר כסף 4×4 ס״מ, ריבוע נייר אפייה 5×5 ס״מ', 2.8, { fill: '#555', tr: 'rotate(-90 ' + (cx + 11) + ' 90)' });
+  document.getElementById('cam').innerHTML = s;
+  if (location.search.includes('print')) document.fonts.ready.then(() => setTimeout(() => window.print(), 300));
+</script>
+</body>
+</html>

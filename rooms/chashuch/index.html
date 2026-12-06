@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>החדר החשוך · דף המורה · חדרי בריחה מנייר</title>
+<meta name="description" content="חדר בריחה מנייר על אור ומצלמת חריר: בונים מצלמה מבריסטול, מותחים קרני אור, ומודדים נייר צילום כדי לגלות מי עמד ליד הוויטרינה." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik+Spray+Paint&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<style>
+  .back { display:inline-block; margin:1rem 3rem 0; color:#111; font-weight:800; }
+  .hero { min-height:auto; padding-bottom:3rem; }
+  .facts { position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.5rem; }
+  .facts span { background:#111; color:#fff; padding:.25rem .8rem; }
+  .facts span:nth-child(2n) { background:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 3rem; }
+  .band { border-bottom:6px solid #111; padding:3rem 0; }
+  .band h2 { font-family:"Suez One"; font-weight:400; font-size:2.4rem; margin:0 0 1.2rem; line-height:1.1; }
+  .band h2 em { font-style:normal; background:var(--yellow); padding:0 .4rem; box-shadow:4px 4px 0 #111; }
+
+  .print { background:var(--blue); }
+  .print h2 { color:#fff; }
+  .print h2 em { color:#111; }
+  .packs { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; }
+  .pack { background:var(--paper); border:4px solid #111; padding:1.4rem; box-shadow:8px 8px 0 #111; display:flex; flex-direction:column; }
+  .pack h3 { font-family:"Suez One"; font-weight:400; font-size:1.5rem; margin:0 0 .3rem; }
+  .pack .count { font-family:Karantina; font-size:2rem; line-height:1; color:var(--pink); }
+  .pack p { margin:.5rem 0 1rem; flex:1; }
+  .pbtn { display:block; text-align:center; font-weight:800; font-size:1.15rem; background:var(--yellow); color:#111; border:4px solid #111; padding:.7rem; text-decoration:none; box-shadow:4px 4px 0 #111; }
+  .pbtn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #111; }
+  .pbtn.alt { background:#fff; font-size:.95rem; padding:.4rem; margin-top:.6rem; box-shadow:none; border-width:2px; }
+  .pack ul { margin:.2rem 0 1rem; padding-inline-start:1.2rem; flex:1; }
+  .print .note { color:#fff; margin-top:1.5rem; font-size:1rem; }
+
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); border:6px solid #111; }
+  .flow a { color:#111; text-decoration:none; padding:1.2rem; border-inline-start:6px solid #111; display:block; }
+  .flow a:first-child { border-inline-start:0; }
+  .flow a:nth-child(odd) { background:var(--yellow); }
+  .flow b { font-family:"Suez One"; font-weight:400; font-size:3rem; line-height:1; color:var(--pink); mix-blend-mode:multiply; display:block; }
+  .flow strong { display:block; font-family:"Suez One"; font-weight:400; font-size:1.2rem; }
+  .flow small { display:block; margin-top:.3rem; }
+
+  .stage-head { display:flex; gap:1.2rem; align-items:center; margin-bottom:1.5rem; }
+  .stage-head .n { font-family:"Suez One"; font-size:5rem; line-height:.9; color:#fff; background:var(--pink); padding:0 1.2rem; transform:rotate(-3deg); box-shadow:6px 6px 0 #111; }
+  .stage-head h2 { margin:0; }
+  .stage-head p { margin:.2rem 0 0; font-weight:800; }
+  .cols { display:grid; grid-template-columns:1.3fr 1fr; gap:2rem; }
+  figure.fig { margin:1rem 0 .4rem; padding:.6rem; background:#fff; border:2px solid #111; text-align:center; }
+  figure.fig svg { max-width:100%; height:auto; }
+  figure.fig figcaption { margin-top:.4rem; font-size:.9rem; color:#444; text-align:start; }
+  .figrow { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem; }
+  .card { border:4px solid #111; padding:1.2rem 1.4rem; margin-bottom:1.2rem; background:#fff; }
+  .card h3 { font-family:Karantina; font-size:2rem; line-height:1; margin:0 0 .6rem; }
+  .card.say { background:#bfe3ff; }
+  .card.gate { background:var(--yellow); }
+  .card.hint { background:#ffe3f3; }
+  .card ul, .card ol { margin:0; padding-inline-start:1.3rem; }
+  .card li { margin-bottom:.35rem; }
+  .card p { margin:0 0 .6rem; }
+  .num { direction:ltr; unicode-bidi:isolate; white-space:nowrap; }
+  table.key { border-collapse:collapse; width:100%; background:#fff; }
+  table.key th, table.key td { border:3px solid #111; padding:.45rem .6rem; text-align:center; vertical-align:middle; }
+  table.key th { background:#111; color:#fff; font-weight:500; }
+  table.key td.l { font-family:"Suez One"; font-size:1.4rem; background:#fff6a8; }
+  .bigword { font-family:"Suez One"; font-size:2.2rem; letter-spacing:.3rem; }
+  .answer { background:#111; color:#fff; }
+  .answer h2 em { color:#111; }
+  .answer .card { color:#111; }
+  .pic { background:#fff; border:2px solid #111; padding:.5rem; }
+  .pic svg { width:100%; height:auto; display:block; }
+  .pic p { margin:.4rem 0 0; font-size:.9rem; color:#444; }
+  .pics { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  footer { padding:2rem 3rem 3rem; }
+
+  @media (max-width:900px) {
+    .wrap { padding:0 1.2rem; }
+    .back { margin:1rem 1.2rem 0; }
+    .packs, .cols, .figrow, .pics { grid-template-columns:1fr; }
+    .flow { grid-template-columns:1fr; }
+    .flow a { border-inline-start:0; border-top:6px solid #111; }
+    .flow a:first-child { border-top:0; }
+    .band h2 { font-size:1.9rem; }
+    .stage-head .n { font-size:3.5rem; }
+    table.key { font-size:.8rem; }
+    table.key th, table.key td { padding:.3rem; }
+  }
+</style>
+<script src="room.js"></script>
+</head>
+<body class="framed">
+<div class="site">
+<a class="back" href="../../">→ לכל החדרים</a>
+<header class="hero">
+  <div class="blob1"></div><div class="blob2 halftone"></div>
+  <div class="ransom"><span class="r1">החדר</span><span class="r3">החשוך</span></div>
+  <p>בלילה נעלמה עדשה עתיקה מוויטרינה במוזיאון, והעדה היחידה היא מצלמת חריר ישנה שעמדה פתוחה כל הלילה. הקבוצות בונות מצלמת חריר, מותחות קרני אור, ומודדות את נייר הצילום כדי לגלות ליד איזו ויטרינה עמדה הדמות, ומי היא.</p>
+  <div class="facts"><span>כיתות ח׳ ומעלה</span><span>55 עד 75 דקות</span><span>קבוצות של 3 עד 5</span><span>מצלמה אחת לכל קבוצה</span><span>אור בקו ישר</span><span>תמונה הפוכה</span><span>משולשים דומים</span><span>יחס וקנה מידה</span></div>
+</header>
+
+<div class="strip">דף המורה · כל מה שצריך כדי להכין, להפעיל ולהסביר · דף המורה · כל מה שצריך כדי להכין, להפעיל ולהסביר</div>
+
+<!-- PRINT -->
+<section class="band print" id="print">
+  <div class="wrap">
+    <h2><em>הדפסה</em></h2>
+    <div class="packs">
+      <div class="pack">
+        <span class="count">9 דפים × קבוצה</span>
+        <h3>דפי התלמידים</h3>
+        <p>דפים 1 עד 7: הסיפור, ארבע המשימות, תוכנית האולם והחשודים. <b>דף 8</b> (נייר הצילום) ו<b>דף 9</b> (הסוף) נשארים אצלכם, כל אחד במעטפה משלו. <b>נייר A4 רגיל.</b></p>
+        <a class="pbtn" href="pdf/chashuch-students.pdf" target="_blank">PDF · דפי התלמידים</a>
+        <a class="pbtn alt" href="students.html" target="_blank">תצוגה בדפדפן</a>
+      </div>
+      <div class="pack">
+        <span class="count">דף 1 × קבוצה</span>
+        <h3>דף הבריסטול</h3>
+        <p>שני צינורות: צינור המצלמה, עמוק 120 מ״מ, וצינור העין שמחליק עליו. הצד המודפס כהה, והוא הולך פנימה. <b>בריסטול A4, הדפסה לרוחב.</b></p>
+        <a class="pbtn" href="pdf/chashuch-bristol.pdf" target="_blank">PDF · דף הבריסטול</a>
+        <a class="pbtn alt" href="bristol.html" target="_blank">תצוגה בדפדפן</a>
+      </div>
+      <div class="pack">
+        <span class="count">לכל קבוצה</span>
+        <h3>ציוד</h3>
+        <ul><li>ריבוע נייר כסף 4×4 ס״מ, ועוד אחד לניסוי</li><li>ריבוע נייר אפייה 5×5 ס״מ</li><li>סלוטייפ, סיכה, מספריים</li><li>סרגל ועיפרון</li><li>שתי מעטפות אצלכם: דף 8 ודף 9</li></ul>
+        <a class="pbtn" href="#answer">לדף הפתרונות</a>
+      </div>
+    </div>
+    <p class="note"><b>חשוב:</b> מדפיסים בגודל אמיתי (100%, "Actual size"), בלי "התאם לדף". בנייר הצילום (דף 8) ובבריסטול יש קו כחול שצריך להיות 10 ס״מ בדיוק: מודדים אותו לפני שמדפיסים לכל הכיתה, כי במשימה 3 מודדים את הנייר במילימטרים. שווה לבנות מצלמה אחת בעצמכם ולהסתכל דרכה על החלון של הכיתה: זה לוקח 15 דקות ומראה כמה חושך צריך.</p>
+  </div>
+</section>
+
+<!-- SLIDES -->
+<section class="band" id="slides">
+  <div class="wrap">
+    <h2><em>מצגת לכיתה</em></h2>
+    <p style="max-width:44rem">שקפים על הרקע: אור בקו ישר, למה התמונה הפוכה, משולשים דומים, גודל החור, העין, ההיסטוריה מהמוהיסטים ועד הטלפון, ושאלות לדיון. אין במצגת אף תשובה של החדר, ואפשר להציג אותה לפני החדר או אחריו. במקלדת: רווח או חץ שמאלה קדימה, חץ ימינה אחורה, N מציג הערות למורה, F מסך מלא.</p>
+    <a class="pbtn" href="slides.html" target="_blank" style="display:inline-block;padding-inline:3rem">פתיחת המצגת ←</a>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="band">
+  <div class="wrap">
+    <h2>המסלול, <em>בארבעה שלבים</em></h2>
+    <div class="flow">
+      <a href="#s1"><b>1</b><strong>בונים מצלמה</strong><small>שני צינורות, נייר כסף, חריר ומסך · 15 דק׳</small></a>
+      <a href="#s2"><b>2</b><strong>אור בקו ישר</strong><small>חמישה קווים, חמש אותיות, מילה · 10-15 דק׳</small></a>
+      <a href="#s3"><b>3</b><strong>כמה רחוק</strong><small>מודדים את הנייר, מוצאים ויטרינה · 15-20 דק׳</small></a>
+      <a href="#s4"><b>4</b><strong>מי זה היה</strong><small>גובה הדמות, ארבעה חשודים · 5-10 דק׳</small></a>
+      <a href="#answer"><b>✓</b><strong>הסוף</strong><small>ויטרינה ושם, מעטפה 3 · 5 דק׳</small></a>
+    </div>
+    <div class="figrow"><!--fig:12-chain--><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 115" role="img" aria-label="המסלול של החדר" font-family="Rubik, sans-serif" style="width:100%;height:auto;max-width:690px"><rect x="584" y="30" width="96" height="70" fill="#fff" stroke="#111" stroke-width="2.5" /><text x="632.0" y="60" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" font-family="'Suez One', serif" direction="rtl" >בונים</text><text x="632.0" y="84" font-size="12.4" text-anchor="middle" font-weight="400" fill="#444" direction="rtl" >מצלמת חריר</text><line x1="582" y1="65" x2="569" y2="65" stroke="#111" stroke-width="2.5" /><polygon points="569,65 577.1,61.1 577.1,68.9" fill="#111"/><rect x="470" y="30" width="96" height="70" fill="#bfe3ff" stroke="#111" stroke-width="2.5" /><text x="518.0" y="60" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" font-family="'Suez One', serif" direction="rtl" >קווים ישרים</text><text x="518.0" y="84" font-size="12.4" text-anchor="middle" font-weight="400" fill="#444" direction="rtl" >שרטוט, 5 אותיות</text><line x1="468" y1="65" x2="455" y2="65" stroke="#111" stroke-width="2.5" /><polygon points="455,65 463.1,61.1 463.1,68.9" fill="#111"/><rect x="356" y="30" width="96" height="70" fill="#fff" stroke="#111" stroke-width="2.5" /><text x="404.0" y="60" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" font-family="'Suez One', serif" direction="rtl" >מעטפה 2</text><text x="404.0" y="84" font-size="12.4" text-anchor="middle" font-weight="400" fill="#444" direction="rtl" >נייר הצילום</text><line x1="354" y1="65" x2="341" y2="65" stroke="#111" stroke-width="2.5" /><polygon points="341,65 349.1,61.1 349.1,68.9" fill="#111"/><rect x="242" y="30" width="96" height="70" fill="#bfe3ff" stroke="#111" stroke-width="2.5" /><text x="290.0" y="60" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" font-family="'Suez One', serif" direction="rtl" >כמה רחוק</text><text x="290.0" y="84" font-size="12.4" text-anchor="middle" font-weight="400" fill="#444" direction="rtl" >משולשים דומים</text><line x1="240" y1="65" x2="227" y2="65" stroke="#111" stroke-width="2.5" /><polygon points="227,65 235.1,61.1 235.1,68.9" fill="#111"/><rect x="128" y="30" width="96" height="70" fill="#fff" stroke="#111" stroke-width="2.5" /><text x="176.0" y="60" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" font-family="'Suez One', serif" direction="rtl" >מי זה היה</text><text x="176.0" y="84" font-size="12.4" text-anchor="middle" font-weight="400" fill="#444" direction="rtl" >גובה הדמות</text><line x1="126" y1="65" x2="113" y2="65" stroke="#111" stroke-width="2.5" /><polygon points="113,65 121.1,61.1 121.1,68.9" fill="#111"/><rect x="14" y="30" width="96" height="70" fill="#ffe800" stroke="#111" stroke-width="2.5" /><text x="62.0" y="60" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" font-family="'Suez One', serif" direction="rtl" >הסוף</text><text x="62.0" y="84" font-size="12.4" text-anchor="middle" font-weight="400" fill="#444" direction="rtl" >ויטרינה ושם</text><text x="680" y="20" font-size="15.3" text-anchor="start" font-weight="700" fill="#0078bf" direction="rtl" >מצלמה אחת לכל קבוצה, מבריסטול</text></svg><figcaption>כל החדר בשרשרת אחת, מבריסטול גזור ועד ויטרינה ושם.</figcaption></figure><!--/fig--><!--fig:12-rotate--><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 222" role="img" aria-label="מה החריר עושה לתמונה" font-family="Rubik, sans-serif" style="width:100%;height:auto;max-width:684px"><rect x="470" y="40" width="200" height="150" fill="#fff" stroke="#111" stroke-width="2" /><text x="570" y="26" font-size="15.9" text-anchor="middle" font-weight="800" fill="#111" direction="rtl" >באולם</text><g transform="translate(570 115) "><g transform="scale(1.0)"><rect x="-40" y="-10" width="50" height="40" fill="#fff" stroke="#111" stroke-width="2" /><polygon points="-46,-10 -15,-36 16,-10" fill="#ff48b0" stroke="#111" stroke-width="2"/><rect x="-22" y="8" width="12" height="22" fill="#0078bf" stroke="#111" stroke-width="1.5" /><line x1="38" y1="30" x2="38" y2="4" stroke="#111" stroke-width="4" /><circle cx="38" cy="-6" r="14" fill="#5bb36a" stroke="#111" stroke-width="2"/><circle cx="-56" cy="-42" r="9" fill="#ffe800" stroke="#111" stroke-width="1.5"/><line x1="-66" y1="30" x2="62" y2="30" stroke="#111" stroke-width="2" /></g></g><rect x="242" y="40" width="200" height="150" fill="#efe8da" stroke="#111" stroke-width="2" /><text x="342" y="26" font-size="15.9" text-anchor="middle" font-weight="800" fill="#111" direction="rtl" >על המסך, מבט מאחור</text><g transform="translate(342 115) rotate(180)"><g transform="scale(1.0)"><rect x="-40" y="-10" width="50" height="40" fill="#fff" stroke="#111" stroke-width="2" /><polygon points="-46,-10 -15,-36 16,-10" fill="#ff48b0" stroke="#111" stroke-width="2"/><rect x="-22" y="8" width="12" height="22" fill="#0078bf" stroke="#111" stroke-width="1.5" /><line x1="38" y1="30" x2="38" y2="4" stroke="#111" stroke-width="4" /><circle cx="38" cy="-6" r="14" fill="#5bb36a" stroke="#111" stroke-width="2"/><circle cx="-56" cy="-42" r="9" fill="#ffe800" stroke="#111" stroke-width="1.5"/><line x1="-66" y1="30" x2="62" y2="30" stroke="#111" stroke-width="2" /></g></g><text x="342" y="212" font-size="15.3" text-anchor="middle" font-weight="700" fill="#0078bf" direction="rtl" >סיבוב של חצי סיבוב</text><rect x="14" y="40" width="200" height="150" fill="#efe8da" stroke="#111" stroke-width="2" /><text x="114" y="26" font-size="15.9" text-anchor="middle" font-weight="800" fill="#111" direction="rtl" >על הנייר, מבט מהצד של החריר</text><g transform="translate(114 115) scale(1,-1)"><g transform="scale(1.0)"><rect x="-40" y="-10" width="50" height="40" fill="#fff" stroke="#111" stroke-width="2" /><polygon points="-46,-10 -15,-36 16,-10" fill="#ff48b0" stroke="#111" stroke-width="2"/><rect x="-22" y="8" width="12" height="22" fill="#0078bf" stroke="#111" stroke-width="1.5" /><line x1="38" y1="30" x2="38" y2="4" stroke="#111" stroke-width="4" /><circle cx="38" cy="-6" r="14" fill="#5bb36a" stroke="#111" stroke-width="2"/><circle cx="-56" cy="-42" r="9" fill="#ffe800" stroke="#111" stroke-width="1.5"/><line x1="-66" y1="30" x2="62" y2="30" stroke="#111" stroke-width="2" /></g></g><text x="114" y="212" font-size="15.3" text-anchor="middle" font-weight="700" fill="#0078bf" direction="rtl" >הפוך רק למעלה ולמטה</text></svg><figcaption>מה החריר עושה לתמונה. למעלה, המסך כמו שרואים אותו מאחור: חצי סיבוב. מימין, נייר שמוציאים מהמצלמה ומסתכלים עליו מהצד שפנה אל החור: הפוך רק למעלה ולמטה, וימין ושמאל נשארים במקום.</figcaption></figure><!--/fig--></div>
+  </div>
+</section>
+
+<!-- OPENING -->
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>פתיחה, <em>2 דקות</em></h2>
+      <div class="card say"><h3>מה אומרים לכיתה</h3>
+        <p>"הבוקר נעלמה מהמוזיאון עדשה עתיקה. מצלמות האבטחה היו כבויות. אבל באולם עמדה מצלמה ישנה מאוד, בלי חשמל, בלי סוללה, רק קופסה עם חור, והיא צילמה כל הלילה. המעבדה תפתח את נייר הצילום רק לחוקרים שמבינים איך מצלמה כזו עובדת. הקבוצה הראשונה שתגיד לי ליד איזו ויטרינה עמד הגנב, ומי הוא, פתרה את התיק."</p>
+      </div>
+    </div>
+    <div>
+      <h2>&nbsp;</h2>
+      <div class="card"><h3>חוקי המשחק</h3>
+        <ul><li>כל קבוצה מקבלת דפים 1 עד 7, דף בריסטול אחד, וציוד.</li><li>בכל שלב אפשר לבקש רמז אחד. רמז נוסף עולה דקה של המתנה, אם רוצים תחרות.</li><li>בסוף שלב 2 הקבוצה אומרת לכם מילה, ומקבלת את מעטפה 2, נייר הצילום (דף 8).</li><li>עם מספר הוויטרינה והשם הנכונים, הקבוצה מקבלת את מעטפה 3 (דף 9).</li><li>אחרי שלבים 1 ו-3 כדאי לעצור לדקה ולהסביר לכל הכיתה.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 1 -->
+<section class="band" id="s1">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">1</span><div><h2>בונים מצלמת חריר</h2><p>שני צינורות, חריר בנייר כסף, ומסך מנייר אפייה</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>גוזרים את שני הצינורות, מקפלים כשהצד הכהה בפנים, ומדביקים. בחזית של צינור A מקפלים פנימה ארבע כנפיים, ומדביקים עליהן נייר כסף עם חור סיכה. בקצה השני מותחים נייר אפייה, וצינור B מחליק עליו ומסתיר את האור. מסתכלים על חלון מואר, ועונים על ארבע שאלות קצרות: התמונה הפוכה, יד זזה בכיוון ההפוך, שני חורים נותנים שתי תמונות, וחור גדול נותן תמונה בהירה ומטושטשת.</p>
+        </div>
+        <div class="card"><h3>רקע למורה: מה קורה בקופסה</h3>
+          <p>אור הולך בקו ישר. מכל נקודה בחוץ, רק קרן אחת עוברת דרך חור קטן, ונוחתת על המסך במקום אחד. הקרן מלמעלה נוחתת למטה, והקרן מימין נוחתת משמאל. לכן התמונה מסובבת חצי סיבוב: לא תמונת מראה, אלא אותה תמונה, הפוכה בשני הכיוונים.</p>
+          <p>חור גדול מעביר יותר אור, אבל כל נקודה בחוץ נעשית כתם בגודל החור, והתמונה מטשטשת. חור קטן מדי מחשיך את התמונה, ובסוף גם מטשטש אותה בגלל עקיפה <span class="en">(diffraction)</span>. לקופסה של 120 מ״מ, החור הטוב ביותר הוא בערך חצי מילימטר, וזה בערך העובי של מחט תפירה דקה.</p>
+          <!--fig:12-straight--><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" role="img" aria-label="קרני אור דרך חריר" font-family="Rubik, sans-serif" style="width:100%;height:auto;max-width:680px"><rect x="70" y="45" width="230" height="160" fill="#2a2a2a" stroke="#111" stroke-width="2.5" /><rect x="297" y="122.5" width="6" height="5" fill="#2a2a2a" stroke="none" stroke-width="0" /><rect x="67" y="45" width="5" height="160" fill="#f4f1ea" stroke="#111" stroke-width="1.5" /><circle cx="300" cy="125" r="3" fill="#ffe800" stroke="#111" stroke-width="1"/><rect x="575" y="59" width="10" height="146" fill="#fff" stroke="#111" stroke-width="1.5" /><path d="M580 45 q 7 10 0 16 q -7 -6 0 -16 z" fill="#ff48b0" stroke="#111" stroke-width="1.2"/><line x1="580" y1="45" x2="300" y2="125" stroke="#ff48b0" stroke-width="2.5" /><line x1="300" y1="125" x2="72" y2="190.71428571428572" stroke="#ff48b0" stroke-width="2.5" /><line x1="580" y1="205" x2="300" y2="125" stroke="#0078bf" stroke-width="2.5" /><line x1="300" y1="125" x2="72" y2="59.28571428571429" stroke="#0078bf" stroke-width="2.5" /><rect x="81" y="59.28571428571429" width="10" height="117.42857142857143" fill="#fff" stroke="#111" stroke-width="1.5" /><path d="M86 190.71428571428572 q 7 -10 0 -16 q -7 6 0 16 z" fill="#ff48b0" stroke="#111" stroke-width="1.2"/><text x="580" y="228" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" direction="rtl" >הנר</text><text x="300" y="228" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" direction="rtl" >החריר</text><text x="70" y="228" font-size="17.7" text-anchor="middle" font-weight="800" fill="#111" direction="rtl" >המסך</text><text x="460" y="24" font-size="15.3" text-anchor="middle" font-weight="700" fill="#ff48b0" direction="rtl" >הקרן מלמעלה ממשיכה ישר, ונוחתת למטה</text><text x="460" y="250" font-size="15.3" text-anchor="middle" font-weight="700" fill="#0078bf" direction="rtl" >הקרן מלמטה נוחתת למעלה</text></svg><figcaption>הקרן מהלהבה עוברת בחור וממשיכה ישר, ולכן נוחתת למטה. הקרן מבסיס הנר נוחתת למעלה. על המסך מופיע נר הפוך.</figcaption></figure><!--/fig-->
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר, לכל הכיתה</h3>
+          <ul><li>"למה הפוך?" מבקשים מתלמיד אחד להחזיק פנס למעלה ומתלמיד שני לעמוד מאחורי חור באצבעות: קו ישר מלמעלה, דרך החור, ממשיך למטה.</li><li>"גם בעין שלכם יש חור, האישון, ומסך, הרשתית. התמונה עליה הפוכה, והמוח הופך אותה בחזרה."</li><li>"למה צריך את צינור B?" כי התמונה חלשה מאוד, וכל אור מבחוץ מכסה אותה.</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר</h3>
+          <p>אין עצירה. אם קבוצה לא רואה כלום, הבעיה כמעט תמיד אחת משלוש: החור לא נוקב עד הסוף, יש אור שנכנס בין הצינורות, או שמכוונים לקיר ולא לחלון. גם קבוצה שלא רואה תמונה יכולה להמשיך: שום תשובה בחדר לא תלויה במה שרואים בקופסה.</p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"הצד הכהה בפנים. הקופסה צריכה להיות חשוכה מבפנים."</li><li>"נייר האפייה מתוח כמו תוף? אם הוא מקומט, התמונה מתפזרת."</li><li>"כוונו לחלון, וכסו את הראש ואת צינור B במעיל או בבד."</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="band" id="s2">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">2</span><div><h2>אור בקו ישר</h2><p>חמישה קווים בסרגל, חמש אותיות, ומילה</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>בדף 3 מצלמה מהצד ורובוט עם שלוש נקודות. בדף 4 אותה מצלמה מלמעלה, ושתי מנורות במרחקים שונים. מכל נקודה מותחים קו ישר דרך החריר עד המסך, וקוראים את האות שליד המקום שבו הקו פוגש את המסך. חמש האותיות יוצרות מילה, והקבוצה אומרת לכם אותה.</p>
+        </div>
+        <div class="card"><h3>רקע למורה: שרטוט קרניים</h3>
+          <p>זה שרטוט קרניים <span class="en">(ray diagram)</span>, הכלי הבסיסי של האופטיקה. בשרטוט, המסך נמצא 40 מ״מ מאחורי החריר, והנקודות 80 עד 100 מ״מ לפניו, ולכן כל נקודה נוחתת בגובה שהוא 0.4 או 0.5 מהגובה שלה, בצד השני של הציר. אותיות של מלכודת עומדות בדיוק במקום שבו הקו היה נוחת אם התמונה הייתה עומדת ישר.</p>
+          <div class="pics"><div class="pic" id="raySideA"></div><div class="pic" id="rayTopA"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר</h3>
+          <ul><li>"הקווים נחתכים בחריר. מה שהיה למעלה עבר למטה, ומה שהיה משמאל עבר לימין."</li><li>"המנורה הכחולה קרובה יותר, ולכן הקו שלה נוחת רחוק יותר מהציר. דברים קרובים נראים גדולים יותר. זה הרעיון של שלב 3."</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר: נותנים את מעטפה 2</h3>
+          <p>הקבוצה אומרת את המילה:</p>
+          <p class="bigword" id="pw"></p>
+          <p id="trap2"></p>
+          <p>אם היא נכונה, נותנים את <b>דף 8, נייר הצילום</b>.</p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"מניחים את הסרגל על הנקודה ועל החריר יחד, ורק אז מותחים."</li><li>"הקו לא נעצר בחריר. הוא ממשיך באותו כיוון עד המסך."</li><li>"יצאה מילה בלי משמעות? בדקו אם הקווים חוצים את הציר בחריר."</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="band" id="s3">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">3</span><div><h2>כמה רחוק</h2><p>משולשים דומים, תוכנית, וימין ושמאל</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>בדף 5 לומדים את החוק: גובה התמונה חלקי עומק המצלמה שווה לגובה האמיתי חלקי המרחק. בדף 8 מודדים בסרגל את התמונה של כל אחת מחמש הוויטרינות שסומנו (כולן בגובה מטר, עומק המצלמה 200 מ״מ), מחשבים מרחק, ומוצאים אותה בתוכנית שבדף 6. הדמות עומדת ליד ויטרינה במרחק 6 מטרים, ובמרחק הזה יש שתי ויטרינות, 3 ו-4. כדי לדעת איזו, צריך להבין מה הנייר עושה לימין ולשמאל.</p>
+        </div>
+        <div class="card"><h3>רקע למורה: צד שמאל של הנייר</h3>
+          <p>זה הלב של החדר, ושווה לקרוא לאט. התמונה על המסך מסובבת חצי סיבוב <b>כשמסתכלים עליה מאחור</b>, כמו בצינור B. נייר הצילום, לעומת זאת, מוצא מהמצלמה ומסתכלים עליו <b>מהצד שפנה אל החריר</b>. כשמסתכלים על משהו מהצד השני, ימין ושמאל מתחלפים שוב. התוצאה: הנייר הפוך רק למעלה ולמטה, וימין ושמאל בו נכונים, כמו באולם.</p>
+          <p>קבוצה שמסובבת את הדף חצי סיבוב "כדי ליישר אותו" מקבלת את האולם במראה: הדמות עוברת ליד ויטרינה 4, והדלת עוברת לקיר הלא נכון. הדלת והשלט "יציאה" הם המפתח. בתוכנית הדלת בצד המזרחי, מימין למצלמה, ובנייר, כמו שהוא, הדלת מימין. כך יודעים שלא צריך להפוך ימין ושמאל. שלט שאותיותיו הפוכות כמו במראה הוא סימן נוסף שהדף סובב.</p>
+          <div class="pics"><div class="pic" id="phPaper"></div><div class="pic" id="phTurned"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר, לכל הכיתה</h3>
+          <ul><li>"ככל שהדבר רחוק יותר, התמונה שלו קטנה יותר, ובאותו יחס בדיוק. פי 2 רחוק, פי 2 קטן."</li><li>"איך ידעתם מה ימין ומה שמאל?" כל קבוצה מסבירה. אפשר להראות: מחזיקים את דף 8 מול החלון, מסתכלים עליו מאחור, ורואים את מה שצינור B היה מראה.</li><li>אותו חוק משמש את נאס״א בפעילות לכיתות: מודדים את התמונה של השמש דרך חריר, ומחשבים ממנה את גודל השמש.</li></ul>
+        </div>
+        <div class="card gate"><h3>אישור מעבר</h3>
+          <p>אין עצירה. הקבוצה ממשיכה לשלב 4 עם מספר הוויטרינה. הטבלה בדף הפתרונות מראה את המדידות.</p>
+          <p id="trap3"></p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"מודדים מהקו של הרצפה עד הקצה של הזכוכית, כלומר כל הוויטרינה, ישר."</li><li>"1 מטר × 200 ÷ 50 מ״מ. כמה יוצא?"</li><li>"שתי ויטרינות באותו מרחק? איפה הדלת בתוכנית, ואיפה היא בנייר?"</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 4 -->
+<section class="band" id="s4">
+  <div class="wrap">
+    <div class="stage-head"><span class="n">4</span><div><h2>מי זה היה</h2><p>גובה הדמות, וארבעה חשודים</p></div></div>
+    <div class="cols">
+      <div>
+        <div class="card"><h3>מה התלמידים עושים</h3>
+          <p>מודדים את התמונה של הדמות, מכפות הרגליים ועד הראש, ומחשבים את הגובה שלה. יש שתי דרכים. הארוכה: החוק מדף 5 עם המרחק שמצאו. הקצרה: הדמות והוויטרינה באותו מרחק, אז הדמות גבוהה מהוויטרינה פי כמה שהתמונה שלה גבוהה יותר. משווים לארבעה חשודים, ואומרים לכם את מספר הוויטרינה ואת השם.</p>
+        </div>
+        <div class="card"><h3>רקע למורה: כמה מדויק</h3>
+          <p>טעות של חצי מילימטר במדידה היא כ-2% בגובה הוויטרינה וכ-1% בגובה הדמות, כלומר עד כ-5 ס״מ בתשובה. החשודים רחוקים זה מזה 14 ס״מ, ולכן כל מדידה סבירה מגיעה לאותו אדם. מי שמקבל גובה רחוק מכל החשודים, כנראה מדד רק חלק מהדמות, או מדד את הוויטרינה בלי הבסיס שלה.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card say"><h3>מה אפשר להסביר, בסיום</h3>
+          <ul><li>"למה רק הגנבת נקלטה?" הצילום נמשך כל הלילה, ומי שעובר לא נשאר מספיק זמן במקום אחד. בשנת 1838 זה קרה באמת, בצילום של דאגר: זה כתוב בדף 9.</li><li>"מה היה קורה אם הדמות הייתה זזה?" היא הייתה נעלמת, כמו כל מי שעבר באולם בלילה.</li></ul>
+        </div>
+        <div class="card gate"><h3>הניצחון: נותנים את מעטפה 3</h3>
+          <p>הקבוצה אומרת:</p>
+          <p class="bigword" id="final" style="font-size:1.8rem;letter-spacing:0"></p>
+          <p>עם שני החלקים נכונים נותנים את <b>דף 9</b>, והקבוצה קוראת אותו בקול. אם רק אחד מהם נכון, אומרים איזה, ומחזירים לבדוק את השני.</p>
+        </div>
+        <div class="card hint"><h3>רמזים כשנתקעים</h3>
+          <ul><li>"הדמות והוויטרינה עומדות באותו מקום. כמה פעמים התמונה של הדמות נכנסת בתמונה של הוויטרינה?"</li><li>"מודדים עד קצה הראש, לא עד הכתפיים."</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANSWER KEY -->
+<section class="band answer" id="answer">
+  <div class="wrap">
+    <h2><em>דף הפתרונות</em></h2>
+    <div class="card" style="overflow-x:auto">
+      <h3>שלב 2: המילה</h3>
+      <table class="key" id="keyRays"></table>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <h3>שלב 3: הוויטרינות</h3>
+      <table class="key" id="keyCases"></table>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>האולם כמו שהוא באמת</h3><div class="pic" id="phHall"></div><p style="margin-top:.6rem">בכחול: מה מודדים בכל ויטרינה. בוורוד: מה מודדים בדמות.</p></div>
+      <div class="card"><h3>בתוכנית</h3><div class="pic" id="planA"></div></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>השרשרת כולה</h3><div id="chain"></div></div>
+      <div class="card"><h3>מה אומרת תשובה לא נכונה</h3><div id="wrong"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>כל העובדות בדף הזה, עם המקורות שלהן, נמצאות בפרק "החדר החשוך" ב<a href="../../book/#ch-12-chashuch">ספר המלווה למורה</a>.</p>
+  <p>חדרי בריחה מנייר · <a href="../../" style="color:#111">לכל החדרים</a></p>
+</footer>
+
+<script>
+  const R = window.ROOM;
+  const $ = (id) => document.getElementById(id);
+  const num = (s) => '<span class="num">' + s + '</span>';
+  const pts = [...R.RAY.side.points, ...R.RAY.top.points];
+  const c3 = R.CASES.find((c) => c.n === R.THIEF_CASE), c4 = R.CASES.find((c) => c.n === R.TRAP_CASE);
+  const mark = (n) => R.VISIBLE.find((c) => c.n === n).mark;
+
+  $('pw').textContent = R.PASSWORD;
+  $('trap2').innerHTML = 'קבוצה שקראה <b>' + pts.map((p) => p.trap).join('') + '</b> חשבה שהתמונה עומדת ישר: הקווים שלה לא חצו את הציר בחריר. לא נותנים את המעטפה.';
+  $('trap3').innerHTML = 'קבוצה שאומרת <b>ויטרינה ' + R.TRAP_CASE + '</b> סובבה את הדף חצי סיבוב. שואלים: "איפה הדלת בתוכנית, ואיפה בנייר?"';
+  $('final').textContent = 'ויטרינה ' + R.THIEF_CASE + ', ' + R.CULPRIT.name;
+
+  $('raySideA').innerHTML = R.raySVG('side', { answer: true });
+  $('rayTopA').innerHTML = R.raySVG('top', { answer: true });
+  $('phPaper').innerHTML = R.photoSVG('paper', { marks: true }) + '<p>הנייר כמו שהקבוצות מקבלות אותו: הפוך רק למעלה ולמטה. הדלת מימין, כמו בתוכנית, והדמות ליד <b>' + mark(R.THIEF_CASE) + '</b>, ויטרינה ' + R.THIEF_CASE + '.</p>';
+  $('phTurned').innerHTML = R.photoSVG('turned', { marks: true }) + '<p>המלכודת: אותו דף, מסובב חצי סיבוב. הכל נראה עומד, אבל הדלת עברה לשמאל, השלט כמו במראה, והדמות "ליד" ויטרינה ' + R.TRAP_CASE + '.</p>';
+  $('phHall').innerHTML = R.photoSVG('hall', { marks: true, answer: true });
+  $('planA').innerHTML = R.planSVG({ answer: true });
+
+  let t = '<tr><th>נקודה</th><th>מה</th><th>נוחתת על המסך</th><th>אות</th><th>אם חושבים שהתמונה ישרה</th></tr>';
+  pts.forEach((p) => { t += '<tr><td>' + p.n + '</td><td>' + p.name + '</td><td>' + num((p.land > 0 ? '+' : '') + p.land + ' mm') + '</td><td class="l">' + p.letter + '</td><td>' + p.trap + '</td></tr>'; });
+  $('keyRays').innerHTML = t;
+
+  t = '<tr><th>בנייר</th><th>גובה התמונה</th><th>החשבון</th><th>מרחק</th><th>ויטרינה</th></tr>';
+  R.VISIBLE.forEach((c) => {
+    const near = R.VISIBLE.filter((o) => o.z === c.z).length > 1;
+    t += '<tr><td class="l">' + c.mark + '</td><td>' + num(c.img.toFixed(1) + ' mm') + '</td><td>' + num('1 × 200 ÷ ' + c.img.toFixed(1)) + '</td><td>' + num(c.z + ' m') + '</td><td class="l">' + c.n + (near ? '<br><small style="font-family:Rubik;font-size:.75rem">' + (c.x < 0 ? 'מערב, משמאל' : 'מזרח, מימין') + '</small>' : '') + '</td></tr>';
+  });
+  t += '<tr><td class="l">?</td><td>' + num(R.THIEF_IMG.toFixed(1) + ' mm') + '</td><td>' + num(R.THIEF_IMG.toFixed(1) + ' ÷ ' + R.imgHeight(1, R.THIEF.z).toFixed(1) + ' × 100') + '</td><td>' + num(R.THIEF.z + ' m') + '</td><td class="l">' + R.THIEF_H + ' ס״מ</td></tr>';
+  $('keyCases').innerHTML = t;
+
+  $('chain').innerHTML =
+    '<p><b>שלב 2:</b> ' + pts.map((p) => p.n + '→' + p.letter).join(', ') + '</p>' +
+    '<p><b>המילה:</b> ' + R.PASSWORD + ' (מעטפה 2)</p>' +
+    '<p><b>שלב 3:</b> הדמות ליד ' + mark(R.THIEF_CASE) + ', 6 מטרים, הצד המערבי: ויטרינה ' + R.THIEF_CASE + '</p>' +
+    '<p><b>שלב 4:</b> ' + num(R.THIEF_IMG.toFixed(1)) + ' מ״מ, כלומר ' + R.THIEF_H + ' ס״מ: ' + R.CULPRIT.name + ', ' + R.CULPRIT.role + '</p>' +
+    '<p><b>הסוף:</b> "ויטרינה ' + R.THIEF_CASE + ', ' + R.CULPRIT.name + '" (מעטפה 3)</p>';
+  const others = R.SUSPECTS.filter((s) => s !== R.CULPRIT).map((s) => s.name + ' ' + s.h).join(', ');
+  $('wrong').innerHTML = '<ul>' +
+    '<li><b>מילה אחרת בשלב 2</b>: קווים שלא עברו דרך החריר, או "תמונה ישרה". כל אות של מלכודת עומדת בדיוק בצד הנגדי לאות הנכונה.</li>' +
+    '<li><b>ויטרינה ' + R.TRAP_CASE + '</b>: הדף סובב חצי סיבוב. השם עדיין יוצא נכון, כי שתי הוויטרינות באותו מרחק.</li>' +
+    '<li><b>חשוד אחר</b> (' + others + '): בדרך כלל מדידה של חלק מהדמות, או של הזכוכית בלי הבסיס.</li>' +
+    '<li><b>מרחקים שלא מתאימים לתוכנית</b>: המדידה הייתה של הצד של הוויטרינה ולא של הגובה, או שהדף הודפס לא ב-100%. בודקים את הקו הכחול.</li></ul>';
+</script>
+</div>
+</body>
+</html>

@@ -1119,6 +1119,240 @@ FIGS = {
 }
 
 
+# ---- chapter 12: the dark room ----
+def box_cam(x, y, w, h, hole_y, sw=2.5):
+    """A pinhole box seen from the side: screen on the left at x, hole on the right at x+w."""
+    s = rect(x, y, w, h, "#2a2a2a", INK, sw)
+    s += rect(x + w - 3, hole_y - 2.5, 6, 5, "#2a2a2a", "none", 0)
+    s += rect(x - 3, y, 5, h, "#f4f1ea", INK, 1.5)
+    s += f'<circle cx="{x + w}" cy="{hole_y}" r="3" fill="{YEL}" stroke="{INK}" stroke-width="1"/>'
+    return s
+
+
+def candle(x, base, hgt, up=True, color=PINK):
+    """A candle with a flame. up=False draws it upside down (an image of one)."""
+    d = 1 if up else -1
+    top = base - d * hgt
+    s = rect(x - 5, min(base, top + d * 14), 10, abs(base - (top + d * 14)), "#fff", INK, 1.5)
+    fl = f'M{x} {top} q {7} {10 * d} 0 {16 * d} q {-7} {-6 * d} 0 {-16 * d} z'
+    return s + f'<path d="{fl}" fill="{color}" stroke="{INK}" stroke-width="1.2"/>'
+
+
+def f12_chain():
+    steps = [("בונים", "מצלמת חריר"), ("קווים ישרים", "שרטוט, 5 אותיות"), ("מעטפה 2", "נייר הצילום"),
+             ("כמה רחוק", "משולשים דומים"), ("מי זה היה", "גובה הדמות"), ("הסוף", "ויטרינה ושם")]
+    W, bw, gap = 690, 96, 18
+    s = ""
+    for i, (h, sub) in enumerate(steps):
+        x = W - 10 - bw - i * (bw + gap)
+        fill = YEL if i == 5 else (LBLUE if i % 2 else "#fff")
+        s += rect(x, 30, bw, 70, fill, INK, 2.5)
+        s += t(x + bw / 2, 60, h, 15, weight=800, font=HEAD) + t(x + bw / 2, 84, sub, 10.5, fill="#444")
+        if i < 5:
+            s += arrow(x - 2, 65, x - gap + 3, 65)
+    s += t(W - 10, 20, "מצלמה אחת לכל קבוצה, מבריסטול", 13, anchor="end", weight=700, fill=BLUE)
+    return svg(W, 115, s, "המסלול של החדר")
+
+
+def f12_straight():
+    W, y0, xh, xs = 680, 125, 300, 70
+    s = box_cam(xs, 45, xh - xs, 160, y0)
+    tip, base, xc = 45, 205, 580
+    s += candle(xc, base, base - tip)
+    k = (xh - xs) / (xc - xh)
+    yt, yb = y0 + (y0 - tip) * k, y0 - (base - y0) * k
+    s += line(xc, tip, xh, y0, PINK, 2.5) + line(xh, y0, xs + 2, yt, PINK, 2.5)
+    s += line(xc, base, xh, y0, BLUE, 2.5) + line(xh, y0, xs + 2, yb, BLUE, 2.5)
+    s += candle(xs + 16, yb, yt - yb, up=False)
+    s += t(xc, 228, "הנר", 15, weight=800) + t(xh, 228, "החריר", 15, weight=800) + t(xs, 228, "המסך", 15, weight=800)
+    s += t(460, 24, "הקרן מלמעלה ממשיכה ישר, ונוחתת למטה", 13, weight=700, fill=PINK)
+    s += t(460, 250, "הקרן מלמטה נוחתת למעלה", 13, weight=700, fill=BLUE)
+    return svg(W, 262, s, "קרני אור דרך חריר")
+
+
+def house(k=1.0):
+    """A small asymmetric scene, centred on 0,0: a house, a tree on its right, the sun up on its left."""
+    s = f'<g transform="scale({k})">'
+    s += rect(-40, -10, 50, 40, "#fff", INK, 2) + f'<polygon points="-46,-10 -15,-36 16,-10" fill="{PINK}" stroke="{INK}" stroke-width="2"/>'
+    s += rect(-22, 8, 12, 22, BLUE, INK, 1.5)
+    s += line(38, 30, 38, 4, INK, 4) + f'<circle cx="38" cy="-6" r="14" fill="#5bb36a" stroke="{INK}" stroke-width="2"/>'
+    s += f'<circle cx="-56" cy="-42" r="9" fill="{YEL}" stroke="{INK}" stroke-width="1.5"/>'
+    s += line(-66, 30, 62, 30, INK, 2) + "</g>"
+    return s
+
+
+def f12_rotate(three=True):
+    panels = [("באולם", "", ""), ("על המסך, מבט מאחור", "rotate(180)", "סיבוב של חצי סיבוב")]
+    if three:
+        panels.append(("על הנייר, מבט מהצד של החריר", "scale(1,-1)", "הפוך רק למעלה ולמטה"))
+    W = 228 * len(panels)
+    s = ""
+    for i, (title, tr, sub) in enumerate(panels):
+        x = W - 114 - i * 228
+        s += rect(x - 100, 40, 200, 150, "#fff" if i == 0 else "#efe8da", INK, 2)
+        s += t(x, 26, title, 13.5, weight=800)
+        s += f'<g transform="translate({x} 115) {tr}">' + house() + "</g>"
+        if sub:
+            s += t(x, 212, sub, 13, weight=700, fill=BLUE)
+    return svg(W, 222, s, "מה החריר עושה לתמונה")
+
+
+def f12_turn():
+    return f12_rotate(three=False)
+
+
+def f12_similar():
+    W, hx, y0 = 680, 230, 110
+    s = line(30, y0, 660, y0, GREY, 1.5, 'stroke-dasharray="5 5"')
+    s += rect(600, 20, 22, 180, YEL, INK, 2) + rect(60, y0 - 47, 12, 94, YEL, INK, 2)
+    s += line(611, 20, hx, y0, PINK, 2.5) + line(611, 200, hx, y0, PINK, 2.5)
+    s += line(hx, y0, 66, y0 + 47, PINK, 2.5) + line(hx, y0, 66, y0 - 47, PINK, 2.5)
+    s += rect(hx - 3, 20, 6, y0 - 26, INK, "none", 0) + rect(hx - 3, y0 + 6, 6, 94, INK, "none", 0)
+    s += line(hx, 224, 611, 224, BLUE, 2) + t((hx + 611) / 2, 246, "המרחק", 15, weight=800, fill=BLUE)
+    s += line(66, 224, hx, 224, BLUE, 2) + t((66 + hx) / 2, 246, "עומק המצלמה", 15, weight=800, fill=BLUE)
+    s += t(648, 106, "הגובה", 14, weight=800, fill=BLUE) + t(648, 124, "האמיתי", 14, weight=800, fill=BLUE)
+    s += t(32, 106, "גובה", 14, weight=800, fill=BLUE) + t(32, 124, "התמונה", 14, weight=800, fill=BLUE)
+    s += t(345, 282, "גובה התמונה ÷ עומק המצלמה = הגובה האמיתי ÷ המרחק", 15, weight=800)
+    return svg(W, 295, s, "משולשים דומים")
+
+
+def f12_holesize():
+    W = 680
+    s = ""
+    for i, (title, hole, sub) in enumerate([("חור קטן", 4, "כל נקודה נעשית כתם קטן: חד, אבל חשוך"),
+                                           ("חור גדול", 22, "כל נקודה נעשית כתם גדול: בהיר, אבל מטושטש")]):
+        x0, y0 = 350 - i * 340, 92
+        xh, xs = x0 + 160, x0 + 12
+        s += t(x0 + 160, 24, title, 16, weight=800, font=HEAD)
+        s += rect(xs, 40, xh - xs, 104, "#2a2a2a", INK, 2)
+        s += rect(xh - 3, 40, 6, y0 - 40 - hole / 2, INK, "none", 0) + rect(xh - 3, y0 + hole / 2, 6, 144 - y0 - hole / 2, INK, "none", 0)
+        s += rect(xs - 4, 40, 5, 104, "#f4f1ea", INK, 1.2)
+        px, py = x0 + 305, 56
+        s += f'<circle cx="{px}" cy="{py}" r="6" fill="{YEL}" stroke="{INK}" stroke-width="1.5"/>'
+        k = (xh - xs) / (px - xh)
+        ys = []
+        for e in (-hole / 2, hole / 2):
+            yb = y0 + e + (y0 + e - py) * k
+            ys.append(yb)
+            s += line(px, py, xh, y0 + e, PINK, 1.5) + line(xh, y0 + e, xs, yb, PINK, 1.5)
+        s += rect(xs - 6, min(ys), 9, abs(ys[1] - ys[0]), PINK, INK, 1.2)
+        s += t(x0 + 160, 170, sub, 12, weight=700, fill=BLUE)
+    return svg(W, 182, s, "גודל החור")
+
+
+def f12_eye():
+    W = 680
+    s = f'<ellipse cx="300" cy="125" rx="170" ry="95" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+    s += f'<path d="M466 85 q 30 40 0 80" fill="{LBLUE}" stroke="{INK}" stroke-width="2"/>'
+    s += f'<ellipse cx="440" cy="125" rx="14" ry="38" fill="{LBLUE}" stroke="{INK}" stroke-width="2"/>'
+    s += f'<path d="M150 55 q -40 70 0 140" fill="none" stroke="{PINK}" stroke-width="7"/>'
+    s += candle(630, 170, 90)
+    k = (440 - 143) / (630 - 440)
+    s += line(630, 80, 440, 125, PINK, 2) + line(440, 125, 143, 125 + 45 * k, PINK, 2)
+    s += line(630, 170, 440, 125, BLUE, 2) + line(440, 125, 143, 125 - 45 * k, BLUE, 2)
+    s += t(470, 24, "קרנית ועדשה", 14, weight=800) + line(450, 32, 442, 84, INK, 1)
+    s += t(150, 24, "הרשתית: התמונה הפוכה", 14, weight=800, fill=PINK)
+    s += line(140, 240, 440, 240, BLUE, 2) + t(290, 258, "בערך 2 ס״מ", 13, weight=800, fill=BLUE)
+    return svg(W, 266, s, "העין כמצלמה")
+
+
+def f12_timeline():
+    ev = [("המאות ה-4 עד ה-3 לפנה״ס", "הכתבים המוהיסטיים"), ("יוון העתיקה", "\"בעיות\": למה עיגולים?"),
+          ("1011 עד 1021", "אבן אל-היית׳ם"), ("בערך 1500", "לאונרדו"),
+          ("1544", "פריסיוס והליקוי"), ("1558", "דלה פורטה"), ("1604", "קפלר: השם, והעין"),
+          ("1826 עד 1827", "ניאפס"), ("1838", "דאגר"), ("1969", "חיישן CCD")]
+    W, y = 690, 92
+    s = line(20, y, 670, y, INK, 3)
+    step = 560 / (len(ev) - 1)
+    for i, (yr, txt) in enumerate(ev):
+        x = 610 - i * step
+        up = i % 2 == 0
+        s += f'<circle cx="{x:.1f}" cy="{y}" r="6" fill="{PINK if i in (2, 6, 8) else YEL}" stroke="{INK}" stroke-width="2"/>'
+        s += line(x, y + (-8 if up else 8), x, y + (-24 if up else 24), INK, 1.2)
+        ty = y - 50 if up else y + 42
+        s += t(x, ty, yr, 10.5, weight=800, fill=BLUE) + t(x, ty + 15, txt, 10)
+    return svg(W, 172, s, "ציר הזמן של מצלמת החריר")
+
+
+def f12_blur():
+    W, x0, y0, w, h = 680, 70, 40, 560, 160
+    pts = lambda f: " ".join(f"{x0 + i * 7:.1f},{y0 + h - min(h, f(i)):.1f}" for i in range(1, 81))
+    geo, dif = (lambda i: i * 1.6), (lambda i: 1500 / i)
+    s = line(x0, y0 + h, x0 + w, y0 + h, INK, 2) + line(x0, y0, x0, y0 + h, INK, 2)
+    s += f'<polyline points="{pts(geo)}" fill="none" stroke="{BLUE}" stroke-width="2.5" stroke-dasharray="7 4"/>'
+    s += f'<polyline points="{pts(dif)}" fill="none" stroke="{PINK}" stroke-width="2.5" stroke-dasharray="7 4"/>'
+    s += f'<polyline points="{pts(lambda i: geo(i) + dif(i))}" fill="none" stroke="{INK}" stroke-width="3.5"/>'
+    bx = x0 + (1500 / 1.6) ** 0.5 * 7
+    s += line(bx, y0 + 8, bx, y0 + h, YEL, 6) + t(bx, y0 - 2, "הכי חד", 13, weight=800)
+    s += t(x0 + w, y0 + h + 22, "חור גדול יותר ←", 12, anchor="end", weight=700) + t(x0 + 6, y0 - 12, "כמה מטושטש", 12, anchor="start", weight=700)
+    s += t(x0 + 470, y0 + 40, "צל החור: גדל עם החור", 12, weight=700, fill=BLUE)
+    s += t(x0 + 230, y0 + 75, "עקיפה: גדלה כשהחור קטן", 12, weight=700, fill=PINK)
+    return svg(W, 228, s, "החור הטוב ביותר")
+
+
+def f12_eclipse():
+    W = 680
+    s = f'<circle cx="575" cy="48" r="30" fill="{YEL}" stroke="{INK}" stroke-width="2"/><circle cx="594" cy="38" r="27" fill="#fff" stroke="none"/>'
+    s += t(575, 100, "השמש בליקוי חלקי", 12.5, weight=800)
+    s += f'<path d="M40 70 q 120 -50 260 0 q 110 -45 200 10" fill="none" stroke="#3d8f4b" stroke-width="22" stroke-linecap="round" stroke-dasharray="30 9"/>'
+    s += t(270, 24, "פתחים קטנים בין העלים", 12.5, weight=800, fill="#3d8f4b")
+    for x in (120, 280, 440):
+        s += line(560, 60, x, 196, "#e0b000", 1, 'stroke-dasharray="4 4"')
+    s += line(30, 214, 650, 214, INK, 2)
+    for x in (110, 200, 290, 380, 470):
+        s += f'<circle cx="{x}" cy="198" r="13" fill="{YEL}" stroke="{INK}" stroke-width="1.2"/><circle cx="{x - 8}" cy="{205}" r="12" fill="#fff"/>'
+    s += t(290, 244, "על הקרקע: הרבה ליקויים קטנים, הפוכים", 13, weight=800, fill=PINK)
+    return svg(W, 256, s, "ליקוי חמה מתחת לעץ")
+
+
+def f12_kit():
+    W = 680
+    s = t(660, 22, "לכל קבוצה", 16, anchor="end", weight=800, font=HEAD)
+    for i in range(7):
+        x = 612 - i * 16
+        s += rect(x, 40 + i * 3, 48, 68, "#fff", INK, 1.8)
+    s += t(560, 150, "דפי תלמידים 1-7", 13, weight=800) + t(560, 168, "A4 רגיל", 12)
+    s += rect(330, 50, 110, 62, "#fff", INK, 1.8) + rect(338, 58, 52, 46, "#333", "none", 0) + rect(396, 58, 38, 46, "#333", "none", 0)
+    s += t(385, 150, "בריסטול אחד", 13, weight=800) + t(385, 168, "לרוחב, 100%", 12)
+    env = lambda x, y, col: rect(x, y, 100, 66, col, INK, 2) + f'<path d="M{x} {y} L{x + 50} {y + 36} L{x + 100} {y}" fill="none" stroke="{INK}" stroke-width="2"/>'
+    s += env(190, 45, YEL) + t(240, 140, "מעטפה 2: אצלכם", 13, weight=800, fill=PINK) + t(240, 158, "דף 8, נייר הצילום", 11.5) + t(240, 174, "ניתנת עם המילה", 11.5)
+    s += env(40, 45, YEL) + t(90, 140, "מעטפה 3: אצלכם", 13, weight=800, fill=PINK) + t(90, 158, "דף 9, הסוף", 11.5) + t(90, 174, "ניתנת עם ויטרינה ושם", 11.5)
+    s += t(660, 205, "ציוד: נייר כסף, נייר אפייה, סלוטייפ, סיכה, מספריים, סרגל, עיפרון", 12.5, anchor="end")
+    return svg(W, 215, s, "מה מכינים לכל קבוצה")
+
+
+def f12_lesson():
+    W = 680
+    parts = [("פתיחה", 2, "#ddd"), ("1 · בונים", 15, LBLUE), ("2 · קווים", 12, YEL), ("3 · כמה רחוק", 18, LBLUE),
+             ("4 · מי", 8, YEL), ("סיכום", 5, "#ddd")]
+    total = sum(p[1] for p in parts)
+    sc = 640 / total
+    x = 660
+    s = t(660, 22, f"שיעור של כ-{total} דקות (זמנים ממוצעים)", 14, anchor="end", weight=800)
+    for i, (name, m, col) in enumerate(parts):
+        w = m * sc
+        s += rect(x - w, 40, w, 46, col, INK, 2)
+        if m > 5:
+            s += t(x - w / 2, 60, name, 12, weight=800) + t(x - w / 2, 78, f"{m} דק׳", 11)
+        else:
+            s += t(x - w / 2, 106, name, 10.5)
+        if i in (1, 3):
+            s += t(x - w + 8, 124, "▲", 12, fill=BLUE, rtl=False)
+        if i in (2, 4):
+            s += line(x - w, 30, x - w, 96, PINK, 4)
+            s += t(x - w, 146 if i == 2 else 166, "המילה + מעטפה 2" if i == 2 else "ויטרינה ושם + מעטפה 3", 12, weight=800, fill=PINK)
+        x -= w
+    s += t(660, 146, "▲ הסבר קצר לכל הכיתה", 11.5, anchor="end", fill=BLUE)
+    return svg(W, 178, s, "מהלך השיעור")
+
+
+FIGS.update({
+    "12-chain": f12_chain, "12-straight": f12_straight, "12-turn": f12_turn, "12-rotate": f12_rotate,
+    "12-similar": f12_similar, "12-holesize": f12_holesize, "12-blur": f12_blur, "12-eye": f12_eye,
+    "12-timeline": f12_timeline, "12-eclipse": f12_eclipse, "12-kit": f12_kit, "12-lesson": f12_lesson,
+})
+
+
 NO_SCALE = {"01-chain", "01-wheel", "01-bit", "01-scope"}
 
 

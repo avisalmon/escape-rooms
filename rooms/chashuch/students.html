@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>החדר החשוך · דפי התלמידים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size:A4 portrait; margin:0; }
+  .cover-title { display:flex; flex-wrap:wrap; gap:2mm; margin:6mm 0 8mm; }
+  .cover-title span { font-family:"Suez One"; font-size:34pt; padding:0 4mm; box-shadow:1.5mm 1.5mm 0 #111; }
+  .cover-title span:nth-child(1) { background:var(--yellow); transform:rotate(-2deg); }
+  .cover-title span:nth-child(2) { background:#111; color:#fff; transform:rotate(2deg); }
+  .story { font-size:12.5pt; line-height:1.6; }
+  .art { display:block; margin:2mm auto; direction:ltr; }
+  .art text { font-family:Rubik, sans-serif; }
+  table.work { width:100%; border-collapse:collapse; margin-top:2mm; }
+  table.work td, table.work th { border:.4mm solid #111; padding:1mm 2mm; height:11mm; text-align:center; }
+  table.work th { background:#111; color:#fff; font-weight:500; font-size:10pt; height:auto; }
+  table.work td.mk { font-family:"Suez One"; font-size:15pt; color:var(--pink); width:18mm; }
+  .word { display:flex; gap:2mm; margin:3mm 0 6mm; }
+  .word span { width:15mm; height:17mm; border:.6mm solid #111; position:relative; background:#fff; }
+  .word span small { position:absolute; bottom:-5mm; left:0; right:0; text-align:center; font-size:8pt; color:#666; }
+  .num { direction:ltr; unicode-bidi:isolate; white-space:nowrap; }
+  .blank { display:inline-block; min-width:24mm; height:9mm; border-bottom:.5mm solid #111; vertical-align:bottom; }
+  .envelope { border:1mm dashed var(--pink); padding:2mm 4mm; font-size:10pt; color:var(--pink); font-weight:800; margin-bottom:5mm; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+  .rule { font-size:13pt; text-align:center; background:#fff; border:.8mm solid #111; padding:3mm; margin:3mm 0; }
+  .rule b { color:var(--blue); }
+  .suspects { display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:3mm 0; }
+  .suspect { border:.7mm solid #111; padding:3mm 4mm; display:grid; grid-template-columns:20mm 1fr; gap:3mm; align-items:center; }
+  .suspect .h { font-family:"Suez One"; font-size:20pt; text-align:center; background:var(--yellow); border:.5mm solid #111; padding:1mm 0; line-height:1.1; }
+  .suspect .h small { display:block; font-family:Rubik; font-size:8pt; }
+  .suspect b { font-size:13pt; }
+  .suspect p { margin:0; font-size:10pt; }
+  .labnote { background:#fff; border:.8mm solid #111; padding:3mm 4mm; font-size:10.5pt; margin-bottom:3mm; }
+  .labnote h3 { margin-bottom:1mm; }
+  .photo { display:block; margin:0 auto; direction:ltr; }
+  .calib { direction:ltr; margin:3mm auto 0; display:block; }
+  .check-box { display:inline-block; width:4.5mm; height:4.5mm; border:.5mm solid #111; vertical-align:middle; margin:0 1mm; }
+</style>
+<script src="room.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <span><b>החדר החשוך · דפי התלמידים</b> &nbsp; <span class="note">9 דפי A4 רגילים, סט אחד לכל קבוצה. דף 8 ודף 9 נשארים אצל המורה, כל אחד במעטפה. להדפיס בגודל 100%.</span></span>
+  <span><a href="index.html">לדף המורה</a> &nbsp; <button onclick="window.print()">הדפסה</button></span>
+</div>
+
+<!-- Page 1: story -->
+<section class="sheet portrait">
+  <p class="kicker">חדר בריחה מנייר · חדר 12</p>
+  <div class="cover-title"><span>החדר</span><span>החשוך</span></div>
+  <div class="story">
+    <p>הבוקר, כשהמוזיאון נפתח, ויטרינה אחת באולם הגדול הייתה ריקה. <b>העדשה העתיקה</b>, הפריט היקר ביותר באולם, נעלמה. מצלמות האבטחה היו כבויות כל הלילה בגלל תקלה, והאורות באולם, כרגיל, נשארו דלוקים.</p>
+    <p>אבל בפינת האולם עומד מוצג ישן: <b>מצלמת חריר</b> <span class="en">(pinhole camera)</span>, קופסה גדולה עם חור קטן בחזית ונייר צילום בפנים. מישהו שכח לסגור את החור, והמצלמה צילמה את האולם <b>כל הלילה</b>.</p>
+    <p>בצילום ארוך כל כך, מי שעובר ולא נעצר לא משאיר שום סימן. רק מי שעמד במקום הרבה זמן נקלט. ומישהו עמד ליד ויטרינה.</p>
+    <p>המעבדה תפתח את נייר הצילום רק לחוקרים שמבינים איך מצלמה כזו עובדת. אז קודם בונים אחת.</p>
+  </div>
+  <div class="box">
+    <h3>ארבע משימות, בסדר הזה</h3>
+    <ol>
+      <li><b>בונים מצלמה:</b> מבריסטול, נייר כסף ונייר אפייה, ומסתכלים דרכה.</li>
+      <li><b>אור בקו ישר:</b> שרטוט, סרגל, ומילה אחת. אומרים אותה למורה ומקבלים את נייר הצילום.</li>
+      <li><b>כמה רחוק:</b> מודדים את הנייר ומוצאים ליד איזו ויטרינה עמדה הדמות.</li>
+      <li><b>מי זה היה:</b> מחשבים את גובה הדמות ומוצאים את החשוד.</li>
+    </ol>
+  </div>
+  <div class="tip"><b>בקבוצה</b> מחלקים תפקידים: מי גוזר, מי מדביק, מי מודד, מי כותב ומי בודק. בכל משימה מחליפים.</div>
+  <div class="box">
+    <h3>מה יש לכם</h3>
+    <p>7 דפי משימה (הדפים האלה), דף בריסטול אחד, ריבוע נייר כסף, ריבוע נייר אפייה, סלוטייפ, סיכה, מספריים, סרגל ועיפרון.</p>
+  </div>
+  <div class="foot"><span>החדר החשוך · דפי תלמידים</span><span>1 / 9</span></div>
+</section>
+
+<!-- Page 2: task 1, build -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">1</span><div><p class="kicker">משימה ראשונה</p><h2>בונים מצלמת חריר</h2></div></div>
+  <p>מצלמת חריר היא קופסה חשוכה עם חור קטן בצד אחד ומסך בצד השני. לזה קראו פעם <b>קמרה אובסקורה</b> <span class="en">(camera obscura)</span>, בלטינית "חדר חשוך". שלכם תהיה משני צינורות: <b>צינור המצלמה</b> <span class="en">(A)</span>, עם החור והמסך, ו<b>צינור העין</b> <span class="en">(B)</span>, שמסתיר את האור מהמסך.</p>
+  <div class="box">
+    <h3>מה עושים</h3>
+    <ol>
+      <li>גוזרים את A ואת B מדף הבריסטול, לאורך הקווים האפורים המקווקווים.</li>
+      <li>מקפלים לאורך כל הקווים הוורודים, <b>כשהצד המודפס הכהה בפנים</b>. ככה הקופסה חשוכה מבפנים.</li>
+      <li>מגלגלים את A לצינור מרובע ומדביקים את לשונית ההדבקה בסלוטייפ לאורך כל הצינור.</li>
+      <li>בקצה של A יש ארבע כנפיים. מקפלים אותן פנימה ומדביקים. נוצרת חזית עם חלון מרובע.</li>
+      <li>מדביקים את נייר הכסף על החלון, מבחוץ, מתוח וחלק. דוקרים בסיכה <b>חור אחד קטן</b> באמצע. זה <b>החריר</b>.</li>
+      <li>על הקצה השני של A מותחים את נייר האפייה, כמו עור של תוף, ומדביקים. זה <b>המסך</b>.</li>
+      <li>מגלגלים גם את B לצינור, ומלבישים אותו על הקצה של A עם המסך, כס״מ וחצי פנימה.</li>
+      <li>מצמידים את B לעין, סוגרים את העין השנייה, ומכוונים את החריר לחלון מואר.</li>
+    </ol>
+  </div>
+  <svg class="art" id="buildArt" width="180mm" height="42mm" viewBox="0 0 180 42"></svg>
+  <div class="tip"><b>זהירות</b> אף פעם לא מכוונים את המצלמה, ולא שום דבר אחר, ישר אל השמש.</div>
+  <div class="box">
+    <h3>מה גיליתם?</h3>
+    <p>מה שעומד מול החריר נראה על המסך: <span class="check-box"></span> ישר &nbsp; <span class="check-box"></span> הפוך</p>
+    <p>מישהו מזיז יד מימין לשמאל מול החריר. על המסך היא זזה: <span class="check-box"></span> מימין לשמאל &nbsp; <span class="check-box"></span> משמאל לימין</p>
+    <p>דוקרים חור שני, ליד הראשון. כמה תמונות על המסך? <span class="blank"></span></p>
+    <p>בריבוע נייר כסף חדש עושים חור גדול, בעיפרון, ומחליפים. התמונה עכשיו:<br><span class="check-box"></span> בהירה יותר &nbsp; <span class="check-box"></span> חשוכה יותר &nbsp; · &nbsp; <span class="check-box"></span> חדה יותר &nbsp; <span class="check-box"></span> מטושטשת יותר</p>
+  </div>
+  <div class="foot"><span>החדר החשוך · משימה 1</span><span>2 / 9</span></div>
+</section>
+
+<!-- Page 3: task 2, side view -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">2</span><div><p class="kicker">משימה שנייה</p><h2>אור הולך בקו ישר</h2></div></div>
+  <p>המעבדה רוצה לדעת שאתם מבינים <b>למה</b> המצלמה הופכת את העולם. הנה הסוד: <b>אור הולך בקו ישר</b>. מכל נקודה בעולם יוצא אור לכל הכיוונים, אבל החריר קטן כל כך שרק קרן אחת מכל נקודה עוברת דרכו. היא ממשיכה ישר, עד המסך.</p>
+  <div class="box">
+    <h3>מה עושים</h3>
+    <p>בשרטוט מצלמת חריר מהצד, ומולה הרובוט של המוזיאון. עם סרגל ועיפרון, מותחים <b>קו ישר</b> מכל נקודה ממוספרת, <b>דרך החריר הצהוב</b>, עד המסך. ליד המקום שבו הקו פוגש את המסך יש אות. כותבים אותה בתיבה של המספר.</p>
+  </div>
+  <svg class="art" id="raySide" width="180mm" height="118mm" viewBox="0 0 180 118"></svg>
+  <div class="word" id="wordA"></div>
+  <div class="check"><b>שאלה:</b> על המסך, איפה נמצאת האנטנה של הרובוט: למעלה או למטה? <span class="blank"></span> ולמה? <span class="blank" style="min-width:60mm"></span></div>
+  <div class="tip"><b>רמז</b> הקו חייב לעבור בדיוק דרך הנקודה הצהובה. מניחים את הסרגל על הנקודה הממוספרת ועל החריר יחד, ורק אז מותחים.</div>
+  <div class="foot"><span>החדר החשוך · משימה 2</span><span>3 / 9</span></div>
+</section>
+
+<!-- Page 4: task 2, top view -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">2</span><div><p class="kicker">משימה שנייה, המשך</p><h2>ומה עם ימין ושמאל?</h2></div></div>
+  <p>עכשיו אותה מצלמה, אבל מלמעלה, כאילו הסירו את התקרה. באולם שתי מנורות, אחת קרובה יותר מהשנייה. מותחים שוב קו ישר מכל נקודה, דרך החריר, עד המסך.</p>
+  <svg class="art" id="rayTop" width="180mm" height="118mm" viewBox="0 0 180 118"></svg>
+  <div class="word" id="wordB"></div>
+  <div class="box">
+    <h3>המילה</h3>
+    <p>חמש האותיות, לפי סדר המספרים, יוצרות מילה. כך קוראים למה שעושים לנייר צילום כדי שהתמונה תופיע עליו.</p>
+    <div class="word" id="wordAll"></div>
+  </div>
+  <div class="envelope">✉ אומרים את המילה למורה. אם היא נכונה, מקבלים את מעטפה 2: נייר הצילום מהמצלמה של המוזיאון.</div>
+  <div class="check"><b>שאלה:</b> מה קרה למנורה האדומה? היא נמצאת בצד אחד של האולם, ובתמונה היא <span class="blank" style="min-width:50mm"></span></div>
+  <div class="foot"><span>החדר החשוך · משימה 2</span><span>4 / 9</span></div>
+</section>
+
+<!-- Page 5: task 3, the rule -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">3</span><div><p class="kicker">משימה שלישית</p><h2>כמה רחוק?</h2></div></div>
+  <p>אותם קווים ישרים יודעים גם למדוד. הקרן מהראש של הדבר והקרן מהרגליים שלו נפגשות בחריר. מצד אחד של החריר נוצר משולש גדול, עם הדבר עצמו. מהצד השני משולש קטן, עם התמונה שלו. לשני המשולשים יש <b>אותה צורה</b> בדיוק <span class="en">(similar triangles)</span>.</p>
+  <svg class="art" id="simArt" width="180mm" height="62mm" viewBox="0 0 180 62"></svg>
+  <div class="rule">גובה התמונה ÷ עומק המצלמה &nbsp;=&nbsp; הגובה האמיתי ÷ המרחק<br><br>ולכן: &nbsp; <b>המרחק = הגובה האמיתי × עומק המצלמה ÷ גובה התמונה</b></div>
+  <div class="box">
+    <h3>דוגמה</h3>
+    <p>דלת בגובה <b>2 מטרים</b>. המצלמה של המוזיאון עמוקה <b>200 מ״מ</b>, והתמונה של הדלת על הנייר גבוהה <b>40 מ״מ</b>.</p>
+    <p class="num" style="font-size:13pt;text-align:center">2 × 200 ÷ 40 = 10</p>
+    <p>הדלת נמצאת <b>10 מטרים</b> מהמצלמה. שימו לב: את עומק המצלמה ואת גובה התמונה מודדים באותן יחידות (מ״מ), ולכן המרחק יוצא ביחידות של הגובה האמיתי (מטרים).</p>
+  </div>
+  <div class="box">
+    <h3>נסו לבד</h3>
+    <p>עמוד בגובה <b>3 מטרים</b>, ותמונה של <b>30 מ״מ</b>, באותה מצלמה. כמה רחוק העמוד? <span class="blank"></span> מטרים</p>
+    <p>ומה קורה לתמונה כשהדבר מתקרב? <span class="check-box"></span> גדלה &nbsp; <span class="check-box"></span> קטנה</p>
+  </div>
+  <div class="tip"><b>רמז</b> כשמודדים תמונה בסרגל, מודדים מהקו התחתון ביותר שלה עד העליון ביותר, ישר, במילימטרים.</div>
+  <div class="foot"><span>החדר החשוך · משימה 3</span><span>5 / 9</span></div>
+</section>
+
+<!-- Page 6: task 3, plan and table -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">3</span><div><p class="kicker">משימה שלישית, המשך</p><h2>התוכנית של האולם</h2></div></div>
+  <p>זו התוכנית של האולם, במבט מלמעלה. כל ויטרינה מסומנת במספר. הקווים הכחולים אומרים כמה מטרים מהמצלמה, ישר קדימה. <b>כל הוויטרינות זהות: גובה מטר אחד.</b> בצהוב, מה שהמצלמה רואה.</p>
+  <div id="plan" style="display:flex;justify-content:center"></div>
+  <div class="box">
+    <h3>מודדים את נייר הצילום (דף 8)</h3>
+    <p>בנייר סימנה המעבדה כל ויטרינה באות ורודה. לכל אחת: מודדים את גובה התמונה, מחשבים את המרחק, ומוצאים בתוכנית איזו ויטרינה במרחק הזה.</p>
+    <table class="work" id="caseTable"></table>
+  </div>
+  <div class="check"><b>הדמות</b> (העיגול הוורוד עם סימן השאלה) עומדת ליד ויטרינה מספר <span class="blank"></span></div>
+  <div class="tip"><b>רמז</b> שתי ויטרינות באותו מרחק? כדי לדעת מה ימין ומה שמאל, חפשו בנייר משהו שמופיע גם בתוכנית.</div>
+  <div class="foot"><span>החדר החשוך · משימה 3</span><span>6 / 9</span></div>
+</section>
+
+<!-- Page 7: task 4, suspects -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">4</span><div><p class="kicker">משימה רביעית</p><h2>מי זה היה?</h2></div></div>
+  <p>ארבעה אנשים מחזיקים מפתח לוויטרינות. כל אחד מהם אומר שלא היה במוזיאון בלילה. אבל הגובה לא משקר.</p>
+  <div class="suspects" id="suspects"></div>
+  <div class="box">
+    <h3>כמה גבוהה הדמות?</h3>
+    <p>מודדים בנייר את גובה התמונה של הדמות, מכפות הרגליים ועד קצה הראש: <span class="blank"></span> מ״מ</p>
+    <p><b>דרך אחת:</b> המרחק שמצאתם לוויטרינה שלידה, והחוק מדף 5, הפוך: <b>הגובה האמיתי = גובה התמונה × המרחק ÷ עומק המצלמה</b>.</p>
+    <p><b>דרך שנייה, קצרה:</b> הדמות והוויטרינה עומדות באותו מרחק. אז הדמות גבוהה מהוויטרינה פי כמה שהתמונה שלה גבוהה מהתמונה של הוויטרינה.</p>
+    <p>גובה הדמות: <span class="blank"></span> ס״מ</p>
+  </div>
+  <div class="box" style="background:#fff6a8">
+    <h3>ההאשמה</h3>
+    <p style="font-size:13pt">הדמות עמדה ליד ויטרינה מספר <span class="blank"></span>, והיא <span class="blank" style="min-width:40mm"></span></p>
+  </div>
+  <div class="envelope">✉ אומרים למורה את מספר הוויטרינה ואת השם. אם שניהם נכונים, מקבלים את מעטפה 3.</div>
+  <div class="foot"><span>החדר החשוך · משימה 4</span><span>7 / 9</span></div>
+</section>
+
+<!-- Page 8: envelope 2, the paper from the camera -->
+<section class="sheet portrait">
+  <p class="kicker">מעטפה 2 · מהמעבדה</p>
+  <h2>נייר הצילום מהמצלמה של המוזיאון</h2>
+  <div class="labnote">
+    <p>פיתחנו את הנייר. הוא כאן <b>בגודל אמיתי</b>, בדיוק כמו שהיה בתוך המצלמה, ואתם מסתכלים על <b>הצד שפנה אל החריר</b>. לא סובבנו אותו ולא הפכנו אותו. רק הצבעים תוקנו: נייר צילום יוצא נגטיב, בהיר במקום כהה, והדפסנו אותו כרגיל.</p>
+    <p>סימנו באותיות ורודות את חמש הוויטרינות שרואים, ובסימן שאלה את הדמות. <b>עומק המצלמה: 200 מ״מ.</b></p>
+  </div>
+  <div id="photo"></div>
+  <svg class="calib" width="110mm" height="9mm" viewBox="0 0 110 9"><line x1="5" y1="3" x2="105" y2="3" stroke="#0078bf" stroke-width=".8"/><line x1="5" y1="1" x2="5" y2="5" stroke="#0078bf" stroke-width=".6"/><line x1="105" y1="1" x2="105" y2="5" stroke="#0078bf" stroke-width=".6"/><text x="55" y="8.4" font-size="3" text-anchor="middle" fill="#0078bf" font-weight="800" direction="rtl" font-family="Rubik">בדיקת הדפסה: הקו הכחול צריך להיות 10 ס״מ בדיוק</text></svg>
+  <div class="foot"><span>החדר החשוך · מעטפה 2</span><span>8 / 9</span></div>
+</section>
+
+<!-- Page 9: envelope 3, the end -->
+<section class="sheet portrait">
+  <p class="kicker">מעטפה 3 · הסוף</p>
+  <div class="cover-title"><span>התיק</span><span>נסגר</span></div>
+  <div class="story">
+    <p>כשהראו לנגה, האוצרת, את נייר הצילום, היא שתקה רגע, ואז סיפרה הכל. היא נכנסה בלילה עם המפתח שלה, ועמדה ליד ויטרינה 3 כמעט רבע שעה, כי המנעול הישן נתקע. העדשה חזרה למוזיאון עוד באותו יום.</p>
+    <p>היא ידעה שהמצלמות כבויות. היא לא חשבה על הקופסה הישנה בפינה, שאין בה שום חלק חשמלי: רק חור, חושך, ונייר.</p>
+  </div>
+  <div class="box">
+    <h3>וזה קרה באמת</h3>
+    <p>בשנת 1838 צילם לואי דאגר רחוב הומה בפריז, בולבאר דו טמפל <span class="en">(Boulevard du Temple)</span>. הצילום נמשך דקות ארוכות, וכל מה שזז, עגלות ואנשים, נעלם מהתמונה. אבל בפינה רואים איש אחד שעמד במקום, כנראה כדי לצחצח את הנעליים. זה הצילום העתיק ביותר שידוע לנו שיש בו בן אדם.</p>
+  </div>
+  <div class="box">
+    <h3>מה גיליתם היום</h3>
+    <ul>
+      <li>אור הולך בקו ישר, ולכן תמונת החריר הפוכה: למעלה ולמטה, וגם ימין ושמאל.</li>
+      <li>אותו נייר נראה אחרת מכל צד: מאחור, כמו במצלמה שבניתם, הוא מסובב. מהצד של החריר, הוא הפוך רק למעלה ולמטה.</li>
+      <li>שני משולשים עם אותה צורה: מגובה התמונה אפשר לדעת מרחק, וממרחק אפשר לדעת גובה.</li>
+      <li>חור קטן: תמונה חדה וחשוכה. חור גדול: בהירה ומטושטשת. העדשה במצלמה, וגם בעין שלכם, פותרת את זה.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>החדר החשוך · מעטפה 3</span><span>9 / 9</span></div>
+</section>
+
+<script>
+  const R = window.ROOM;
+  const $ = (id) => document.getElementById(id);
+  const svgIn = (id, html) => { $(id).innerHTML = html.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, ''); };
+  svgIn('raySide', R.raySVG('side'));
+  svgIn('rayTop', R.raySVG('top'));
+  const boxes = (pts) => pts.map((p) => '<span><small>' + p.n + '</small></span>').join('');
+  $('wordA').innerHTML = boxes(R.RAY.side.points);
+  $('wordB').innerHTML = boxes(R.RAY.top.points);
+  $('wordAll').innerHTML = boxes([...R.RAY.side.points, ...R.RAY.top.points]);
+  $('plan').innerHTML = R.planSVG();
+  $('photo').innerHTML = R.photoSVG('paper', { marks: true });
+  $('photo').querySelector('svg').classList.add('photo');
+
+  let t = '<tr><th>בנייר</th><th>גובה התמונה (מ״מ)</th><th>החשבון</th><th>מרחק (מטרים)</th><th>ויטרינה מספר</th></tr>';
+  R.VISIBLE.forEach((c) => { t += '<tr><td class="mk">' + c.mark + '</td><td></td><td></td><td></td><td></td></tr>'; });
+  $('caseTable').innerHTML = t;
+
+  $('suspects').innerHTML = R.SUSPECTS.map((s) =>
+    '<div class="suspect"><div class="h">' + s.h + '<small>ס״מ</small></div><div><b>' + s.name + ', ' + s.role + '</b><p>' + s.note + '</p></div></div>').join('');
+
+  // The build, side view: A with foil and screen, B over it, the eye.
+  (function () {
+    const y = 21, P = '#ff48b0';
+    let s = '';
+    s += '<rect x="100" y="' + (y - 10) + '" width="60" height="20" fill="#2a2a2a" stroke="#111" stroke-width=".4"/>';
+    s += '<rect x="160" y="' + (y - 10) + '" width="1.6" height="20" fill="#c9cdd2" stroke="#111" stroke-width=".3"/>';
+    s += '<circle cx="160.8" cy="' + y + '" r=".8" fill="#ffe800"/>';
+    s += '<rect x="100" y="' + (y - 10) + '" width="1.2" height="20" fill="#f4f1ea" stroke="#111" stroke-width=".3"/>';
+    s += '<rect x="58" y="' + (y - 11) + '" width="47" height="22" fill="#3a3a3a" stroke="#111" stroke-width=".4" opacity=".92"/>';
+    s += '<ellipse cx="50" cy="' + y + '" rx="5" ry="3.4" fill="#fff" stroke="#111" stroke-width=".4"/><circle cx="50" cy="' + y + '" r="1.6" fill="#111"/>';
+    const lab = (x, yy, txt, c) => '<text x="' + x + '" y="' + yy + '" font-size="3.2" text-anchor="middle" font-weight="800" fill="' + (c || '#111') + '" direction="rtl">' + txt + '</text>';
+    s += lab(161, 6, 'נייר כסף וחריר', P) + lab(130, 38, 'A · צינור המצלמה') + lab(80, 38, 'B · צינור העין') + lab(101, 6, 'מסך: נייר אפייה', P) + lab(48, 32, 'העין');
+    s += '<line x1="176" y1="' + (y - 7) + '" x2="161" y2="' + y + '" stroke="#ffb000" stroke-width=".5"/><line x1="176" y1="' + (y + 7) + '" x2="161" y2="' + y + '" stroke="#ffb000" stroke-width=".5"/>';
+    s += '<line x1="161" y1="' + y + '" x2="101" y2="' + (y + 8) + '" stroke="#ffb000" stroke-width=".4" stroke-dasharray="1 1"/><line x1="161" y1="' + y + '" x2="101" y2="' + (y - 8) + '" stroke="#ffb000" stroke-width=".4" stroke-dasharray="1 1"/>';
+    s += lab(166, 40, 'אור מהחלון', '#c98a00');
+    $('buildArt').innerHTML = s;
+  })();
+
+  // Similar triangles: the object, the hole, the image.
+  (function () {
+    const hx = 70, y0 = 30, B = '#0078bf', P = '#ff48b0';
+    let s = '';
+    s += '<line x1="20" y1="' + y0 + '" x2="170" y2="' + y0 + '" stroke="#bbb" stroke-width=".3" stroke-dasharray="1.5 1.5"/>';
+    s += '<rect x="160" y="8" width="5" height="44" fill="#ffe800" stroke="#111" stroke-width=".4"/>';
+    s += '<line x1="162.5" y1="8" x2="' + hx + '" y2="' + y0 + '" stroke="' + P + '" stroke-width=".5"/><line x1="162.5" y1="52" x2="' + hx + '" y2="' + y0 + '" stroke="' + P + '" stroke-width=".5"/>';
+    s += '<line x1="' + hx + '" y1="' + y0 + '" x2="30" y2="' + (y0 + 9.5) + '" stroke="' + P + '" stroke-width=".5"/><line x1="' + hx + '" y1="' + y0 + '" x2="30" y2="' + (y0 - 9.5) + '" stroke="' + P + '" stroke-width=".5"/>';
+    s += '<rect x="28.5" y="' + (y0 - 9.5) + '" width="3" height="19" fill="#ffe800" stroke="#111" stroke-width=".4"/>';
+    s += '<rect x="' + (hx - .6) + '" y="10" width="1.2" height="' + (y0 - 10.6) + '" fill="#111"/><rect x="' + (hx - .6) + '" y="' + (y0 + .6) + '" width="1.2" height="' + (50 - y0) + '" fill="#111"/>';
+    const lab = (x, yy, txt, c, w) => '<text x="' + x + '" y="' + yy + '" font-size="3.3" text-anchor="middle" font-weight="' + (w || 800) + '" fill="' + (c || '#111') + '" direction="rtl">' + txt + '</text>';
+    s += lab(172, 32, 'הגובה', B) + lab(172, 36, 'האמיתי', B) + lab(22, 32, 'גובה', B) + lab(22, 36, 'התמונה', B);
+    s += '<line x1="' + hx + '" y1="57" x2="162.5" y2="57" stroke="' + B + '" stroke-width=".4"/>' + lab(116, 61, 'המרחק', B);
+    s += '<line x1="30" y1="57" x2="' + hx + '" y2="57" stroke="' + B + '" stroke-width=".4"/>' + lab(50, 61, 'עומק המצלמה', B);
+    s += lab(hx, 7, 'החריר');
+    $('simArt').innerHTML = s;
+  })();
+  if (location.search.includes('print')) document.fonts.ready.then(() => setTimeout(() => window.print(), 300));
+</script>
+</body>
+</html>
