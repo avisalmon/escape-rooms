@@ -424,7 +424,7 @@ def f_timeline():
     y = 95
     s = line(20, y, 660, y, INK, 4)
     for i, (d, h, sub) in enumerate(ev):
-        x = 635 - i * 82
+        x = 615 - i * 82
         up = i % 2 == 0
         s += f'<circle cx="{x}" cy="{y}" r="9" fill="{PINK if i % 2 else BLUE}" stroke="{INK}" stroke-width="2"/>'
         yy = y - 62 if up else y + 34

@@ -19,3 +19,12 @@ Nothing is written from memory. Every fact in the book, the teacher pages and th
 ## Style
 
 Hebrew, right to left, riso design (see `docs/spec.md`). Plain human writing: no em dashes, no emojis. Virtualenv is `env`.
+
+## How the book explains (Avi, 2026-12-06: "keep this style")
+
+Chapter 1 is the model for every chapter, and Avi approved its style and structure.
+- Start from what the reader already knows, one idea at a time, each idea with a figure, and most with an example taken from the room itself (the same bits, numbers and letters the students see).
+- End each section with a "בקצרה" box. Use "נסו בעצמכם" boxes for things to try with the class, and a "בכיתה אפשר להגיד" box for teacher scripts. Every stage of the operating section has: what they do, approval, a one-minute class explanation, and hints.
+- Professional terms carry the English term in parentheses where they are defined, for example **התקפת כוח גס** (brute-force attack), because that is the term engineers actually use. Do this in the book, on the teacher page, and lightly on the student pages.
+- Say what students do "בעצמם", never "ביד".
+- Before publishing a room, solve it from the printed PDF itself (tape colours, table, wheel positions), not from the code, and check every hint against the actual data (a hint about something that can never happen is a bug).
