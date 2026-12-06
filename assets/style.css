@@ -97,3 +97,13 @@ body.framed { background:#e9e3d6; padding:2.5rem 1.5rem; font-size:16px; }
   body.framed { background:none; padding:0; }
   .site { max-width:none; border:0; box-shadow:none; }
 }
+
+/* Main page: the companion book */
+.book { display:grid; grid-template-columns:1fr auto; gap:1.5rem 2.5rem; align-items:center; padding:1.8rem 2.2rem; border-bottom:6px solid #111; background:#bfe3ff; }
+.book h2 { font-family:"Suez One"; font-weight:400; font-size:2rem; margin:0 0 .4rem; }
+.book p { margin:0; max-width:40rem; }
+.book .links { display:flex; flex-direction:column; gap:.7rem; }
+.book .links a { color:#111; text-decoration:none; font-weight:800; background:var(--yellow); border:3px solid #111; box-shadow:4px 4px 0 #111; padding:.45rem 1.1rem; text-align:center; white-space:nowrap; }
+.book .links a + a { background:#fff; }
+.book .links a:hover { background:var(--pink); color:#fff; }
+@media (max-width:800px) { .book { grid-template-columns:1fr; padding:1.6rem 1.1rem; } .book .links { flex-direction:row; flex-wrap:wrap; } }
