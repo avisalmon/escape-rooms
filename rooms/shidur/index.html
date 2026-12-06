@@ -100,7 +100,8 @@
 </style>
 <script src="room.js"></script>
 </head>
-<body>
+<body class="framed">
+<div class="site">
 <a class="back" href="../../">→ לכל החדרים</a>
 <header class="hero">
   <div class="blob1"></div><div class="blob2 halftone"></div>
@@ -398,5 +399,6 @@
     '<p><b>הודעה:</b> ' + [...R.PLAIN].map(showChar).join(' ') + '</p>' +
     '<p><b>השגיאה:</b> כתובת ' + R.ERROR.row + ', העמודה של ' + vals[R.ERROR.col] + ' (מסומנת בוורוד בטבלה).</p>';
 </script>
+</div>
 </body>
 </html>

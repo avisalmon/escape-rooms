@@ -51,3 +51,49 @@ a.room:hover h3 { background:var(--pink); color:#fff; }
   .room:nth-child(n+2) { border-top:6px solid #111 !important; }
 }
 .en { white-space: nowrap; unicode-bidi: isolate; direction: ltr; }
+
+/* Every page: one framed sheet in the middle of the screen, calmer sizes. */
+body.framed { background:#e9e3d6; padding:2.5rem 1.5rem; font-size:16px; }
+.site { max-width:1080px; margin:0 auto; background:var(--paper); border:6px solid #111; box-shadow:10px 10px 0 #111; overflow:hidden; }
+.site .hero { min-height:0; padding:2.2rem 2.2rem 2rem; }
+.site .blob1 { width:340px; height:340px; top:-90px; left:-60px; }
+.site .blob2 { width:260px; height:260px; top:110px; left:170px; }
+.site .ransom { max-width:620px; }
+.site .ransom span { font-size:clamp(2rem,4.6vw,3.6rem); box-shadow:3px 3px 0 #111; }
+.site .r3 { font-size:clamp(2.6rem,6vw,4.6rem) !important; }
+.site .hero p { max-width:30rem; margin-top:1.8rem; font-size:1.05rem; }
+.site .strip { font-size:1.9rem; }
+.site .wrap { max-width:none; padding:0 2.2rem; }
+.site .band { padding:2.2rem 0; }
+.site .band h2 { font-size:2rem; }
+.site .back { margin:1rem 2.2rem 0; }
+/* main page */
+.site .grid3 > div { padding:1.4rem 1.5rem; }
+.site .grid3 b { font-size:3.4rem; }
+.site .grid3 h3 { font-size:1.4rem; }
+.site .grid3 p { margin:.3rem 0 0; }
+.site .supplies { padding:1.6rem 2.2rem; gap:.6rem; }
+.site .supplies h2 { font-size:2.6rem; }
+.site .supplies span { padding:.2rem .8rem; font-size:.95rem; }
+.site .room { min-height:21rem; padding:1.1rem; }
+.site .room .num { font-size:7rem; }
+.site .room .badge { font-size:1.3rem; top:1rem; }
+.site .room h3 { font-size:1.35rem; }
+.site .room p { font-size:.88rem; }
+@media (max-width:800px) {
+  body.framed { padding:1rem .6rem; }
+  .site { box-shadow:6px 6px 0 #111; }
+  .site .hero, .site .supplies { padding:1.6rem 1.1rem; }
+  .site .wrap { padding:0 1.1rem; }
+  .site .back { margin:1rem 1.1rem 0; }
+  .site .room { min-height:19rem; }
+}
+@media (max-width:560px) {
+  body.framed { padding:0; }
+  .site { border:0; box-shadow:none; }
+  .site .room { min-height:0; padding-top:5.5rem; }
+}
+@media print {
+  body.framed { background:none; padding:0; }
+  .site { max-width:none; border:0; box-shadow:none; }
+}

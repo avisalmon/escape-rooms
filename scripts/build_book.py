@@ -77,7 +77,12 @@ div.footnote li p { unicode-bidi: plaintext; text-align: start; }
 div.footnote a { word-break: break-all; }
 a.footnote-backref { text-decoration: none; }
 p.print-sources { display: none; }
+@media screen {
+  body { background: #e9e3d6; }
+  main { background: #f6f2ea; border: 6px solid #111; box-shadow: 10px 10px 0 #111; margin: 2.5rem auto; padding: 2.2rem 2.6rem 4rem; }
+}
 @media screen and (max-width: 640px) {
+  main { margin: 0; border: 0; box-shadow: none; padding: 1.4rem 1.1rem 4rem; }
   table { display: block; overflow-x: auto; font-size: .85rem; }
   td, th { padding: .25rem .4rem; }
   .cover .t { font-size: 2.4rem; }
