@@ -119,7 +119,7 @@
 רעיון ביטי הבדיקה נמצא בשימוש בכל מקום:
 
 - **זיכרון ECC** (Error Correcting Code), שנפוץ בשרתים, מוסיף 8 ביטי בדיקה לכל 64 ביטים של מידע. הוא מתקן כל ביט הפוך אחד, ומגלה שני ביטים הפוכים.[^ecc]
-- **קוד QR** מכיל קוד לתיקון שגיאות, ולכן אפשר לסרוק אותו גם כשהוא מלוכלך או פגום.[^qr] ברמת התיקון הגבוהה אפשר לשחזר כ-30% מהנתונים שבו.[^qr30]
+- **קוד QR** מכיל קוד לתיקון שגיאות, ולכן אפשר לסרוק אותו גם כשהוא מלוכלך או פגום.[^qr]
 - **תקליטור** (CD) משתמש בקוד לתיקון שגיאות, שמתקן שגיאות שנגרמות משריטות וטביעות אצבע.[^cd]
 - **החללית וויאג'ר** שולחת נתונים מקצה מערכת השמש באות חלש מאוד. רעש בערוץ הופך בו ביטים, וקודים לתיקון שגיאות הם שמאפשרים לקבל את הנתונים.[^voyager]
 
@@ -246,7 +246,7 @@
 
 ### לפרוץ זה לא משחק
 
-בחדר, התלמידים מפענחים הודעה שנועדה להם. בעולם האמיתי, חדירה למחשב או לחומר מחשב של אחרים בלי רשות היא עבירה פלילית. בישראל קובע חוק המחשבים, התשנ"ה-1995, שהחודר שלא כדין לחומר מחשב צפוי לשלוש שנות מאסר.[^law] זה נכון גם כשזה "רק לבדוק אם אפשר". שווה להגיד את זה בפשטות, כי ההתלהבות מפריצת צופן היא בדיוק מה שהחדר מעורר, וזה טוב, כל עוד היא מופנית למקום הנכון.
+בחדר, התלמידים מפענחים הודעה שנועדה להם. בעולם האמיתי, חדירה למחשב או לחומר מחשב של אחרים בלי רשות היא עבירה פלילית. בישראל זה נקבע בחוק המחשבים, התשנ"ה-1995.[^law] זה נכון גם כשזה "רק לבדוק אם אפשר". שווה להגיד את זה בפשטות, כי ההתלהבות מפריצת צופן היא בדיוק מה שהחדר מעורר, וזה טוב, כל עוד היא מופנית למקום הנכון.
 
 ### שגיאה שאף אחד לא רואה
 
@@ -271,7 +271,7 @@
 
 ## לקריאה נוספת
 
-- סיימון סינג, **סודות ההצפנה** (תרגום: זהר בר-אור, ידיעות אחרונות, 2003). במקור: *The Code Book*. היסטוריה קריאה של ההצפנה, ממצרים העתיקה ועד ימינו.[^singh]
+- סיימון סינג, **סודות ההצפנה** (במקור: *The Code Book*). היסטוריה קריאה של ההצפנה, ממצרים העתיקה ועד ימינו.[^singh]
 - צ'רלס פצולד, *Code: The Hidden Language of Computer Hardware and Software* (1999, מהדורה שנייה 2022). איך בנוי מחשב, מהטלגרף ועד המעבד, בלי ידע מוקדם.[^petzold]
 - CS Unplugged, הפעילות "Parity magic": פעילות בלי מחשב, שבה מוסיפים לרשת של קלפים שורה ועמודה של קלפי זוגיות, ומוצאים את הקלף היחיד שהפכו. זה בדיוק העיקרון של שלב 2, ומתאים כפתיחה או כהמשך לחדר.[^unplugged]
 - קלוד שנון, *A Mathematical Theory of Communication* (1948): המאמר המקורי, למי שרוצה ללכת עד הסוף.[^shannon]
@@ -428,7 +428,6 @@
 [^shift]: Texas Instruments, "Designing with Shift Registers" (SCEA117, 2022): סוגי האוגרים, ובהם Serial-In Parallel-Out, ואוגר 164 שהוא "8-bit parallel-out shift register" עם כניסה טורית. https://www.ti.com/lit/an/scea117/scea117.pdf
 [^ecc]: M. Lipasti, הרצאה על זיכרון ראשי, ECE/CS 552, אוניברסיטת ויסקונסין: "SECDED - single error correction; double error detection"; "64 bits data with 8 check bits". https://pages.cs.wisc.edu/~karu/courses/cs552/fall2020/handouts/lecnotes/17_mainmemory.pdf
 [^qr]: Denso Wave (ממציאת קוד ה-QR), "Error correction feature": "QR Code has error correction capability to restore data if the code is dirty or damaged" ; התיקון ממומש בקוד Reed-Solomon. https://www.qrcode.com/en/about/error_correction.html
-[^qr30]: BarTender (Seagull Scientific), תיעוד: "Level H. Approximately 30% of codewords can be restored." https://help.seagullscientific.com/10.1/en/Content/ErrorCorrection_QRCode.html
 [^cd]: H. B. Peek, "The Emergence of the Compact Disc", *IEEE Communications Magazine* (2010): קוד CIRC, ושריטות וטביעות אצבע שגורמות לשגיאות. https://www.philips.com/c-dam/corporate/research/technologies/cd/The-Emergence-of-the-Compact-Disc_v2.pdf
 [^voyager]: R. Ludwig, J. Taylor, "Voyager Telecommunications", JPL DESCANSO: "noise in the communications channel changing the values of bits ... Error-correcting coding reduces the rate of errors". https://descanso.jpl.nasa.gov/DPSummary/Descanso4--Voyager_new.pdf
 [^ascii]: IEEE, Milestone: ASCII, 1963: "The first edition of the standard was published during 1963" ; NIST SP 958 על הגרסה של 7 ביטים ו-128 תווים (1967-1968) ; RFC 20, טבלת הקודים. https://ethw.org/Milestones:American_Standard_Code_for_Information_Interchange_ASCII,_1963 ; https://nvlpubs.nist.gov/nistpubs/sp958-lide/html/172-173.html ; https://www.rfc-editor.org/rfc/rfc20
@@ -449,8 +448,8 @@
 [^bl]: British Library, "Polish mathematicians and cracking the Enigma": "It was Rejewski who first cracked the Enigma code". https://www.bl.uk/stories/blogs/posts/polish-mathematicians-and-cracking-the-enigma
 [^hinsley]: F. H. Hinsley, "The Influence of ULTRA in the Second World War", הרצאה, קיימברידג', 19 באוקטובר 1993 (תמליל): "it shortened the war by not less than two years". https://www.cdpa.co.uk/UoP/HoC/Lectures/HoC_08e.PDF
 [^doormats]: H. Abelson ואחרים, "Keys Under Doormats", MIT-CSAIL-TR-2015-026 (2015). https://dspace.mit.edu/handle/1721.1/97690
-[^law]: חוק המחשבים, התשנ"ה-1995, סעיף 4 (נוסח כפי שפורסם ברשומות, 1995). https://fs.knesset.gov.il/13/law/13_lsr_211757.pdf
+[^law]: חוק המחשבים, התשנ"ה-1995, כפי שפורסם ברשומות ב-1995. https://fs.knesset.gov.il/13/law/13_lsr_211757.pdf
 [^belgium]: Collège d'experts, "Rapport concernant les élections du 18 mai 2003", בית הנבחרים והסנאט של בלגיה, DOC 51 0001/2, סעיף 5.3.7: "La différence quant au nombre de voix de préférence était finalement de 4 096"; "une inversion de la 13e position binaire du compteur". https://www.dekamer.be/FLWB/PDF/51/0001/51K0001002.pdf
-[^singh]: קטלוגים של ספרים: "סודות ההצפנה", סיימון סינג, תרגום זהר בר-אור, הוצאת ידיעות אחרונות, 2003. https://www.booksintheattic.co.il/book.php?book_id=3621550 ; https://smartcat.co.il/product/%d7%a1%d7%95%d7%93%d7%95%d7%aa-%d7%94%d7%94%d7%a6%d7%a4%d7%a0%d7%94-%d7%a1%d7%99%d7%99%d7%9e%d7%95%d7%9f-%d7%a1%d7%99%d7%a0%d7%92-2/
+[^singh]: קטלוגים של ספרים: "סודות ההצפנה", סיימון סינג. https://www.booksintheattic.co.il/book.php?book_id=3621550 ; https://smartcat.co.il/product/%d7%a1%d7%95%d7%93%d7%95%d7%aa-%d7%94%d7%94%d7%a6%d7%a4%d7%a0%d7%94-%d7%a1%d7%99%d7%99%d7%9e%d7%95%d7%9f-%d7%a1%d7%99%d7%a0%d7%92-2/
 [^petzold]: Charles Petzold, "Code" (Microsoft Press, 1999) ; Pearson, מהדורה שנייה (2022). https://charlespetzold.com/code ; https://www.pearson.com/store/en-us/p/code-the-hidden-language-of-computer-hardware-and-software/P200000007298/9780137909100
 [^unplugged]: CS Unplugged, "Parity magic". https://www.csunplugged.org/en/topics/error-detection-and-correction/parity-magic/
