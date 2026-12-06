@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>סרגל החישוב · דפי התלמידים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size:A4 portrait; margin:0; }
+  .cover-title { display:flex; flex-wrap:wrap; gap:2mm; margin:6mm 0 8mm; }
+  .cover-title span { font-family:"Suez One"; font-size:34pt; padding:0 4mm; box-shadow:1.5mm 1.5mm 0 #111; }
+  .cover-title span:nth-child(1) { background:var(--yellow); transform:rotate(-2deg); }
+  .cover-title span:nth-child(2) { background:var(--blue); color:#fff; transform:rotate(2deg); }
+  .story { font-size:13pt; line-height:1.6; }
+  .rule { display:block; margin:3mm auto; direction:ltr; }
+  .rule text { font-family:Rubik, sans-serif; }
+  table.work { width:100%; border-collapse:collapse; margin-top:2mm; }
+  table.work td, table.work th { border:.4mm solid #111; padding:1mm 2mm; height:11mm; text-align:center; }
+  table.work th { background:#111; color:#fff; font-weight:500; font-size:10pt; height:auto; }
+  table.work td.q { font-size:14pt; font-weight:800; white-space:nowrap; }
+  table.work td.let { width:16mm; background:#fff6a8; }
+  .bank { display:grid; grid-template-columns:repeat(5, 1fr); gap:2mm; margin:2mm 0; }
+  .bank.b6 { grid-template-columns:repeat(6, 1fr); }
+  .bank div { border:.5mm solid #111; display:flex; justify-content:space-between; align-items:center; padding:1mm 2.5mm; font-size:12pt; }
+  .bank b { font-family:"Suez One"; font-weight:400; font-size:15pt; }
+  .word { display:flex; gap:2mm; margin:3mm 0 6mm; }
+  .word span { width:15mm; height:17mm; border:.6mm solid #111; position:relative; }
+  .word span.given { background:#fff6a8; }
+  .word span small { position:absolute; bottom:-5mm; left:0; right:0; text-align:center; font-size:8pt; color:#666; }
+  .code { display:flex; direction:ltr; gap:3mm; justify-content:center; margin:4mm 0; }
+  .code span { width:20mm; height:24mm; border:.8mm solid #111; background:#fff; }
+  .num { direction:ltr; unicode-bidi:isolate; white-space:nowrap; }
+  .measure td { height:10mm; }
+  .stamp { display:inline-block; font-family:Karantina; font-size:24pt; border:1mm solid var(--pink); color:var(--pink); padding:0 4mm; transform:rotate(-4deg); }
+  .envelope { border:1mm dashed var(--pink); padding:2mm 4mm; font-size:10pt; color:var(--pink); font-weight:800; margin-bottom:5mm; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+</style>
+<script src="room.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <span><b>סרגל החישוב · דפי התלמידים</b> &nbsp; <span class="note">8 דפי A4 רגילים, סט אחד לכל קבוצה. דפים 7 ו-8 נשארים אצל המורה, כל אחד במעטפה. להדפיס בגודל 100%.</span></span>
+  <span><a href="index.html">לדף המורה</a> &nbsp; <button onclick="window.print()">הדפסה</button></span>
+</div>
+
+<!-- Page 1: story -->
+<section class="sheet portrait">
+  <p class="kicker">חדר בריחה מנייר · חדר 9</p>
+  <div class="cover-title"><span>סרגל</span><span>החישוב</span></div>
+  <svg class="rule" id="coverRule" width="180mm" height="34mm"></svg>
+  <div class="story">
+    <p>שלוש שעות אחרי השיגור נשמע פיצוץ קטן בתא המנוע. האורות הבהבו, ו<b>מחשב הניווט כבה</b>.</p>
+    <p>כדי לחזור הביתה צריך להצית את המנוע בזמן הנכון, בכיוון הנכון ובכוח הנכון. לשם כך צריך לחשב, ואין מחשבון ואין טלפון. בארון החירום מצאתם מעטפה, ובה דף בריסטול ופתק בכתב יד: <b>"כשהמחשב כבה, בונים סרגל חישוב."</b></p>
+    <p>המשימה שלכם: לבנות את הסרגל, ללמוד לכפול ולחלק איתו, ולחשב את <b>ארבעת מספרי ההצתה</b>. ארבעת המספרים הם הקוד שמפעיל את המנוע.</p>
+  </div>
+  <div class="box">
+    <h3>חמש משימות, בסדר הזה</h3>
+    <ol>
+      <li><b>בונים:</b> גוזרים ומקפלים את הסרגל.</li>
+      <li><b>הכפל הראשון:</b> הוראה אחת, ומגלים למה זה עובד.</li>
+      <li><b>כפל:</b> מספרים לא עגולים, ומה עושים כשהתשובה נופלת מהקצה.</li>
+      <li><b>הנקודה וחילוק:</b> כאן מקבלים מילה, אומרים אותה למורה ומקבלים את מעטפת ההצתה.</li>
+      <li><b>ההצתה:</b> ארבעה חישובים, ארבע ספרות, והמנוע נדלק.</li>
+    </ol>
+  </div>
+  <div class="tip"><b>בקבוצה</b> יש סרגל אחד, אז מחלקים תפקידים: מי מזיז את הלשון, מי קורא, מי כותב ומי בודק. בכל משימה מחליפים.</div>
+  <div class="box">
+    <h3>מה יש לכם</h3>
+    <p>6 דפי משימה (הדפים האלה), דף בריסטול אחד, מספריים, עט, וסרגל רגיל למדידה.</p>
+  </div>
+  <div class="foot"><span>סרגל החישוב · דפי תלמידים</span><span>1 / 8</span></div>
+</section>
+
+<!-- Page 2: task 1, build -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">1</span><div><p class="kicker">משימה ראשונה</p><h2>בונים את הסרגל</h2></div></div>
+  <p>לסרגל חישוב <span class="en">(slide rule)</span> יש שני חלקים. <b>הגוף</b> <span class="en">(body)</span> הוא החלק הצהוב, ועליו הסקאלה <b>D</b>. <b>הלשון</b> <span class="en">(slide)</span> היא הרצועה עם הפס הכחול, ועליה הסקאלה <b>C</b>. הלשון מחליקה בתוך הגוף, והסקאלות נוגעות זו בזו.</p>
+  <div class="box">
+    <h3>מה עושים</h3>
+    <ol>
+      <li>גוזרים את שני החלקים מדף הבריסטול, לאורך הקווים האפורים המקווקווים.</li>
+      <li><b>קיפול 1:</b> מקפלים את הגוף <b>לאחור</b> לאורך הקו הוורוד הראשון. החלק הלבן עולה מאחורי הסקאלה D.</li>
+      <li><b>קיפול 2:</b> את הפס הצהוב העליון מקפלים <b>קדימה</b>, מעל הקצה העליון, לאורך הקו הוורוד השני. עכשיו לגוף יש שרוול עם חלון באמצע.</li>
+      <li>מכניסים את הלשון לשרוול מהצד, הסקאלה C למטה, כך שהיא נראית בחלון וצמודה לסקאלה D.</li>
+      <li>מזיזים את הלשון עד שה-1 הוורוד שלה עומד בדיוק מול ה-1 של הגוף.</li>
+    </ol>
+  </div>
+  <div class="two">
+    <div><h3>מהצד</h3><svg id="sideView" width="80mm" height="62mm"></svg></div>
+    <div><h3>מלפנים, אחרי ההרכבה</h3><svg class="rule" id="frontView" width="90mm" height="30mm" style="margin:0"></svg>
+      <p style="font-size:10pt;margin-top:2mm">בחלון רואים את הלשון. הסקאלה C שלה צמודה לסקאלה D של הגוף.</p></div>
+  </div>
+  <div class="check"><b>בדיקה עצמית:</b> כשה-1 של הלשון מול ה-1 של הגוף, כל המספרים עומדים זה מול זה: 2 מול 2, 5 מול 5, 10 מול 10. אם לא, הלשון עקומה בשרוול. והקו הכחול בדף הבריסטול צריך להיות 10 ס״מ בדיוק.</div>
+  <div class="tip"><b>רמז</b> אחד גוזר את הגוף והשני את הלשון. לפני כל קיפול מעבירים ציפורן לאורך הקו, והקיפול יוצא ישר.</div>
+  <div class="foot"><span>סרגל החישוב · משימה 1</span><span>2 / 8</span></div>
+</section>
+
+<!-- Page 3: task 2, first multiplication -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">2</span><div><p class="kicker">משימה שנייה</p><h2>הכפל הראשון</h2></div></div>
+  <p>יש רק הוראה אחת. עשו אותה, ותגלו מה הסרגל יודע לעשות.</p>
+  <div class="box" style="font-size:13pt">
+    <h3>ההוראה</h3>
+    <p>מזיזים את הלשון עד שה-<b>1 הוורוד</b> שלה עומד בדיוק מול <b>2</b> על הגוף. עכשיו מחפשים <b>3</b> על הלשון. מה עומד מתחתיו, על הגוף?</p>
+    <p>מתחת ל-3 עומד: <span style="display:inline-block;width:22mm;height:11mm;border:.6mm solid #111;vertical-align:middle"></span></p>
+  </div>
+  <p>יצא 6? כי <span class="num">2 × 3 = 6</span>. הסרגל כפל. עכשיו נסו עוד כמה. בכל תרגיל: ה-1 של הלשון מול המספר הראשון על הגוף, וקוראים על הגוף מתחת למספר השני שעל הלשון.</p>
+  <table class="work" id="warm"></table>
+  <h3 style="margin-top:5mm">ככה נראה <span class="num">2 × 3</span></h3>
+  <svg class="rule" id="ex23" width="180mm" height="40mm"></svg>
+  <div class="tip"><b>רמז</b> מי שמזיז את הלשון לא קורא. מישהו אחר מסתכל מלמעלה, ישר מעל הקו, ואומר מה הוא רואה.</div>
+  <div class="foot"><span>סרגל החישוב · משימה 2</span><span>3 / 8</span></div>
+</section>
+
+<!-- Page 4: task 2, why -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">2</span><div><p class="kicker">משימה שנייה, המשך</p><h2>למה זה עובד?</h2></div></div>
+  <p>הסרגל לא יודע לכפול. הוא רק מניח מרחק אחרי מרחק. אז מה יש במרחקים? בדקו בעצמכם.</p>
+  <div class="box">
+    <h3>מודדים</h3>
+    <p>קחו סרגל רגיל ומדדו על הסקאלה D, בגוף, את המרחקים האלה במילימטרים:</p>
+    <table class="work measure" id="measure"></table>
+  </div>
+  <svg class="rule" id="why" width="180mm" height="34mm"></svg>
+  <p>מה גיליתם? בכל פעם שכופלים ב-2, זזים <b>אותו מרחק</b>. המרחק על הסרגל לא סופר כמה הוספנו. הוא סופר <b>כמה פעמים כפלנו</b>.</p>
+  <p>ועכשיו ההוראה ממשימה 2: המרחק מ-1 עד 2 על הגוף, ועוד המרחק מ-1 עד 3 על הלשון, יחד נותנים את המרחק עד 6. <b>חיברנו מרחקים, וקיבלנו כפל.</b> זה כל הסוד של סרגל החישוב.</p>
+  <div class="check"><b>שאלה:</b> אם המרחק מ-1 עד 2 הוא בערך 75 מ״מ, איפה בערך יעמוד 16 על סקאלה ארוכה מספיק? <span style="display:inline-block;width:24mm;height:10mm;border:.6mm solid #111;vertical-align:middle"></span> מ״מ</div>
+  <div class="box">
+    <h3>למרחק הזה יש שם</h3>
+    <p>למתמטיקאים יש מילה מיוחדת ל"כמה פעמים כופלים". אתם תגלו אותה בעצמכם בסוף משימה 4.</p>
+  </div>
+  <div class="foot"><span>סרגל החישוב · משימה 2</span><span>4 / 8</span></div>
+</section>
+
+<!-- Page 5: task 3 -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">3</span><div><p class="kicker">משימה שלישית</p><h2>כפל אמיתי</h2></div></div>
+  <p><b>לקרוא בין המספרים.</b> השנתות <span class="en">(ticks)</span> לא שוות בכל מקום. בין 1 ל-2 כל שנתה היא <b class="num">0.02</b>, בין 2 ל-4 כל שנתה היא <b class="num">0.05</b>, ומ-4 עד 10 כל שנתה היא <b class="num">0.1</b>. כשהתשובה נופלת בין שתי שנתות, מעריכים בעין.</p>
+  <div class="box">
+    <h3>נפל מהקצה?</h3>
+    <p>נסו <b class="num">4 × 5</b>: ה-1 של הלשון מול 4, אבל ה-5 של הלשון יוצא מחוץ לגוף. במקרה כזה משתמשים ב-<b>10 הוורוד</b> של הלשון במקום ב-1: מעמידים אותו מול 4, וקוראים מתחת ל-5 את הספרות <b>2</b>. התשובה היא 20. הסרגל לא מראה אפסים ונקודות, ואת זה אתם מוסיפים בראש.</p>
+    <svg class="rule" id="ex45" width="170mm" height="38mm"></svg>
+  </div>
+  <h3>התרגילים</h3>
+  <p>כל התשובות כאן בין 1 ל-100. אחרי שקראתם תשובה, מחפשים בבנק את המספר הקרוב ביותר אליה, וכותבים את האות שלו.</p>
+  <table class="work" id="t3"></table>
+  <h3 style="margin-top:4mm">הבנק</h3>
+  <div class="bank" id="bank3"></div>
+  <div class="tip"><b>רמז</b> מחליפים תפקידים בכל תרגיל. כשמישהו קורא תשובה, מישהו אחר מעריך בראש אם היא הגיונית.</div>
+  <div class="foot"><span>סרגל החישוב · משימה 3</span><span>5 / 8</span></div>
+</section>
+
+<!-- Page 6: task 4 -->
+<section class="sheet portrait">
+  <div class="task-head"><span class="n">4</span><div><p class="kicker">משימה רביעית</p><h2>הנקודה, וחילוק</h2></div></div>
+  <div class="two">
+    <div>
+      <h3>איפה הנקודה?</h3>
+      <p>על הסרגל יש רק 1 עד 10. כדי לכפול <b class="num">23 × 41</b> כופלים <b class="num">2.3 × 4.1</b> וקוראים <b class="num">9.43</b>. הסרגל נתן את הספרות 943. הראש מחליט איפה הנקודה: <b class="num">23 × 41</b> זה בערך <b class="num">20 × 40 = 800</b>, ולכן התשובה <b class="num">943</b>.</p>
+    </div>
+    <div>
+      <h3>חילוק</h3>
+      <p>חילוק הוא כפל הפוך. ל-<b class="num">6 ÷ 3</b>: מעמידים את <b>3 של הלשון</b> מול <b>6 של הגוף</b>, וקוראים על הגוף מתחת ל-<b>1 של הלשון</b>: 2. אם ה-1 יצא מחוץ לגוף, קוראים מתחת ל-10 הוורוד.</p>
+    </div>
+  </div>
+  <svg class="rule" id="ex63" width="170mm" height="38mm"></svg>
+  <p>בכל תרגיל: קודם מעריכים בראש, אחר כך קוראים בסרגל, ואז שמים את הנקודה. בבנק יש מספרים עם אותן ספרות ונקודה במקום אחר, אז ההערכה חשובה.</p>
+  <table class="work" id="t4"></table>
+  <h3 style="margin-top:4mm">הבנק</h3>
+  <div class="bank b6" id="bank4"></div>
+  <h3 style="margin-top:3mm">המילה</h3>
+  <div class="word" id="word"></div>
+  <div class="check"><b>עצירה:</b> ניגשים למורה ואומרים את המילה. אם היא נכונה, המורה ייתן לכם את <b>מעטפת ההצתה</b>.</div>
+  <div class="foot"><span>סרגל החישוב · משימה 4</span><span>6 / 8</span></div>
+</section>
+
+<!-- Page 7: task 5, ignition card (envelope 2) -->
+<section class="sheet portrait">
+  <p class="envelope">מעטפה 2 · אצל המורה. נותנים לקבוצה רק אחרי המילה הנכונה.</p>
+  <div class="task-head"><span class="n">5</span><div><p class="kicker">משימה אחרונה</p><h2>כרטיס ההצתה</h2></div></div>
+  <p>המדריך של החללית מבקש ארבעה מספרים. כל תשובה, אחרי עיגול למספר שלם, היא <b>ספרה אחת מ-1 עד 9</b>. יצא לכם 40 או 0.4? בדקו שוב את הנקודה.</p>
+  <table class="work" id="t5"></table>
+  <h3 style="margin-top:5mm">קוד ההפעלה</h3>
+  <div class="code" id="code"></div>
+  <p style="text-align:center;font-size:10pt;color:#555">הספרות נכתבות משמאל לימין, כמו כל מספר.</p>
+  <div class="check"><b>מפעילים:</b> מביאים למורה את הקוד. אם הוא נכון, המנוע נדלק.</div>
+  <div class="tip"><b>רמז</b> מתחלקים: זוג אחד מחשב את שני החישובים הראשונים, זוג שני את שני האחרונים. אחר כך כל זוג בודק את השני.</div>
+  <div class="foot"><span>סרגל החישוב · משימה 5</span><span>7 / 8</span></div>
+</section>
+
+<!-- Page 8: the end (envelope 3) -->
+<section class="sheet portrait">
+  <p class="envelope">מעטפה 3 · אצל המורה. נותנים לקבוצה אחרי הקוד הנכון.</p>
+  <p style="text-align:center;margin:18mm 0 10mm"><span class="stamp" style="font-size:40pt">המנוע נדלק</span></p>
+  <div class="story">
+    <p>ההצתה הצליחה. החללית מסתובבת לאט, והמנוע דוחף אותה בחזרה למסלול הביתה. את כל החישובים עשיתם בעזרת שתי רצועות בריסטול, מילה אחת וקצת הערכה בראש.</p>
+  </div>
+  <div class="box">
+    <h3>וזה קרה באמת</h3>
+    <p>החללית שלנו דמיונית. אבל באפריל 1970 היה סרגל חישוב על הסיפון של <b>אפולו 13</b>. נאס״א בחרה לצוותים סרגל מתכת קצר, באורך 5 אינץ', דגם Pickett N600-ES, שהיה נפוץ אז בקרב מהנדסים, מדענים וסטודנטים. את חישובי הניווט הקריטיים עשו מחשבים, בחללית ועל כדור הארץ, והסרגל שימש לחישובים שגרתיים יותר. הסרגל של צוות אפולו 13 נמצא היום באוסף מוזיאון האוויר והחלל של הסמיתסוניאן.</p>
+  </div>
+  <div class="box">
+    <h3>והמילה?</h3>
+    <p><b>לוגריתם</b> <span class="en">(logarithm)</span> הוא התשובה לשאלה "כמה פעמים כופלים". המרחק של כל מספר מה-1 על הסרגל שלכם הוא הלוגריתם שלו. במשך יותר מ-300 שנה מהנדסים ומדענים כפלו בעזרת הרעיון הזה, עד שהגיע המחשבון.</p>
+  </div>
+  <p style="text-align:center;margin-top:8mm"><span class="stamp">חזרנו הביתה</span></p>
+  <div class="foot"><span>סרגל החישוב · הסוף</span><span>8 / 8</span></div>
+</section>
+
+<script>
+  const R = window.ROOM;
+  const PINK = '#ff48b0', BLUE = '#0078bf';
+  const X0 = 10, W = 270;
+
+  /* A slide rule drawing, full scale in mm, shrunk by the svg width.
+     cAt: the D value under C's 1 (below 1 means the 10 is in use).
+     marks: [{v, on:'D'|'C', label}] arrows to values. */
+  function rule(id, cAt, marks = [], opts = {}) {
+    const off = R.pos(cAt);
+    const top = opts.top || 14, base = top + 20;           // C/D seam
+    const H = base + 26;
+    let s = '<defs><clipPath id="c' + id + '"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>';
+    s += '<rect x="0" y="' + base + '" width="' + W + '" height="20" fill="#fff6a8" stroke="#111" stroke-width=".4"/>';
+    s += '<g clip-path="url(#c' + id + ')"><g transform="translate(' + off.toFixed(2) + ' 0)">' +
+      '<rect x="0" y="' + (base - 20) + '" width="' + W + '" height="20" fill="#dff0ff" stroke="#111" stroke-width=".4"/>' +
+      R.scaleSVG(X0, base, -1, { index: PINK }) + '</g></g>';
+    s += R.scaleSVG(X0, base, 1);
+    marks.forEach((m) => {
+      const x = X0 + R.pos(m.v) + (m.on === 'C' ? off : 0);
+      const col = m.color || (m.on === 'C' ? BLUE : PINK);
+      if (m.on === 'C') {
+        s += '<path d="M' + x + ' ' + (base - 21) + ' l-2.5 -5 h5 z" fill="' + col + '"/>';
+        s += '<text x="' + x + '" y="' + (base - 28) + '" font-size="5" font-weight="800" text-anchor="middle" fill="' + col + '">' + m.label + '</text>';
+      } else {
+        s += '<path d="M' + x + ' ' + (base + 21) + ' l-2.5 5 h5 z" fill="' + col + '"/>';
+        s += '<text x="' + x + '" y="' + (base + 32) + '" font-size="5" font-weight="800" text-anchor="middle" fill="' + col + '">' + m.label + '</text>';
+      }
+    });
+    const el = document.getElementById(id);
+    el.setAttribute('viewBox', '0 ' + (opts.vy || 0) + ' ' + W + ' ' + (H + 8 - (opts.vy || 0)));
+    el.innerHTML = s;
+  }
+
+  rule('coverRule', 1.6, [], { vy: 12 });
+  rule('ex23', 2, [{ v: 3, on: 'C', label: '3' }, { v: 6, on: 'D', label: '6' }, { v: 2, on: 'D', label: '2' }]);
+  rule('ex45', 0.4, [{ v: 5, on: 'C', label: '5' }, { v: 2, on: 'D', label: '2' }, { v: 4, on: 'D', label: '4' }, { v: 10, on: 'C', label: '10' }]);
+  rule('ex63', 2, [{ v: 3, on: 'C', label: '3' }, { v: 1, on: 'C', label: '1' }, { v: 6, on: 'D', label: '6' }, { v: 2, on: 'D', label: '2' }]);
+
+  // Front view of the assembled rule (a short piece of it)
+  (() => {
+    const el = document.getElementById('frontView');
+    let s = '<rect x="0" y="0" width="120" height="12" fill="#fff6a8" stroke="#111" stroke-width=".5"/>' +
+      '<rect x="0" y="12" width="120" height="18" fill="#dff0ff" stroke="#111" stroke-width=".5"/>' +
+      '<rect x="0" y="30" width="120" height="20" fill="#fff6a8" stroke="#111" stroke-width=".5"/>';
+    s += '<g clip-path="url(#fv)">' + R.scaleSVG(X0, 30, -1, { index: PINK }) + R.scaleSVG(X0, 30, 1) + '</g>';
+    s = '<defs><clipPath id="fv"><rect x="0" y="0" width="120" height="50"/></clipPath></defs>' + s;
+    s += '<text x="117" y="8" font-size="4.5" text-anchor="start" direction="rtl">פס עליון</text>';
+    s += '<text x="117" y="47" font-size="4.5" text-anchor="start" direction="rtl" fill="#555">הגוף</text>';
+    el.setAttribute('viewBox', '0 0 120 50');
+    el.innerHTML = s;
+  })();
+
+  // Side view: the sleeve from the end
+  (() => {
+    const el = document.getElementById('sideView');
+    const lab = (x, y, txt, col, fs, a) => '<text x="' + x + '" y="' + y + '" font-size="' + (fs || 4.2) + '" text-anchor="' + (a || 'end') + '" direction="rtl" fill="' + (col || '#111') + '">' + txt + '</text>';
+    const lead = (x1, y1, x2) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y1 + '" stroke="#999" stroke-width=".35"/>';
+    let s = '';
+    s += '<path d="M28 19 L28 5 Q28 2 24 2 Q20 2 20 5 L20 60 Q20 63 24 63 Q28 63 28 60 L28 38" fill="none" stroke="#111" stroke-width="1.4"/>';
+    s += '<path d="M28 5 L28 19" stroke="#e0b800" stroke-width="2.4"/><path d="M28 60 L28 38" stroke="#e0b800" stroke-width="2.4"/>';
+    s += '<path d="M24 6 L24 59" stroke="' + BLUE + '" stroke-width="2.2"/>';
+    s += lead(30, 12, 42) + lab(43, 13.5, 'פס עליון (אחרי קיפול 2)');
+    s += lead(25.5, 28.5, 42) + lab(43, 30, 'הלשון, נראית בחלון', BLUE);
+    s += lead(30, 50, 42) + lab(43, 51.5, 'הגוף, עם הסקאלה D');
+    s += lead(4, 40, 19) + lab(3, 38.5, 'הגב', '#555', 4.2, 'start') + lab(3, 43.5, '(קיפול 1)', '#555', 3.4, 'start');
+    s += '<path d="M33 20 L33 37" stroke="' + PINK + '" stroke-width=".6" stroke-dasharray="1.2 1"/>';
+    s += '<text x="20" y="69" font-size="3.6" text-anchor="middle" direction="rtl" fill="#555">מבט מהקצה של הסרגל</text>';
+    el.setAttribute('viewBox', '-24 0 116 72');
+    el.innerHTML = s;
+  })();
+
+  // Warm-up table (task 2)
+  const warm = [[2, 4], [3, 3], [1.5, 4], [1.5, 6]];
+  document.getElementById('warm').innerHTML =
+    '<tr><th>תרגיל</th><th>ה-1 של הלשון מול</th><th>קוראים מתחת ל</th><th>התשובה</th></tr>' +
+    warm.map(([a, b]) => '<tr><td class="q"><span class="num">' + a + ' × ' + b + '</span></td><td>' + a + '</td><td>' + b + '</td><td></td></tr>').join('');
+
+  // Measuring table and drawing (task 2, why)
+  document.getElementById('measure').innerHTML =
+    '<tr><th>מ-</th><th>עד</th><th>כמה פעמים כפלנו ב-2?</th><th>המרחק במ״מ</th></tr>' +
+    [[1, 2, 'פעם אחת'], [2, 4, 'פעם אחת'], [4, 8, 'פעם אחת'], [1, 8, '']].map(([a, b, n]) =>
+      '<tr><td>' + a + '</td><td>' + b + '</td><td>' + n + '</td><td></td></tr>').join('');
+  (() => {
+    const el = document.getElementById('why');
+    let s = '<rect x="0" y="10" width="270" height="20" fill="#fff6a8" stroke="#111" stroke-width=".4"/>' + R.scaleSVG(X0, 10, 1);
+    [[1, 2], [2, 4], [4, 8]].forEach(([a, b], i) => {
+      const xa = X0 + R.pos(a), xb = X0 + R.pos(b);
+      s += '<path d="M' + (xa + .8) + ' 7 L' + (xb - .8) + ' 7" stroke="' + PINK + '" stroke-width="1.2"/>' +
+        '<path d="M' + (xa + .8) + ' 4.5 L' + (xa + .8) + ' 9.5 M' + (xb - .8) + ' 4.5 L' + (xb - .8) + ' 9.5" stroke="' + PINK + '" stroke-width="1"/>' +
+        '<text x="' + ((xa + xb) / 2) + '" y="3.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="' + PINK + '">× 2</text>';
+    });
+    el.setAttribute('viewBox', '0 -2 270 34');
+    el.innerHTML = s;
+  })();
+
+  // Tasks 3 and 4
+  const row = (e, i) => '<tr><td class="q"><span class="num">' + R.fmt(e.a) + ' ' + e.op + ' ' + R.fmt(e.b) + '</span></td><td></td><td></td><td></td><td class="let"></td></tr>';
+  const head = (est) => '<tr><th style="width:36mm">תרגיל</th><th>' + est + '</th><th>מה קראתם בסרגל</th><th>התשובה</th><th>אות</th></tr>';
+  document.getElementById('t3').innerHTML = head('איפה ה-1 (או ה-10) של הלשון') + R.STAGE3.map(row).join('');
+  document.getElementById('t4').innerHTML = head('הערכה בראש') + R.STAGE4.map(row).join('');
+  // Banks: sorted by value so position gives nothing away
+  const bank = (id, b) => (document.getElementById(id).innerHTML =
+    b.slice().sort((x, y) => x[0] - y[0]).map(([v, l]) => '<div><span class="num">' + R.fmt(v) + '</span><b>' + l + '</b></div>').join(''));
+  bank('bank3', R.BANK3); bank('bank4', R.BANK4);
+  document.getElementById('word').innerHTML = [...R.PASSWORD].map((_, i) =>
+    '<span><small>' + (i < R.STAGE3.length ? 'משימה 3' : 'משימה 4') + '</small></span>').join('');
+
+  // Task 5
+  document.getElementById('code').innerHTML = R.IGNITION.map((e) => '<span style="position:relative"><small style="position:absolute;bottom:-5mm;left:0;right:0;text-align:center;font-size:9pt;color:#555">' + e.short + '</small></span>').join('');
+  document.getElementById('t5').innerHTML =
+    '<tr><th style="width:30mm">מה מחשבים</th><th>מהמדריך</th><th style="width:22mm">הערכה</th><th style="width:22mm">התשובה</th><th style="width:16mm">ספרה</th></tr>' +
+    R.IGNITION.map((e) => '<tr><td><b>' + e.name + '</b><br><small>' + e.unit + '</small></td><td style="text-align:right;font-size:10.5pt">' + e.text +
+      '<br><b class="num" style="font-size:12pt">' + R.fmt(e.a) + ' ' + e.op + ' ' + R.fmt(e.b) + '</b></td><td></td><td></td><td class="let" style="background:#fff6a8"></td></tr>').join('');
+
+  if (location.search.includes('print')) document.fonts.ready.then(() => setTimeout(() => window.print(), 300));
+</script>
+</body>
+</html>

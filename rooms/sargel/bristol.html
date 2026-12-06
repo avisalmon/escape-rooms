@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>סרגל החישוב · דף בריסטול לגזירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="print.css" />
+<style>
+  @page { size:A4 landscape; margin:0; }
+  .sheet-title { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1.2mm solid #111; padding-bottom:2mm; margin-bottom:2mm; }
+  .sheet-title h2 { margin:0; font-size:18pt; }
+  .sheet-title span { font-size:10pt; color:#555; }
+  #rule { display:block; direction:ltr; }
+  svg text { font-family:Rubik, sans-serif; }
+</style>
+<script src="room.js"></script>
+</head>
+<body>
+<div class="toolbar">
+  <span><b>סרגל החישוב · דף בריסטול</b> &nbsp; <span class="note">דף אחד לרוחב, על בריסטול A4. סרגל אחד לכל קבוצה. להדפיס בגודל 100% (בלי "התאם לדף").</span></span>
+  <span><a href="index.html">לדף המורה</a> &nbsp; <button onclick="window.print()">הדפסה</button></span>
+</div>
+
+<section class="sheet landscape">
+  <div class="sheet-title"><h2>בריסטול · סרגל החישוב של החללית</h2><span>גוזרים לאורך הקווים המקווקווים האפורים, ומקפלים לאורך הקווים הוורודים</span></div>
+  <svg id="rule" width="277mm" height="172mm" viewBox="0 0 277 172"></svg>
+</section>
+
+<script>
+  const R = window.ROOM;
+  const W = 270, X = 3.5, X0 = X + 10;           // piece width, piece left, where the 1 sits
+  const PINK = '#ff48b0', BLUE = '#0078bf';
+  // anchor is physical (start = left edge) even for right-to-left text
+  const anc = (o) => { const a = o.anchor || 'middle'; return o.rtl === false || a === 'middle' ? a : (a === 'end' ? 'start' : 'end'); };
+  const t = (x, y, s, fs, o = {}) =>
+    '<text x="' + x + '" y="' + y + '" font-size="' + fs + '" text-anchor="' + anc(o) + '"' +
+    (o.weight ? ' font-weight="' + o.weight + '"' : '') + ' fill="' + (o.fill || '#111') + '"' +
+    (o.rtl === false ? '' : ' direction="rtl"') + (o.tr ? ' transform="' + o.tr + '"' : '') + '>' + s + '</text>';
+  const cut = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="#777" stroke-width=".35" stroke-dasharray="2 1.2"/>';
+  const fold = (y, label) => '<line x1="' + X + '" y1="' + y + '" x2="' + (X + W) + '" y2="' + y + '" stroke="' + PINK + '" stroke-width=".4" stroke-dasharray="5 1.5 1 1.5"/>' +
+    t(X + W - 2, y - 1.2, label, 2.8, { anchor: 'end', fill: PINK, weight: 800 });
+
+  // Body: rail B (scale D) on top of the sheet, then the back, then rail T.
+  const yB = 6, hB = 20, hBack = 50, hT = 12;
+  const yBack = yB + hB, yT = yBack + hBack;
+  let s = '';
+  s += '<rect x="' + X + '" y="' + yB + '" width="' + W + '" height="' + hB + '" fill="#fff6a8"/>';
+  s += '<rect x="' + X + '" y="' + yT + '" width="' + W + '" height="' + hT + '" fill="#fff6a8"/>';
+  s += R.scaleSVG(X0, yB, 1);
+  s += t(X + 4.5, yB + 6, 'D', 5, { weight: 800, rtl: false });
+  s += t(X + 4.5, yB + 15.5, 'גוף', 2.8, { fill: '#555' });
+  s += t(X + W / 2, yB + hB - 2, 'הגוף · הסקאלה D', 2.8, { fill: '#555' });
+
+  // The back: shows on the back of the finished rule, upside down here so it reads right there.
+  const cx = X + W / 2, cy = yBack + hBack / 2, rot = 'rotate(180 ' + cx + ' ' + cy + ')';
+  const back = [
+    ['איך כופלים', 4.2, 800],
+    ['ה-1 של הלשון מול המספר הראשון על הגוף. מתחת למספר השני על הלשון קוראים את התשובה.', 3.2, 400],
+    ['איך מחלקים', 4.2, 800],
+    ['המספר שמחלקים בו, על הלשון, מול המספר שמחלקים, על הגוף. מתחת ל-1 של הלשון קוראים את התשובה.', 3.2, 400],
+    ['התשובה נפלה מהקצה? עובדים עם ה-10 של הלשון במקום עם ה-1.', 3.2, 800],
+  ];
+  let by = cy - 15;
+  back.forEach(([txt, fs, w], i) => { s += t(cx, by, txt, fs, { weight: w, tr: rot }); by += i % 2 ? 7.5 : 5.5; });
+  s += t(cx, yBack + 7, 'הגב של הסרגל (אחרי הקיפול הוא מאחור)', 2.6, { fill: '#999' });
+  s += t(cx + 95, cy + 20, 'קבוצה: ______________', 3.2, { tr: rot });
+
+  s += t(X + W / 2, yT + 7.8, 'סרגל החירום של החללית · סקאלה של 25 ס״מ', 4, { weight: 800 });
+  s += t(X + 12, yT + 7.8, 'פס עליון', 2.6, { fill: '#555' });
+  s += cut(X, yB, W, hB + hBack + hT);
+  s += fold(yBack, 'קיפול 1 · לאחור');
+  s += fold(yT, 'קיפול 2 · קדימה, מעל הקצה העליון');
+
+  // Slide: hidden band, visible window (light blue), hidden band. Scale C on the window's bottom edge.
+  const yS = yT + hT + 10, hS = 48.5, base = yS + 29.5;
+  s += '<rect x="' + X + '" y="' + (yS + 12) + '" width="' + W + '" height="18" fill="#dff0ff"/>';
+  s += R.scaleSVG(X0, base, -1, { index: PINK });
+  s += t(X + 4.5, base - 4, 'C', 5, { weight: 800, rtl: false });
+  s += t(X + W / 2, yS + 6.5, 'הלשון · החלק הזה מוסתר בתוך הגוף', 2.6, { fill: '#aaa' });
+  s += t(X + W / 2, yS + 40, 'הלשון · החלק הזה מוסתר בתוך הגוף', 2.6, { fill: '#aaa' });
+  s += t(X + W / 2, base - 13.2, 'הלשון · הסקאלה C', 2.8, { fill: '#555' });
+  s += cut(X, yS, W, hS);
+
+  // Calibration line and a self-check.
+  const yc = yS + hS + 9;
+  s += '<line x1="' + X + '" y1="' + yc + '" x2="' + (X + 100) + '" y2="' + yc + '" stroke="' + BLUE + '" stroke-width=".8"/>' +
+    '<line x1="' + X + '" y1="' + (yc - 2) + '" x2="' + X + '" y2="' + (yc + 2) + '" stroke="' + BLUE + '" stroke-width=".6"/>' +
+    '<line x1="' + (X + 100) + '" y1="' + (yc - 2) + '" x2="' + (X + 100) + '" y2="' + (yc + 2) + '" stroke="' + BLUE + '" stroke-width=".6"/>';
+  s += t(X + 50, yc + 6, 'בדיקת הדפסה: הקו הכחול צריך להיות 10 ס״מ בדיוק', 3, { fill: BLUE, weight: 800 });
+  s += t(X + W, yc - 1, 'בדיקה אחרי ההרכבה: כשה-1 של הלשון מול ה-1 של הגוף, כל המספרים עומדים זה מול זה.', 3.2, { anchor: 'end' });
+  s += t(X + W, yc + 5, 'הלשון צריכה להחליק בקלות בתוך הגוף. אם היא נתקעת, מקצצים פס דק מהקצה התחתון שלה.', 3.2, { anchor: 'end', fill: '#555' });
+
+  document.getElementById('rule').innerHTML = s;
+  if (location.search.includes('print')) document.fonts.ready.then(() => setTimeout(() => window.print(), 300));
+</script>
+</body>
+</html>
