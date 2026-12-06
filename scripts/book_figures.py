@@ -711,6 +711,358 @@ def f_uart_wires():
     return svg(W, 270, s, "חיבור UART בין שני רכיבים")
 
 
+# =====================================================================
+# Chapter 9: the slide rule (סרגל החישוב)
+# =====================================================================
+LOG = math.log10
+
+
+def log_ticks():
+    """Tick values for a C/D scale: (value, size) with size 3=major, 2=half, 1=minor."""
+    out = []
+    v = 1.0
+    while v <= 10.0001:
+        r = round(v, 2)
+        if abs(r - round(r)) < 1e-6:
+            size = 3
+        elif abs(r * 2 - round(r * 2)) < 1e-6:
+            size = 2
+        else:
+            size = 1
+        out.append((r, size))
+        v += 0.1 if r < 5 - 1e-6 else 0.2
+    return out
+
+
+def scale(x0, y, L, up=False, label=None, fill="#fff", h=34, color=INK):
+    """A logarithmic scale 1..10 of length L. up=True: ticks hang up from the bottom edge (a slide's C scale)."""
+    s = rect(x0 - 14, y, L + 28, h, fill, INK, 2)
+    for v, size in log_ticks():
+        x = x0 + L * LOG(v)
+        tl = {3: 14, 2: 9, 1: 5}[size]
+        if up:
+            s += line(x, y + h, x, y + h - tl, color, 1.4 if size == 3 else 1)
+        else:
+            s += line(x, y, x, y + tl, color, 1.4 if size == 3 else 1)
+        if size == 3:
+            ty = y + h - 17 if up else y + 28
+            s += t(x, ty, str(int(round(v))), 12, weight=700, rtl=False, fill=color)
+    if label:
+        s += t(x0 - 24, y + h / 2 + 5, label, 13, "end", 800, BLUE, rtl=False)
+    return s
+
+
+def f9_chain():
+    W = 690
+    steps = [("בונים", "גוזרים גוף ולשון"), ("2×3", "הכפל הראשון"), ("כפל", "מספרים לא עגולים"),
+             ("הנקודה", "הערכה וחילוק"), ("הצתה", "ארבעה חישובים"), ("קוד", "4 ספרות")]
+    s = ""
+    n = len(steps)
+    bw, gap = 92, 18
+    x = W - 20
+    for i, (h, sub) in enumerate(steps):
+        fill = YEL if i == n - 1 else (LBLUE if i % 2 else "#fff")
+        s += rect(x - bw, 30, bw, 70, fill, INK, 2.5)
+        s += t(x - bw / 2, 60, h, 16, weight=800, font=HEAD, rtl=h != "2×3")
+        s += t(x - bw / 2, 84, sub, 10.5, fill="#444")
+        if i < n - 1:
+            s += arrow(x - bw - 2, 65, x - bw - gap + 2, 65, INK, 2.5)
+        x -= bw + gap
+    s += t(W - 20, 20, "סרגל אחד לכל קבוצה, מבריסטול", 12, "end", 700, BLUE)
+    return svg(W, 115, s, "המסלול של החדר")
+
+
+def f9_growth():
+    W, H = 690, 300
+    x0, y0, pw, ph = 70, 250, 560, 200
+    s = line(x0, y0, x0 + pw, y0, INK, 2) + line(x0, y0, x0, y0 - ph, INK, 2)
+    steps = 10
+    dx = pw / steps
+    mx = 1024
+    lin = [2 * k for k in range(steps + 1)]
+    dbl = [2 ** k for k in range(steps + 1)]
+    pts_l = " ".join(f"{x0 + k * dx:.1f},{y0 - v / mx * ph:.1f}" for k, v in enumerate(lin))
+    pts_d = " ".join(f"{x0 + k * dx:.1f},{y0 - v / mx * ph:.1f}" for k, v in enumerate(dbl))
+    s += f'<polyline points="{pts_l}" fill="none" stroke="{BLUE}" stroke-width="3.5"/>'
+    s += f'<polyline points="{pts_d}" fill="none" stroke="{PINK}" stroke-width="3.5"/>'
+    for k in range(steps + 1):
+        s += t(x0 + k * dx, y0 + 18, str(k), 11, rtl=False)
+        s += f'<circle cx="{x0 + k * dx:.1f}" cy="{y0 - dbl[k] / mx * ph:.1f}" r="3.5" fill="{PINK}"/>'
+    s += t(x0 + pw / 2, y0 + 38, "מספר הצעדים", 12, fill="#555")
+    s += t(x0 + pw - 6, y0 - ph + 6, "מכפילים ב-2 בכל צעד: 1024", 13, "end", 800, PINK)
+    s += t(x0 + 20, y0 - 26, "מוסיפים 2 בכל צעד: 20", 13, "start", 800, BLUE)
+    s += t(x0 - 10, y0 - ph + 4, "1024", 10, "end", rtl=False, fill="#666")
+    s += t(x0 - 10, y0 + 4, "0", 10, "end", rtl=False, fill="#666")
+    s += t(x0 + 10, 30, "אחרי 4 צעדים הם כמעט שווים (8 מול 16). אחרי 10 אין מה להשוות.", 12, "start", 700)
+    return svg(W, H, s, "גדילה בחיבור מול גדילה בכפל")
+
+
+def f9_napier():
+    W = 690
+    s = ""
+    x_e, x_p, top, rh = 470, 560, 48, 22
+    s += t(x_e, top - 8, "כמה פעמים", 11, weight=800)
+    s += t(x_p + 10, top - 8, "המספר", 11, weight=800)
+    for k in range(11):
+        y = top + k * rh
+        hi = k in (4, 6, 10)
+        fill = YEL if hi else "#fff"
+        s += rect(x_e - 40, y, 80, rh, fill, INK, 1.3) + rect(x_p - 30, y, 80, rh, fill, INK, 1.3)
+        s += t(x_e, y + 16, str(k), 12, weight=800 if hi else 400, rtl=False)
+        s += t(x_p + 10, y + 16, f"{2 ** k:,}", 12, weight=800 if hi else 400, rtl=False)
+    s += t(380, 70, "רוצים לדעת כמה זה 16 × 64", 14, "end", 800)
+    s += t(380, 100, "1. מוצאים בטבלה: 16 הוא 4 הכפלות, 64 הוא 6", 12.5, "end")
+    s += t(380, 128, "2. מחברים: 4 + 6 = 10", 12.5, "end", 800, PINK)
+    s += t(380, 156, "3. חוזרים לטבלה: 10 הכפלות הן 1,024", 12.5, "end")
+    s += t(380, 196, "כפל הפך לחיבור", 15, "end", 800, BLUE, font=HEAD)
+    s += t(380, 222, "זה הרעיון של נאפייר, 1614", 12, "end", fill="#555")
+    return svg(W, 300, s, "טבלה של הכפלות: כפל הופך לחיבור")
+
+
+def f9_logmeaning():
+    W = 690
+    s = ""
+    x = 90
+    for i, v in enumerate([1, 10, 100, 1000]):
+        s += rect(x, 60, 110, 56, YEL if i == 3 else "#fff", INK, 2.5)
+        s += t(x + 55, 96, f"{v:,}", 20, weight=800, rtl=False, font=HEAD)
+        s += t(x + 55, 140, f"{i} הכפלות", 12, fill="#555")
+        if i < 3:
+            s += arrow(x + 114, 88, x + 160, 88, PINK, 3)
+            s += t(x + 137, 76, "×10", 12, weight=800, fill=PINK, rtl=False)
+        x += 165
+    s += t(W / 2, 30, "לוגריתם עונה על שאלה אחת: כמה פעמים צריך לכפול?", 15, weight=800)
+    s += t(W / 2, 180, "log 1000 = 3: כופלים את 10 בעצמו 3 פעמים ומגיעים ל-1000", 13, weight=700)
+    s += t(W / 2, 204, "ובאותה דרך log 2 ≈ 0.301, כי 10 בחזקת 0.301 הוא בערך 2", 12, fill="#555")
+    return svg(W, 222, s, "מה זה לוגריתם")
+
+
+def f9_gunter():
+    W = 690
+    L, x0 = 560, 70
+    s = scale(x0, 90, L)
+    a, b, c = x0 + L * LOG(2), x0 + L * LOG(6), x0 + L * LOG(3)
+    s += f'<path d="M{x0},88 L{(x0 + a) / 2:.1f},36 L{a:.1f},88" fill="none" stroke="{BLUE}" stroke-width="3"/>'
+    s += f'<path d="M{c:.1f},126 L{(c + b) / 2:.1f},178 L{b:.1f},126" fill="none" stroke="{PINK}" stroke-width="3"/>'
+    s += t((x0 + a) / 2, 28, "1. מחוגה פתוחה מ-1 עד 2", 12, weight=800, fill=BLUE)
+    s += t((c + b) / 2, 198, "2. אותה פתיחה, מ-3 והלאה: נוחתים על 6", 12, weight=800, fill=PINK)
+    s += t(W - 20, 28, "הסקאלה של גנטר (בערך 1620)", 13, "end", 800)
+    return svg(W, 212, s, "כפל בסקאלה אחת ובמחוגה")
+
+
+def f9_anatomy():
+    W = 690
+    L, x0 = 520, 100
+    s = rect(x0 - 40, 50, L + 80, 140, "#efe8da", INK, 3)
+    s += scale(x0, 112, L, up=True, label="C", fill="#fff")
+    s += scale(x0, 146, L, label="D", fill="#f8f4ea")
+    s += rect(x0 - 30, 110, L + 60, 38, "none", PINK, 2.5, 'stroke-dasharray="6 4"')
+    cx = x0 + L * LOG(3.3)
+    s += rect(cx - 18, 40, 36, 160, "#cfe8ff", BLUE, 2, 'opacity="0.55"')
+    s += line(cx, 40, cx, 200, PINK, 2)
+    s += t(x0 - 34, 100, "לשון (slide)", 12, "start", 800, PINK)
+    s += t(x0 - 34, 70, "גוף (body)", 12, "start", 800)
+    s += t(cx + 24, 30, "סמן שקוף (cursor)", 12, "start", 800, BLUE)
+    s += t(W / 2, 222, "C על הלשון, D על הגוף: שתי סקאלות זהות, מ-1 עד 10", 12.5, weight=700)
+    return svg(W, 236, s, "חלקי סרגל החישוב")
+
+
+def slide_pair(x0, L, off_val, y=60):
+    """D on the body, C on the slide moved so its 1 sits over off_val on D."""
+    off = L * LOG(off_val)
+    return scale(x0, y + 34, L, label="D", fill="#f8f4ea") + scale(x0 + off, y, L, up=True, label="C"), off
+
+
+def f9_multiply():
+    W = 690
+    L, x0 = 420, 60
+    s, off = slide_pair(x0, L, 2)
+    x1, x3 = x0 + off, x0 + off + L * LOG(3)
+    s += line(x1, 44, x1, 150, PINK, 2.5) + line(x3, 44, x3, 150, BLUE, 2.5)
+    s += t(x1, 36, "1. ה-1 של הלשון מול 2 של הגוף", 12, weight=800, fill=PINK)
+    s += t(x3, 168, "2. מתחת ל-3 של הלשון קוראים 6", 12, weight=800, fill=BLUE)
+    s += t(W - 20, 202, "האורך של 2 ועוד האורך של 3 הוא האורך של 6", 13, "end", 800)
+    return svg(W, 215, s, "2 כפול 3 בסרגל")
+
+
+def f9_divide():
+    W = 690
+    L, x0 = 420, 60
+    s, off = slide_pair(x0, L, 2)
+    x6, x1 = x0 + L * LOG(6), x0 + off
+    s += line(x6, 44, x6, 150, BLUE, 2.5) + line(x1, 44, x1, 150, PINK, 2.5)
+    s += t(x6, 36, "1. מעמידים 3 של הלשון מעל 6 של הגוף", 12, weight=800, fill=BLUE)
+    s += t(x1, 168, "2. מתחת ל-1 של הלשון קוראים 2", 12, weight=800, fill=PINK)
+    s += t(W - 20, 202, "חילוק: האורך של 6 פחות האורך של 3 הוא האורך של 2", 13, "end", 800)
+    return svg(W, 215, s, "חילוק בסרגל")
+
+
+def f9_why():
+    W = 690
+    L, x0 = 600, 50
+    s = scale(x0, 70, L, fill="#f8f4ea")
+    pos = [x0 + L * LOG(v) for v in (1, 2, 4, 8)]
+    for a, b in zip(pos, pos[1:]):
+        s += arrow(a + 2, 56, b - 2, 56, PINK, 2.5)
+        s += t((a + b) / 2, 46, "×2", 12, weight=800, fill=PINK, rtl=False)
+    for x in pos:
+        s += f'<circle cx="{x:.1f}" cy="70" r="5" fill="{PINK}"/>'
+    s += t(W / 2, 140, "1, 2, 4 ו-8 עומדים במרחקים שווים: כל צעד הוא כפל ב-2", 13.5, weight=800)
+    s += t(W / 2, 164, "בסרגל, מרחק הוא כמה פעמים כפלנו. לכן לחבר מרחקים זה לכפול מספרים", 12.5, fill="#444")
+    return svg(W, 180, s, "למה הסרגל כופל")
+
+
+def f9_build():
+    W = 690
+    L, x0 = 600, 50
+    s = scale(x0, 60, L, fill="#f8f4ea")
+    for v in range(1, 11):
+        x = x0 + L * LOG(v)
+        mm = 250 * LOG(v)
+        s += line(x, 100, x, 112 + (v % 2) * 16, "#999", 1)
+        s += t(x, 126 + (v % 2) * 16, f"{mm:.0f}", 10, rtl=False, fill=BLUE, weight=700)
+    s += t(W - 20, 30, "איפה שמים כל מספר בסקאלה באורך 250 מ\"מ: 250 × log של המספר", 13, "end", 800)
+    s += t(W - 20, 170, "מ\"מ מהקצה השמאלי (מעוגל)", 11, "end", fill=BLUE)
+    return svg(W, 185, s, "איך בונים סקאלה לוגריתמית")
+
+
+def f9_shrink():
+    W = 690
+    x0, L = 60, 580
+    s = ""
+    for d in range(1, 10):
+        a, b = x0 + L * LOG(d), x0 + L * LOG(d + 1)
+        fill = PINK if d == 1 else (BLUE if d == 9 else ("#ddd" if d % 2 else "#bbb"))
+        s += rect(a, 50, b - a, 40, fill, INK, 1.5)
+        s += t((a + b) / 2, 112, f"{100 * LOG(1 + 1 / d):.1f}%", 10.5 if d < 6 else 8.5, rtl=False, weight=700)
+        s += t(a, 44, str(d), 11, rtl=False)
+    s += t(x0 + L, 44, "10", 11, rtl=False)
+    s += t(W - 20, 22, "כמה מהאורך תופס כל קטע: מ-1 עד 2 כמעט שליש, מ-9 עד 10 פחות מ-5%", 13, "end", 800)
+    return svg(W, 130, s, "הקטעים בסקאלה הולכים וקטנים")
+
+
+def f9_decimal():
+    W = 690
+    s = rect(400, 30, 270, 120, "#fff", INK, 2.5)
+    s += t(535, 62, "23 × 41", 22, weight=800, rtl=False, font=HEAD)
+    s += t(535, 92, "הסרגל נותן את הספרות 943", 13, weight=700)
+    s += t(535, 120, "אבל זה 9.43, 94.3, 943 או 9430?", 12, fill=PINK, weight=700)
+    s += rect(20, 30, 340, 120, LBLUE, INK, 2.5)
+    s += t(190, 62, "הערכה בראש", 15, weight=800, font=HEAD)
+    s += t(190, 92, "20 × 40 = 800", 15, weight=800, rtl=False)
+    s += t(190, 120, "התשובה קרובה ל-800, לכן 943", 13, weight=700, fill=BLUE)
+    s += arrow(396, 90, 364, 90, INK, 2.5)
+    s += t(W / 2, 178, "(בדיקה: 23 × 41 = 943 בדיוק)", 11.5, fill="#555")
+    return svg(W, 190, s, "הסרגל נותן ספרות, הראש נותן את מקום הנקודה")
+
+
+def f9_precision():
+    W = 690
+    s = rect(20, 30, 300, 120, "#fff", INK, 2.5)
+    s += rect(40, 50, 260, 46, "#1d2a1d", INK, 2)
+    s += t(285, 82, "943.00000", 22, "end", 700, "#9cff9c", rtl=False, extra='font-family="Consolas, monospace"')
+    s += t(170, 126, "מחשבון: כל הספרות, תמיד", 12.5, weight=700)
+    s += rect(370, 30, 300, 120, LBLUE, INK, 2.5)
+    s += t(520, 70, "943", 22, weight=800, rtl=False, font=HEAD)
+    s += t(520, 100, "בסרגל קוראים בערך 3 ספרות", 12.5, weight=700)
+    s += t(520, 126, "ומי שקורא יודע את זה", 12, fill=BLUE)
+    s += t(W / 2, 178, "ספרות שהמכשיר מציג הן לא בהכרח ספרות שהחישוב יודע", 13, weight=800)
+    return svg(W, 192, s, "דיוק אמיתי ודיוק מדומה")
+
+
+def f9_timeline():
+    W = 690
+    ev = [("1614", "נאפייר", "לוגריתמים"), ("1617", "בריגס", "טבלאות בבסיס 10"), ("1620", "גנטר", "סקאלה ומחוגה"),
+          ("~1622", "אוטרד", "שתי סקאלות"), ("1798", "לפלס", "\"מכפיל את החיים\""),
+          ("1970", "אפולו 13", "סרגל על הסיפון"), ("1972", "HP-35", "המחשבון"), ("1976", "K&amp;E", "הסרגל האחרון")]
+    y = 95
+    s = line(20, y, 670, y, INK, 4)
+    for i, (d, h, sub) in enumerate(ev):
+        x = 625 - i * 82
+        yy = y - 62 if i % 2 == 0 else y + 34
+        s += f'<circle cx="{x}" cy="{y}" r="9" fill="{PINK if i % 2 else BLUE}" stroke="{INK}" stroke-width="2"/>'
+        s += t(x, yy, d, 12, weight=800, fill=BLUE, rtl=False)
+        s += t(x, yy + 18, h, 14.5, font=HEAD)
+        s += t(x, yy + 34, sub, 10.5, fill="#555")
+    return svg(W, 190, s, "ציר זמן של הלוגריתמים וסרגל החישוב")
+
+
+def f9_newcomb():
+    W = 690
+    s = ""
+    for k in range(9):
+        x = 650 - k * 68
+        wear = max(0.0, 1 - k / 6)
+        shade = int(246 - 70 * wear)
+        col = f"#{shade:02x}{shade - 8:02x}{shade - 22:02x}"
+        s += rect(x - 58, 44, 58, 80, col, INK, 1.6)
+        s += t(x - 29, 92, str(k + 1), 16, weight=800, rtl=False, font=HEAD)
+        if wear > 0.3:
+            s += f'<path d="M{x - 56},118 q7,-6 14,0 t14,0 t14,0" fill="none" stroke="#8a6d3b" stroke-width="1.5"/>'
+    s += t(650, 28, "עמודי טבלת הלוגריתמים, לפי הספרה הראשונה של המספר", 13, "end", 800)
+    s += t(650, 152, "\"העמודים הראשונים נשחקים הרבה יותר מהר מהאחרונים\" (ניוקומב, 1881)", 12.5, "end", 700, PINK)
+    return svg(W, 166, s, "העמודים השחוקים של ניוקומב")
+
+
+def f9_benford():
+    W, H = 690, 330
+    x0, base, bw, gap = 80, 210, 50, 14
+    s = ""
+    for d in range(1, 10):
+        p = LOG(1 + 1 / d)
+        h = p * 480
+        x = x0 + (d - 1) * (bw + gap)
+        s += rect(x, base - h, bw, h, PINK if d == 1 else LBLUE, INK, 1.8)
+        s += t(x + bw / 2, base - h - 8, f"{100 * p:.1f}%", 11, weight=700, rtl=False)
+        s += t(x + bw / 2, base + 20, str(d), 13, weight=800, rtl=False)
+    s += line(x0 - 10, base, x0 + 9 * (bw + gap), base, INK, 2)
+    s += t(W - 20, 24, "כמה מהמספרים מתחילים בכל ספרה (חוק בנפורד)", 14, "end", 800)
+    s += t(W - 20, 46, "אילו כל הספרות היו שוות, כל עמודה הייתה 11.1%", 11.5, "end", fill="#555")
+    L = 560
+    s += t(W - 20, 262, "ואותם יחסים בדיוק, על הסקאלה של הסרגל:", 12.5, "end", 800, BLUE)
+    for d in range(1, 10):
+        a, b = 65 + L * LOG(d), 65 + L * LOG(d + 1)
+        s += rect(a, 276, b - a, 24, PINK if d == 1 else ("#eee" if d % 2 else "#ccc"), INK, 1.2)
+        s += t(a, 316, str(d), 10, rtl=False)
+    s += t(65 + L, 316, "10", 10, rtl=False)
+    return svg(W, H, s, "חוק בנפורד והסקאלה הלוגריתמית")
+
+
+def f9_scales():
+    W = 690
+    rows = [("רעש", "דציבל", "עוד 10 דציבל הם פי 10 בהספק"),
+            ("רעידת אדמה", "מגניטודה", "מדרגה אחת: פי 10 בתנודה, כפי 32 באנרגיה"),
+            ("בהירות כוכבים", "מגניטודה", "מדרגה: פי 2.512 באור, 5 מדרגות הן פי 100")]
+    s = t(W - 20, 26, "מכשירי מדידה מודדים בסקאלה לוגריתמית, כי העולם משתנה בכפל", 13.5, "end", 800)
+    for i, (what, unit, meaning) in enumerate(rows):
+        y = 46 + i * 58
+        s += rect(20, y, 650, 48, "#fff" if i % 2 else LBLUE, INK, 2)
+        s += t(655, y + 30, what, 15, "end", 800, font=HEAD)
+        s += t(510, y + 30, unit, 12.5, "end", 700, BLUE)
+        s += t(410, y + 30, meaning, 12, "end")
+    return svg(W, 226, s, "סקאלות לוגריתמיות במדידה")
+
+
+def f9_numberline():
+    W = 690
+    x0, L = 70, 560
+    s = ""
+    vals = [10, 100, 300, 600, 900]
+    rows = [("לינארי: כמו שמסדרים אחרי שנים בבית הספר", lambda v: v / 1000, BLUE),
+            ("לוגריתמי: כמו שילדים צעירים מסדרים", lambda v: LOG(v) / 3, PINK)]
+    for row, (label, f, col) in enumerate(rows):
+        y = 70 + row * 90
+        s += line(x0, y, x0 + L, y, INK, 2.5)
+        s += t(x0, y + 22, "1" if row else "0", 11, rtl=False) + t(x0 + L, y + 22, "1000", 11, rtl=False)
+        s += t(W - 20, y - 30, label, 13, "end", 800, col)
+        for v in vals:
+            x = x0 + L * f(v)
+            s += f'<circle cx="{x:.1f}" cy="{y}" r="6" fill="{col}" stroke="#fff" stroke-width="1.5"/>'
+            s += t(x, y - 12, str(v), 10.5, weight=700, rtl=False)
+    s += t(W / 2, 228, "סכמה: איפה אותם מספרים נופלים בכל אחת משתי הדרכים", 11.5, fill="#555")
+    return svg(W, 240, s, "ציר מספרים לינארי ולוגריתמי")
+
+
 FIGS = {
     "01-chain": f_chain, "01-bit": f_bit, "01-noise": f_noise, "01-guards": f_guards,
     "01-serial": f_serial_parallel, "01-tape": f_tape, "01-parity": f_parity, "01-grid": f_grid2d,
@@ -718,6 +1070,11 @@ FIGS = {
     "01-mojibake": f_mojibake, "01-wheel": f_wheel, "01-mod": f_mod, "01-timeline": f_timeline,
     "01-kit": f_kit, "01-lesson": f_lesson,
     "01-uart-frame": f_uart_frame, "01-scope": f_scope, "01-sampling": f_sampling, "01-uart-wires": f_uart_wires,
+    "09-chain": f9_chain, "09-growth": f9_growth, "09-napier": f9_napier, "09-logmeaning": f9_logmeaning,
+    "09-gunter": f9_gunter, "09-anatomy": f9_anatomy, "09-multiply": f9_multiply, "09-why": f9_why,
+    "09-build": f9_build, "09-shrink": f9_shrink, "09-decimal": f9_decimal, "09-divide": f9_divide,
+    "09-precision": f9_precision, "09-timeline": f9_timeline, "09-newcomb": f9_newcomb, "09-benford": f9_benford,
+    "09-scales": f9_scales, "09-numberline": f9_numberline,
 }
 
 
