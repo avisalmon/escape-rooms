@@ -498,16 +498,230 @@ def f_lesson():
     return svg(W, 160, s, "מהלך השיעור")
 
 
+# ---- advanced: a real UART frame (the room's first word, 'צ' = 118, sent as 7E1) ----
+BAUD = 115200
+BIT_US = 1e6 / BAUD                      # 8.68 microseconds
+UART_CODE = CODES[0]                     # 118, the first letter of the room's cipher
+UART_DATA = [(UART_CODE >> i) & 1 for i in range(7)]   # least significant bit first
+UART_PAR = sum(UART_DATA) % 2            # even parity: total number of 1s is even
+UART_FRAME = [0] + UART_DATA + [UART_PAR] + [1]        # start, D0..D6, P, stop
+UART_NAMES = ["התחלה"] + [f"D{i}" for i in range(7)] + ["P", "עצירה"]
+assert UART_CODE == 118 and UART_DATA == [0, 1, 1, 0, 1, 1, 1] and UART_PAR == 1
+
+
+def wave(x0, y_hi, y_lo, w, frame, idle_before=1.0, idle_after=0.6):
+    """Logic waveform as a polyline: idle high, then each bit w wide."""
+    pts = [(x0 - idle_before * w, y_hi), (x0, y_hi)]
+    level = 1
+    for i, b in enumerate(frame):
+        x = x0 + i * w
+        if b != level:
+            pts += [(x, y_hi if level else y_lo), (x, y_hi if b else y_lo)]
+            level = b
+    xe = x0 + len(frame) * w
+    pts += [(xe, y_hi if level else y_lo)]
+    if level == 0:
+        pts += [(xe, y_hi)]
+    pts += [(xe + idle_after * w, y_hi)]
+    return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+
+
+def f_uart_frame():
+    W = 690
+    w = 52
+    x0 = 112
+    s = ""
+    # the room's word, as on the paper strip (most significant bit on the left)
+    s += t(W - 20, 26, "בחדר: המילה של צ (118), השמאלי שווה 64", 13, "end", 700)
+    vals = [64, 32, 16, 8, 4, 2, 1, "P"]
+    word = to_bits(UART_CODE) + [UART_PAR]
+    bx = W - 20 - 8 * 24
+    for i, v in enumerate(vals):
+        s += t(bx + i * 24 + 12, 46, str(v), 10, fill="#666", rtl=False)
+    s += bits(bx, 52, word, 24)
+    # waveform
+    yh, yl = 132, 182
+    for i, name in enumerate(UART_NAMES):
+        x = x0 + i * w
+        fill = {0: "#ffe3f3", 8: "#dff0ff", 9: "#fff6b3"}.get(i, "#fff")
+        s += rect(x, 104, w, 96, fill, "#bbb", 1)
+        s += t(x + w / 2, 98, name, 11 if i in (0, 9) else 12, weight=700, rtl=name in ("התחלה", "עצירה"))
+        s += t(x + w / 2, 218, str(UART_FRAME[i]), 14, weight=800, rtl=False, fill=PINK if i == 0 else INK)
+        if 1 <= i <= 7:
+            s += t(x + w / 2, 236, f"×{2 ** (i - 1)}", 10, fill="#666", rtl=False)
+    s += f'<polyline points="{wave(x0, yh, yl, w, UART_FRAME, 1.3, 0.9)}" fill="none" stroke="{BLUE}" stroke-width="3.5"/>'
+    s += t(x0 - 40, yh - 8, "מנוחה", 11, fill="#555")
+    s += t(x0 + 10 * w + 24, yh - 8, "מנוחה", 11, fill="#555")
+    s += t(x0 - 70, yh + 4, "1", 13, weight=800, rtl=False)
+    s += t(x0 - 70, yl + 4, "0", 13, weight=800, rtl=False)
+    # time axis
+    ya = 262
+    s += line(x0, ya, x0 + 10 * w, ya, INK, 1.5)
+    for i in range(11):
+        s += line(x0 + i * w, ya - 4, x0 + i * w, ya + 4, INK, 1.5)
+    s += t(x0 + w / 2, ya + 20, f"{BIT_US:.2f} µs", 11, rtl=False, fill=BLUE, weight=700)
+    s += t(x0 + 5 * w, ya + 38, f"מסגרת שלמה: 10 ביטים, {10 * BIT_US:.1f} מיליוניות שנייה, בקצב {BAUD:,} ביטים לשנייה", 12, weight=700)
+    s += t(20, 70, "על החוט: הביט ששווה 1 יוצא ראשון", 12, "start", 700, PINK)
+    return svg(W, 310, s, "מסגרת UART של האות צ")
+
+
+def f_scope():
+    W, H = 700, 470
+    sx, sy, sw_, sh = 50, 56, 600, 320          # screen
+    dx, dy = sw_ / 10, sh / 8                    # one division
+    tdiv_us, vdiv = 10.0, 1.0                   # 10 µs/div, 1 V/div
+    VHI = 3.3
+    t0_div = 1.0                                # trigger at 1 div from the left
+    gnd_y = sy + sh - 2 * dy                    # 0 V two divisions above the bottom
+    X = lambda us: sx + (t0_div + us / tdiv_us) * dx
+    Y = lambda v: gnd_y - v / vdiv * dy
+    s = f'<rect x="8" y="8" width="{W - 16}" height="{H - 16}" rx="18" fill="#2b2f36" stroke="{INK}" stroke-width="3"/>'
+    s += f'<rect x="{sx}" y="{sy}" width="{sw_}" height="{sh}" fill="#0a0e13" stroke="#556" stroke-width="2"/>'
+    for i in range(1, 10):
+        s += line(sx + i * dx, sy, sx + i * dx, sy + sh, "#26323c", 1, 'stroke-dasharray="2 4"')
+    for j in range(1, 8):
+        s += line(sx, sy + j * dy, sx + sw_, sy + j * dy, "#26323c", 1, 'stroke-dasharray="2 4"')
+    s += line(sx + 5 * dx, sy, sx + 5 * dx, sy + sh, "#3a4a56", 1)
+    s += line(sx, sy + 4 * dy, sx + sw_, sy + 4 * dy, "#3a4a56", 1)
+    # trace: idle high, frame, idle; small overshoot at each edge and a little noise
+    import random
+    rnd = random.Random(7)
+    edges = [(0.0, 0)]
+    level = 0
+    for i, b in enumerate(UART_FRAME[1:], start=1):
+        if b != level:
+            edges.append((i * BIT_US, b))
+            level = b
+    pts = []
+    t_us = -t0_div * tdiv_us
+    lev = 1
+    k = 0
+    last_edge = -99
+    while t_us <= (10 - t0_div) * tdiv_us:
+        while k < len(edges) and edges[k][0] <= t_us:
+            lev = edges[k][1]
+            last_edge = edges[k][0]
+            k += 1
+        v = VHI if lev else 0.0
+        dt = t_us - last_edge
+        if 0 <= dt < 1.2:
+            v += (0.28 if lev else -0.28) * math.exp(-dt / 0.35) * math.cos(dt * 9)
+        v += rnd.uniform(-0.035, 0.035)
+        pts.append(f"{X(t_us):.1f},{Y(v):.1f}")
+        t_us += 0.12
+    s += f'<polyline points="{" ".join(pts)}" fill="none" stroke="#ffd400" stroke-width="2.2"/>'
+    # markers: channel ground, trigger position and level
+    s += f'<polygon points="{sx - 2},{gnd_y - 7} {sx + 10},{gnd_y} {sx - 2},{gnd_y + 7}" fill="#ffd400"/>'
+    s += t(sx - 10, gnd_y + 4, "1", 11, "end", 800, "#ffd400", rtl=False)
+    tx_ = X(0)
+    s += f'<polygon points="{tx_ - 6},{sy - 9} {tx_ + 6},{sy - 9} {tx_},{sy - 1}" fill="#ff8c1a"/>'
+    tl = Y(1.65)
+    s += f'<polygon points="{sx + sw_ + 2},{tl - 7} {sx + sw_ - 10},{tl} {sx + sw_ + 2},{tl + 7}" fill="#ff8c1a"/>'
+    # cursors on the start bit
+    for us in (0.0, BIT_US):
+        s += line(X(us), sy, X(us), sy + sh, "#3fd0ff", 1.5, 'stroke-dasharray="6 4"')
+    s += rect(sx + sw_ - 178, sy + 10, 168, 46, "#0a0e13", "#3fd0ff", 1.5)
+    s += t(sx + sw_ - 168, sy + 29, f"ΔX = {BIT_US:.2f} µs", 13, "start", 700, "#3fd0ff", rtl=False)
+    s += t(sx + sw_ - 168, sy + 48, f"1/ΔX = {BAUD / 1000:.1f} kHz", 13, "start", 700, "#3fd0ff", rtl=False)
+    # protocol decode bus
+    by = sy + sh - 34
+    xa, xb = X(BIT_US), X(8 * BIT_US)
+    s += f'<polygon points="{xa},{by + 12} {xa + 8},{by} {xb - 8},{by} {xb},{by + 12} {xb - 8},{by + 24} {xa + 8},{by + 24}" fill="#123a2a" stroke="#3ddc84" stroke-width="1.5"/>'
+    s += t((xa + xb) / 2, by + 17, "0x76", 13, weight=800, fill="#3ddc84", rtl=False)
+    xp, xq = X(8 * BIT_US), X(9 * BIT_US)
+    s += rect(xp + 2, by, xq - xp - 4, 24, "#123a2a", "#3ddc84", 1.5)
+    s += t((xp + xq) / 2, by + 17, "P", 12, weight=800, fill="#3ddc84", rtl=False)
+    s += t(sx + 10, by + 17, "UART", 11, "start", 700, "#3ddc84", rtl=False)
+    # readouts
+    s += t(sx, 32, "CH1  1.00 V/div  DC", 13, "start", 700, "#ffd400", rtl=False)
+    s += t(sx + sw_ / 2, 32, "10.0 µs/div", 13, weight=700, fill="#e8e8e8", rtl=False)
+    s += t(sx + sw_, 32, "Trig CH1 ↓ 1.65 V  SINGLE", 13, "end", 700, "#ff8c1a", rtl=False)
+    s += t(sx, sy + sh + 26, "UART 115200 7E1  ·  TX", 13, "start", 700, "#3ddc84", rtl=False)
+    s += t(sx + sw_, sy + sh + 26, "1 GS/s", 13, "end", 700, "#e8e8e8", rtl=False)
+    # numbered callouts explained in the text
+    def bub(x, y, n):
+        return (f'<circle cx="{x}" cy="{y}" r="11" fill="{PINK}" stroke="#fff" stroke-width="1.5"/>' +
+                t(x, y + 5, str(n), 13, weight=800, fill="#fff", rtl=False))
+    s += bub(sx + 0.45 * dx, Y(VHI) - 18, 1)
+    s += bub(X(BIT_US / 2), Y(0) + 22, 2)
+    s += bub(X(4.5 * BIT_US), Y(VHI) - 18, 3)
+    s += bub(X(9.5 * BIT_US), Y(VHI) - 18, 4)
+    s += bub((xa + xb) / 2 + 70, by - 14, 5)
+    s += t(W / 2, H - 22, "כך נראית האות צ בסקופ: 3.3 וולט, 115,200 ביטים לשנייה", 13, weight=700, fill="#e8e8e8")
+    return svg(W, H, s, "מסך של סקופ עם שידור UART")
+
+
+def f_sampling():
+    W = 690
+    w = 54
+    x0 = 70
+    s = ""
+    rows = [("שעון המקלט מדויק", 1.00, 40), ("שעון המקלט איטי ב-6 אחוזים", 1.06, 170)]
+    for label, k, y in rows:
+        yh, yl = y + 30, y + 70
+        s += t(W - 16, y + 12, label, 13, "end", 800)
+        for i in range(10):
+            s += rect(x0 + i * w, y + 20, w, 60, "#fff" if i % 2 else "#f4f4f4", "#ccc", 1)
+        s += f'<polyline points="{wave(x0, yh, yl, w, UART_FRAME, 0.6, 0.4)}" fill="none" stroke="{BLUE}" stroke-width="3"/>'
+        shown = False
+        for n in range(10):
+            ts = (n + 0.5) * k                         # sample time, in bit times
+            xs = x0 + ts * w
+            wrong = int(ts) != n
+            near = abs(ts - round(ts)) < 0.12
+            col = PINK if (wrong or near) else "#1a9e4b"
+            s += line(xs, y + 18, xs, y + 84, col, 1.6, 'stroke-dasharray="3 3"')
+            lev = UART_FRAME[min(int(ts), 9)]
+            s += f'<circle cx="{xs:.1f}" cy="{yh if lev else yl}" r="5.5" fill="{col}" stroke="#fff" stroke-width="1.5"/>'
+            if wrong and not shown:
+                s += t(xs, y + 100, "מכאן נדגם בביט הבא", 11, weight=700, fill=PINK)
+                shown = True
+    s += t(x0 + 5 * w, 24, "המקלט מחכה לירידה של ביט ההתחלה, ואז דוגם באמצע כל ביט", 13, weight=700)
+    for i, name in enumerate(UART_NAMES):
+        s += t(x0 + i * w + w / 2, 156, name, 10, fill="#666", rtl=name in ("התחלה", "עצירה"))
+    return svg(W, 290, s, "דגימה באמצע הביט, ומה קורה כשהשעונים לא מסכימים")
+
+
+def f_uart_wires():
+    W = 690
+    s = ""
+    s += rect(20, 40, 210, 130, "#fff", INK, 3)
+    s += t(125, 72, "מחשב", 16, weight=800, font=HEAD)
+    s += t(125, 94, "(מתאם USB לטורי)", 12, fill="#555")
+    s += rect(460, 40, 210, 130, "#fff", INK, 3)
+    s += t(565, 72, "מיקרו־בקר", 16, weight=800, font=HEAD)
+    s += t(565, 94, "(למשל Arduino)", 12, fill="#555")
+    pins_l = [("TX", 115), ("RX", 140), ("GND", 162)]
+    pins_r = [("RX", 115), ("TX", 140), ("GND", 162)]
+    for name, y in pins_l:
+        s += t(222, y + 4, name, 12, "end", 800, rtl=False)
+    for name, y in pins_r:
+        s += t(468, y + 4, name, 12, "start", 800, rtl=False)
+    s += arrow(232, 115, 456, 115, BLUE, 3)
+    s += arrow(456, 140, 232, 140, PINK, 3)
+    s += line(232, 162, 456, 162, INK, 3)
+    s += t(300, 106, "TX של אחד ל-RX של השני", 11, fill=BLUE, weight=700)
+    s += t(270, 184, "אדמה משותפת (GND), ואין חוט של שעון", 11, weight=700)
+    # scope probe on the blue line
+    s += line(410, 115, 410, 222, "#555", 2)
+    s += f'<circle cx="410" cy="115" r="5" fill="#ffd400" stroke="{INK}" stroke-width="1.5"/>'
+    s += rect(372, 222, 76, 30, "#2b2f36", INK, 2)
+    s += t(410, 242, "סקופ", 12, weight=800, fill="#ffd400")
+    s += t(362, 241, "הגשש של הסקופ על קו TX, והאדמה שלו על GND", 11, "end", 400, "#555")
+    return svg(W, 270, s, "חיבור UART בין שני רכיבים")
+
+
 FIGS = {
     "01-chain": f_chain, "01-bit": f_bit, "01-noise": f_noise, "01-guards": f_guards,
     "01-serial": f_serial_parallel, "01-tape": f_tape, "01-parity": f_parity, "01-grid": f_grid2d,
     "01-cases": f_cases, "01-stencil": f_stencil, "01-doubling": f_doubling, "01-codes": f_codes,
     "01-mojibake": f_mojibake, "01-wheel": f_wheel, "01-mod": f_mod, "01-timeline": f_timeline,
     "01-kit": f_kit, "01-lesson": f_lesson,
+    "01-uart-frame": f_uart_frame, "01-scope": f_scope, "01-sampling": f_sampling, "01-uart-wires": f_uart_wires,
 }
 
 
-NO_SCALE = {"01-chain", "01-wheel", "01-bit"}
+NO_SCALE = {"01-chain", "01-wheel", "01-bit", "01-scope"}
 
 
 def main() -> None:

@@ -79,7 +79,7 @@
 
 נשמע שבמקביל זה מהיר יותר, אבל ככל שהמרחק גדל, קשה לגרום לכל הביטים בכל החוטים להגיע בדיוק באותו רגע. לכן קישורים טוריים, שבהם זרם של ביטים עובר בקו אחד, החליפו ברוב המקומות את החיבורים המקביליים הישנים.[^mit] כך עובד למשל USB, ושמו מעיד על כך: Universal Serial Bus.[^usb] גם רשתות מהירות, כמו כבל רשת ו-Wi-Fi, בנויות מזרמים כאלה, ולפעמים מכמה זרמים במקביל כדי להגיע למהירות גבוהה.[^gige]
 
-לתקשורת טורית יש קושי אחד: המקלט מקבל זרם ארוך של ביטים, ועליו לדעת **איפה מתחילה כל מילה**. אם הוא יתחיל לספור ביט אחד מוקדם או מאוחר מדי, כל המילים יזוזו וכל ההודעה תשתבש. בתקשורת טורית פשוטה (UART) פותרים את זה ב**ביט התחלה** (start bit) שמסמן "מכאן מתחילה מילה", בביט **עצירה** (stop bit) אחד או יותר בסופה, ובקצב שידור (baud rate) ששני הצדדים קבעו מראש.[^uart] בחדר, את התפקיד של ביט ההתחלה ממלא הסימון "התחלה" שעל הסרט, וההסכם הוא שכל מילה היא 8 ביטים.
+לתקשורת טורית יש קושי אחד: המקלט מקבל זרם ארוך של ביטים, ועליו לדעת **איפה מתחילה כל מילה**. אם הוא יתחיל לספור ביט אחד מוקדם או מאוחר מדי, כל המילים יזוזו וכל ההודעה תשתבש. בתקשורת טורית פשוטה (UART) פותרים את זה ב**ביט התחלה** (start bit) שמסמן "מכאן מתחילה מילה", בביט **עצירה** (stop bit) אחד או יותר בסופה, ובקצב שידור (baud rate) ששני הצדדים קבעו מראש.[^uart] בחדר, את התפקיד של ביט ההתחלה ממלא הסימון "התחלה" שעל הסרט, וההסכם הוא שכל מילה היא 8 ביטים. איך נראה שידור כזה בחוט אמיתי, בזמנים אמיתיים ועל מסך של סקופ, מוסבר בחלק "למתקדמים" שבסוף הפרק.
 
 ### מהסרט לזיכרון
 
@@ -276,6 +276,85 @@
 - CS Unplugged, הפעילות "Parity magic": פעילות בלי מחשב, שבה מוסיפים לרשת של קלפים שורה ועמודה של קלפי זוגיות, ומוצאים את הקלף היחיד שהפכו. זה בדיוק העיקרון של שלב 2, ומתאים כפתיחה או כהמשך לחדר.[^unplugged]
 - קלוד שנון, *A Mathematical Theory of Communication* (1948): המאמר המקורי, למי שרוצה ללכת עד הסוף.[^shannon]
 
+## למתקדמים: איך נראה שידור טורי באמת {: .adv }
+
+החלק הזה הוא למי שרוצה ללכת צעד אחד הלאה: מורים למדעי המחשב או לאלקטרוניקה, ותלמידים שסיימו מוקדם ושואלים "אבל איך זה נראה באמת?". הסרט של החדר הוא גרסה איטית מאוד, על נייר, של מה שעובר בחוט. כאן נסתכל על החוט עצמו: על פרוטוקול אמיתי, UART, בזמנים אמיתיים, ועל המסך של המכשיר שבו מהנדסים רואים אותו, הסקופ (oscilloscope).
+
+### UART: שני חוטים ואדמה
+
+**UART** (Universal Asynchronous Receiver-Transmitter) היא דרך פשוטה לשידור טורי בין שני רכיבים, בלי שעון משותף.[^sparkfun] לכל צד יש רגל שידור, TX, ורגל קליטה, RX. ה-TX של צד אחד מחובר ל-RX של השני, ושני הצדדים מחוברים לאדמה (GND) משותפת.[^sparkfun][^arduino-uart] ומה שחשוב לא פחות: אין חוט של שעון.
+
+![איור 1.19: חיבור UART. שני קווי נתונים מוצלבים ואדמה משותפת. הגשש של הסקופ מונח על הקו שאנחנו רוצים לראות.](img/01-uart-wires.svg)
+
+### מסגרת אחת: האות צ על החוט
+
+כל תו נשלח ב**מסגרת** (frame) קבועה:[^sparkfun][^maxim]
+
+- **מנוחה** (idle): כשלא שולחים כלום, הקו "גבוה", כלומר 1.
+- **ביט התחלה** (start bit): הקו יורד ל-0 למשך ביט אחד. הירידה הזאת היא ה"שימו לב" של השידור.
+- **ביטי המידע** (data bits): הביט הקטן ביותר (LSB, least significant bit) יוצא ראשון.
+- **ביט זוגיות** (parity bit), אם הוגדר: זוגי (even) או אי זוגי (odd).
+- **ביט עצירה** (stop bit): הקו חוזר לגבוה, ומוכן לתו הבא.
+
+את ההגדרה כותבים בקיצור: 8N1 הם 8 ביטי מידע, בלי זוגיות (None) וביט עצירה אחד, ו-7E1 הם 7 ביטי מידע, זוגיות זוגית (Even) וביט עצירה אחד.[^sparkfun][^arduino-begin] וזה בדיוק המבנה של המילים בחדר: 7 ביטים של מידע ועוד ביט זוגיות. מחשב אמיתי יכול לשלוח את השידור של החדר כמו שהוא.
+
+![איור 1.20: האות הראשונה בשידור של החדר, צ (118), כמסגרת UART בתצורה 7E1. אותם ביטים כמו בחדר, בסדר הפוך: על החוט, הביט ששווה 1 יוצא ראשון.](img/01-uart-frame.svg)
+
+שימו לב להיפוך. בחדר, הביט ששווה 64 נמצא משמאל, כמו שכותבים מספרים. על החוט, הביט ששווה 1 יוצא ראשון, ולכן מי שקורא את המסך של הסקופ משמאל לימין קורא את הביטים של המספר הפוך: <bdi dir="ltr">0110111</bdi> במקום <bdi dir="ltr">1110110</bdi>.
+
+### כמה זמן לוקח ביט
+
+שני הצדדים מסכימים מראש על **קצב השידור** (baud rate), כמה ביטים עוברים בשנייה. שני קצבים נפוצים הם 9,600 ו-115,200.[^sparkfun] מהקצב יוצא משך של ביט אחד: מחלקים שנייה אחת בקצב.
+
+| קצב (ביטים לשנייה) | ביט אחד | מסגרת של 10 ביטים | תווים בשנייה |
+|----|----|----|----|
+| 9,600 | 104.2 מיליוניות שנייה | 1.04 אלפיות שנייה | 960 |
+| 115,200 | 8.68 מיליוניות שנייה | 86.8 מיליוניות שנייה | 11,520 |
+
+ובמספרים של החדר: כל השידור, 9 מילים, עובר בקצב 115,200 ב-781 מיליוניות שנייה, פחות מאלפית שנייה. בכיתה אותו שידור לוקח כשעה, כלומר פי 4.6 מיליון לאט יותר.
+
+### השעון מוסכם מראש
+
+ה-A ב-UART היא Asynchronous: **אסינכרוני**, בלי שעון משותף. אין חוט שאומר למקלט "עכשיו ביט". במקום זה, שני הצדדים מכוונים מראש לאותו קצב.[^sparkfun][^maxim] המקלט מחכה לירידה של ביט ההתחלה, ומשם סופר זמן לבד: הוא דוגם כל ביט באמצע שלו, הרחק מהקצוות.[^maxim] כדי למצוא את האמצע, רכיבים רבים דוגמים את הקו מהר יותר מקצב הביטים, למשל 16 פעמים בכל ביט (oversampling).[^maxim] ובכל מסגרת חדשה, הירידה של ביט ההתחלה מכוונת את המקלט מחדש.
+
+![איור 1.21: למעלה, המקלט דוגם באמצע כל ביט. למטה, שעון המקלט איטי ב-6 אחוזים: הדגימות זזות ימינה, ובסוף המסגרת אחת מהן כבר נופלת בביט הבא.](img/01-sampling.svg)
+
+מכאן נובע כמה מדויקים השעונים צריכים להיות. הטעות מצטברת לאורך המסגרת, ולכן כדי שהדגימה האחרונה עדיין תיפול בתוך הביט הנכון, ההפרש בין השעונים של השולח והמקלט צריך להיות קטן: לפי הניתוח של Maxim, בערך 2 עד 3.3 אחוזים בסך הכל, לשני הצדדים יחד.[^maxim] בחדר הבעיה הזאת לא קיימת, כי המשבצות מודפסות באותו גודל. בחוט, הזמן הוא הסרגל.
+
+### איך זה נראה בסקופ
+
+**סקופ** (oscilloscope) מצייר מתח לאורך זמן: הציר האנכי הוא מתח, והאופקי הוא זמן. המסך מחולק לרשת של משבצות (divisions), ושני כפתורים קובעים כמה שווה כל משבצת: וולטים למשבצת (volts/div) ושניות למשבצת (sec/div).[^tek] כדי שהתמונה תעמוד במקום, מגדירים **טריגר** (trigger): הסקופ מתחיל לצייר רק כשקורה דבר מסוים, למשל כשהקו יורד ועובר מתח מסוים.[^tek]
+
+![איור 1.22: האות צ בסקופ. 10 מיליוניות שנייה למשבצת, וולט אחד למשבצת, טריגר על ירידה ב-1.65 וולט. המספרים הוורודים מוסברים בטקסט.](img/01-scope.svg)
+
+איך קוראים את המסך:
+
+1. **מנוחה.** הקו עומד על 3.3 וולט, וזה 1. כל המסך הוא 100 מיליוניות שנייה (10 משבצות של 10), והתו כולו נכנס בו.
+2. **ביט התחלה.** הירידה ל-0 וולט. כאן נמצא הטריגר (המשולש הכתום למעלה), ולכן התמונה עומדת. שני הקווים המקווקווים הם סמנים (cursors) שהמהנדס הזיז לתחילת הביט ולסופו. הסקופ מודד ביניהם 8.68 מיליוניות שנייה, ומחשב את ההפוך: 115.2 קילוהרץ. כך מגלים את הקצב של שידור לא מוכר: מודדים ביט אחד.
+3. **ביטי המידע.** <bdi dir="ltr">0, 1, 1, 0, 1, 1, 1</bdi> משמאל לימין, מהביט ששווה 1 עד הביט ששווה 64.
+4. **זוגיות ועצירה.** שני ביטים גבוהים, והקו נשאר גבוה במנוחה.
+5. **המפענח.** סקופים רבים יודעים לפענח פרוטוקולים טוריים ולהציג את התוכן מתחת לגל.[^rs-decode] כאן הוא מציג 0x76, שזה 118 בבסיס 16 (hexadecimal), ובודק את ביט הזוגיות.
+
+ולמה דווקא 3.3 וולט? מיקרו־בקרים משדרים בין 0 למתח ההזנה שלהם, בדרך כלל 3.3 או 5 וולט, ו-1 הוא המתח הגבוה.[^sparkfun] ביציאה הטורית הישנה של המחשבים, RS-232, המתחים גבוהים יותר והפוכים: 1 הוא מתח שלילי, בין 5 ל-15 וולט מתחת לאפס, ו-0 הוא מתח חיובי.[^rs232]
+
+<div class="try" markdown="1">
+**למתקדמים: לראות את זה בעיניים.** עם Arduino Uno וסקופ, או מנתח לוגי (logic analyzer):
+
+```
+void setup() { Serial.begin(115200, SERIAL_7E1); }
+void loop()  { Serial.write(118); delay(1); }
+```
+
+התוכנית שולחת שוב ושוב את האות הראשונה של החדר, בתצורה של החדר.[^arduino-begin] את הגשש מניחים על רגל 1 (TX), ואת האדמה שלו על GND.[^arduino-serial] ה-Uno עובד ב-5 וולט,[^uno] ולכן מכוונים את הטריגר לירידה ב-2.5 וולט, ו-10 מיליוניות שנייה למשבצת. בלי סקופ: מנתח לוגי עם התוכנה החופשית PulseView מציג את אותה תמונה ומפענח UART בעצמו.[^sigrok]
+</div>
+
+<div class="sum" markdown="1">
+- UART שולח כל תו במסגרת: ביט התחלה, ביטי מידע מהקטן לגדול, זוגיות אם הוגדרה, וביט עצירה.
+- 7E1 הוא בדיוק המבנה של מילה בחדר. בקצב 115,200 ביט נמשך 8.68 מיליוניות שנייה.
+- אין שעון משותף: הקצב מוסכם מראש, וכל ביט התחלה מכוון את המקלט מחדש.
+- בסקופ רואים מתח לאורך זמן. מודדים ביט אחד, ויודעים את הקצב.
+</div>
+
 ## תפעול החדר {: .ops }
 
 החלק הזה הוא כל מה שצריך כדי להפעיל את החדר, מההדפסה ועד המשפט האחרון בשיעור. כדאי לקרוא אותו פעם אחת במלואו, ולהדפיס את מפתח התשובות שבסופו לשולחן שלכם.
@@ -453,3 +532,14 @@
 [^singh]: קטלוגים של ספרים: "סודות ההצפנה", סיימון סינג. https://www.booksintheattic.co.il/book.php?book_id=3621550 ; https://smartcat.co.il/product/%d7%a1%d7%95%d7%93%d7%95%d7%aa-%d7%94%d7%94%d7%a6%d7%a4%d7%a0%d7%94-%d7%a1%d7%99%d7%99%d7%9e%d7%95%d7%9f-%d7%a1%d7%99%d7%a0%d7%92-2/
 [^petzold]: Charles Petzold, "Code" (Microsoft Press, 1999) ; Pearson, מהדורה שנייה (2022). https://charlespetzold.com/code ; https://www.pearson.com/store/en-us/p/code-the-hidden-language-of-computer-hardware-and-software/P200000007298/9780137909100
 [^unplugged]: CS Unplugged, "Parity magic". https://www.csunplugged.org/en/topics/error-detection-and-correction/parity-magic/
+
+[^sparkfun]: SparkFun, "Serial Communication": "Asynchronous means that data is transferred without support from an external clock signal"; "The only requirement is that both devices operate at the same rate"; "The start bit is always indicated by an idle data line going from 1 to 0, while the stop bit(s) will transition back to the idle state by holding the line at 1"; "you can usually assume that data is transferred least-significant bit (lsb) first"; "One of the more common baud rates ... is 9600 bps. Other 'standard' baud are ... 115200"; "the RX from one device should go to the TX of the other"; "TTL serial signals exist between a microcontroller's voltage supply range - usually 0V to 3.3V or 5V". https://learn.sparkfun.com/tutorials/serial-communication/all
+[^maxim]: Maxim Integrated (Analog Devices), AN2141, "Determining Clock Accuracy Requirements for UART Communications": "The receive UART uses a clock which is 16 times the data rate. A new frame is recognized by the falling edge at the beginning of the active-low Start bit"; "the UART receiver synchronizes itself to the start of each and every frame"; "the clock mismatch error can be ±5/152 = ±3.3%, and for the nasty scenario it can be ±3/152 = ±2%"; "RS-232 bus drivers invert as well as level shift, so a logic 1 is a negative voltage on the bus". https://www.analog.com/en/resources/technical-articles/determining-clock-accuracy-requirements-for-uart-communications.html
+[^arduino-uart]: Arduino, "Universal Asynchronous Receiver-Transmitter (UART)": "you need to connect a common ground between the devices to define the high and low signals for UART communication". https://docs.arduino.cc/learn/communication/uart/
+[^arduino-begin]: Arduino Language Reference, Serial.begin(): "Serial.begin(speed, config)"; ערכי config כוללים את SERIAL_8N1 (ברירת המחדל) ואת SERIAL_7E1. https://docs.arduino.cc/language-reference/en/functions/communication/serial/begin/
+[^arduino-serial]: Arduino Language Reference, Serial: ב-UNO R3 הרגליים "0(RX), 1(TX)". https://docs.arduino.cc/language-reference/en/functions/communication/serial/
+[^uno]: Arduino Store, Arduino UNO R3, מפרט טכני: "Operating Voltage 5V". https://store.arduino.cc/products/arduino-uno-rev3
+[^tek]: Tektronix, "XYZs of Oscilloscopes" (primer): "A voltage waveform shows time on the horizontal axis and voltage on the vertical axis"; "The graticule is usually laid out in an 8-by-10 or 10-by-10 division pattern"; "Trigger controls allow you to stabilize repetitive waveforms and capture single-shot waveforms"; "The slope control determines whether the trigger point is on the rising or the falling edge". https://www.tek.com/en/document/primer/xyzs-oscilloscopes-primer
+[^rs-decode]: Rohde & Schwarz, UART/RS-232 triggering and decoding: "On-screen serial decoding is time-correlated with the serial data waveform"; "data content can be displayed in hex, bin or ASCII format". https://www.rohde-schwarz.com/uk/products/test-and-measurement/serial-triggering-and-decoding/uart-rs232-oscilloscope-software_63493-486272.html
+[^rs232]: Texas Instruments, SLLA607, על תקן RS-232: "a logic one from a transmitter is between –5 V and –15 V and logic 0 from the transmitter is between 5 V and 15 V". https://www.ti.com/document-viewer/lit/html/SLLA607/GUID-A4FF28AF-3E73-4408-A946-AC8A9C469378
+[^sigrok]: sigrok, PulseView: "a Qt based logic analyzer, oscilloscope and MSO GUI for sigrok", ברישיון GNU GPL, עם "Protocol decoder support"; מפענח ה-UART "can decode the Universal asynchronous receiver/transmitter". https://sigrok.org/wiki/PulseView ; https://sigrok.org/wiki/Protocol_decoder:Uart

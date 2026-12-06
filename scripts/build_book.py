@@ -29,6 +29,10 @@ h1, h2, h3 { font-family: "Suez One", serif; font-weight: 400; line-height: 1.2;
 h1 { font-size: 2.3rem; margin: 0 0 1rem; padding-bottom: .4rem; border-bottom: 6px solid #111; }
 h2 { font-size: 1.45rem; margin: 2rem 0 .6rem; }
 h2.ops { margin-top: 3rem; padding-top: 1rem; border-top: 6px solid #111; }
+h2.adv { margin-top: 3rem; padding-top: 1rem; border-top: 6px solid #0078bf; }
+h2.adv::after { content: "  ·  העשרה"; font-size: .55em; color: #0078bf; }
+pre { direction: ltr; text-align: left; background: #111; color: #f6f2ea; padding: .8rem 1rem; overflow-x: auto; font-size: .85em; border-radius: 4px; }
+pre code { color: inherit; }
 h2::before { content: ""; display: inline-block; width: .7rem; height: .7rem; background: #ff48b0; margin-inline-end: .5rem; }
 h3 { font-size: 1.1rem; margin: 1.4rem 0 .4rem; color: #0078bf; }
 blockquote { margin: 1rem 0; padding: .8rem 1rem; background: #ffe800; border: 3px solid #111; }
@@ -87,7 +91,7 @@ p.print-sources { display: none; }
   nav.toc { break-after: page; }
   section.chapter { margin: 0; break-before: page; }
   h2, h3 { break-after: avoid; }
-  h2.ops { break-before: page; }
+  h2.ops, h2.adv { break-before: page; }
   blockquote, table, figure, div.try, div.sum, div.say { break-inside: avoid; }
   a { color: #111; text-decoration: none; }
   div.footnote, sup[id^="fnref"] { display: none; }
@@ -140,7 +144,12 @@ SKIP_RE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg
 def wrap_english(text: str) -> str:
     """Keep "(English term)" in one left-to-right piece, so it never breaks or flips in right-to-left text."""
     parts = SKIP_RE.split(text)
-    return "".join(pt if i % 2 else EN_RE.sub(r'<span class="en">(\1)</span>', pt) for i, pt in enumerate(parts))
+    out = []
+    for i, pt in enumerate(parts):
+        if i % 2 == 0 and not (i > 0 and parts[i - 1] == '<span class="en">'):   # skip what a build already wrapped
+            pt = EN_RE.sub(r'<span class="en">(\1)</span>', pt)
+        out.append(pt)
+    return "".join(out)
 
 
 def chapters() -> list[Path]:
@@ -156,7 +165,7 @@ def build_html() -> str:
         title = m.group(1).strip() if m else path.stem
         cid = f"ch-{path.stem}"
         toc.append(f'<li><a href="#{cid}">{html.escape(title)}</a></li>')
-        body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html", "footnotes"],
+        body = markdown.markdown(text, extensions=["tables", "attr_list", "sane_lists", "md_in_html", "footnotes", "fenced_code"],
                                  extension_configs={"footnotes": {"BACKLINK_TEXT": "↩", "SEPARATOR": "-", "UNIQUE_IDS": True}})
         body = FIG_RE.sub(inline_figure, body)
         body = wrap_english(body)
