@@ -13,7 +13,7 @@ student pages, bristol sheets, and the PDFs.
 | 6 | הדוור האבוד | graphs, shortest path, Euler path | bristol map, string and pins, string length limits the route |
 | 7 | הקוד הגנטי | DNA, codons, encoding | three-ring codon wheel on a split pin, strip cut into triplets |
 | 8 | הקרן השבורה | refraction, discovering Snell's law | protractor sheets, bristol sine ruler, refractive index names the material |
-| 9 | סרגל החישוב | logarithms, multiplication as added lengths | slide rule from two sliding bristol strips |
+| 9 | סרגל החישוב | live pilot, logarithms, multiplication as added lengths | slide rule from two sliding bristol strips |
 | 10 | מולקולת המסתורין | covalent bonds, valence, single/double/triple | atom cards with "hands" by valence, paper-strip bonds |
 | 11 | מד המהירות | derivatives, slope at a moment | printed zoom series of a distance-time graph, bristol tangent ruler |
 | 12 | החדר החשוך | built and live 2026-12-06, see `docs/rooms/chashuch.md` | |

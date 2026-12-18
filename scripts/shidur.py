@@ -78,7 +78,7 @@ def movies(student, card):
     board = capture(card,'#board',['.slot'])
     parity = capture(student,'#parityDemo > div',[
         '#parityDemo > div > div:nth-child(2) .bits',
-        '#parityDemo .bit:nth-child(3)', '#parityDemo .mark'])
+        '#parityDemo .bit:nth-child(3)', '#parityDemo > div > div:nth-child(2) .bit:nth-child(3)'])
     example = capture(student,'#binDemo > div',[
         '#binDemo .bit:nth-child(%d)'%i for i in (8,4,5,7)])
     table = capture(student,'#ascii',['#ascii .heb'])

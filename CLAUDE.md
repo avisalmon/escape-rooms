@@ -1,4 +1,5 @@
 # Escape rooms: instructions for every chat
+מועמדים לאישור השיטה הם חדרים 1 ו־9. קראו את docs/method.md לפני עבודה. הנחיות האריזה והגילוי שם גוברות על תיאורים היסטוריים. מצב הבדיקות ב־HANDOFF.md.
 
 Read `docs/plan.md` first. It is the plan we follow: the rooms and the companion book are built together, one room + one chapter at a time.
 

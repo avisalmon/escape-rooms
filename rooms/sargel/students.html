@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>סרגל החישוב · דפי התלמידים</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
+
+
 <link rel="stylesheet" href="print.css" />
 <style>
   @page { size:A4 portrait; margin:0; }
@@ -36,12 +36,19 @@
   .stamp { display:inline-block; font-family:Karantina; font-size:24pt; border:1mm solid var(--pink); color:var(--pink); padding:0 4mm; transform:rotate(-4deg); }
   .envelope { border:1mm dashed var(--pink); padding:2mm 4mm; font-size:10pt; color:var(--pink); font-weight:800; margin-bottom:5mm; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+body{font-size:11pt;line-height:1.3}
+#t4 td{height:9mm}.word span{height:14mm}#ex63{margin:0 auto;height:33mm}.b6 div{padding:.5mm 2mm}
+.portrait{padding:10mm 15mm 18mm}
+.tip,.check,.box{margin:2mm 0;padding:2mm 3mm}
+.gate{display:flex;align-items:center;gap:4mm;font-size:10.5pt;border-top:1mm solid #111;margin-top:3mm}
+.gate img{width:24mm;height:24mm;display:block}
+.gate a{color:#111}
 </style>
 <script src="room.js"></script>
 </head>
 <body>
 <div class="toolbar">
-  <span><b>סרגל החישוב · דפי התלמידים</b> &nbsp; <span class="note">8 דפי A4 רגילים, סט אחד לכל קבוצה. דפים 7 ו-8 נשארים אצל המורה, כל אחד במעטפה. להדפיס בגודל 100%.</span></span>
+<span>סרגל החישוב · שמונה דפי A4 לכל קבוצה, הדפסה חד־צדדית בגודל 100%. דף 8 נשאר אצל המורה.</span>
   <span><a href="index.html">לדף המורה</a> &nbsp; <button onclick="window.print()">הדפסה</button></span>
 </div>
 
@@ -52,8 +59,8 @@
   <svg class="rule" id="coverRule" width="180mm" height="34mm"></svg>
   <div class="story">
     <p>שלוש שעות אחרי השיגור נשמע פיצוץ קטן בתא המנוע. האורות הבהבו, ו<b>מחשב הניווט כבה</b>.</p>
-    <p>כדי לחזור הביתה צריך להצית את המנוע בזמן הנכון, בכיוון הנכון ובכוח הנכון. לשם כך צריך לחשב, ואין מחשבון ואין טלפון. בארון החירום מצאתם מעטפה, ובה דף בריסטול ופתק בכתב יד: <b>"כשהמחשב כבה, בונים סרגל חישוב."</b></p>
-    <p>המשימה שלכם: לבנות את הסרגל, ללמוד לכפול ולחלק איתו, ולחשב את <b>ארבעת מספרי ההצתה</b>. ארבעת המספרים הם הקוד שמפעיל את המנוע.</p>
+    <p>כדי לחזור הביתה צריך להצית את המנוע בזמן הנכון, בכיוון הנכון ובכוח הנכון. לשם כך צריך לחשב, ומחשבוני החללית מושבתים. בארון החירום מצאתם מעטפה, ובה דף בריסטול ופתק בכתב יד: <b>"כשהמחשב כבה, בונים סרגל חישוב."</b></p>
+    <p>המשימה שלכם: לבנות את הסרגל, לגלות איך הזזה הופכת לכפל, ולחשב את <b>ארבעת מספרי ההצתה</b>. ארבעת המספרים הם הקוד שמפעיל את המנוע.</p>
   </div>
   <div class="box">
     <h3>חמש משימות, בסדר הזה</h3>
@@ -68,14 +75,14 @@
   <div class="tip"><b>בקבוצה</b> יש סרגל אחד, אז מחלקים תפקידים: מי מזיז את הלשון, מי קורא, מי כותב ומי בודק. בכל משימה מחליפים.</div>
   <div class="box">
     <h3>מה יש לכם</h3>
-    <p>6 דפי משימה (הדפים האלה), דף בריסטול אחד, מספריים, עט, וסרגל רגיל למדידה.</p>
+<p>פתחו מעטפה 1 בלבד. בכל שלב מציגים למורה את התוצר ומסבירים מה גיליתם. רק באישורו פותחים את המעטפה הבאה. שמרו את הסרגל ואת הדפים. אפשר לסרוק לצפייה ברמז שקט אחרי ניסיון עצמאי.</p>
   </div>
   <div class="foot"><span>סרגל החישוב · דפי תלמידים</span><span>1 / 8</span></div>
 </section>
 
 <!-- Page 2: task 1, build -->
 <section class="sheet portrait">
-  <div class="task-head"><span class="n">1</span><div><p class="kicker">משימה ראשונה</p><h2>בונים את הסרגל</h2></div></div>
+  <div class="task-head"><span class="n">1</span><div><p class="kicker">מעטפה 1 מתוך 5</p><h2>בונים את הסרגל</h2></div></div>
   <p>לסרגל חישוב <span class="en">(slide rule)</span> יש שני חלקים. <b>הגוף</b> <span class="en">(body)</span> הוא החלק הצהוב, ועליו הסקאלה <b>D</b>. <b>הלשון</b> <span class="en">(slide)</span> היא הרצועה עם הפס הכחול, ועליה הסקאלה <b>C</b>. הלשון מחליקה בתוך הגוף, והסקאלות נוגעות זו בזו.</p>
   <div class="box">
     <h3>מה עושים</h3>
@@ -94,49 +101,52 @@
   </div>
   <div class="check"><b>בדיקה עצמית:</b> כשה-1 של הלשון מול ה-1 של הגוף, כל המספרים עומדים זה מול זה: 2 מול 2, 5 מול 5, 10 מול 10. אם לא, הלשון עקומה בשרוול. והקו הכחול בדף הבריסטול צריך להיות 10 ס״מ בדיוק.</div>
   <div class="tip"><b>רמז</b> אחד גוזר את הגוף והשני את הלשון. לפני כל קיפול מעבירים ציפורן לאורך הקו, והקיפול יוצא ישר.</div>
+  <div class="gate"><a href="https://avisalmon.github.io/escape-rooms/rooms/sargel/animation.html?step=1"><img src="qr-1.png" alt="סרטון מעטפה 1"></a><div><b>מעטפה 1 · סרקו לרמז אחרי ניסיון עצמאי</b><br>הראו למורה שהלשון מחליקה ושכל השנתות מתלכדות כששתי הספרות 1 נפגשות. מדוע חשוב לבדוק גם את הקצה השני? רק באישור המורה פתחו את המעטפה הבאה.</div></div>
   <div class="foot"><span>סרגל החישוב · משימה 1</span><span>2 / 8</span></div>
 </section>
 
 <!-- Page 3: task 2, first multiplication -->
 <section class="sheet portrait">
-  <div class="task-head"><span class="n">2</span><div><p class="kicker">משימה שנייה</p><h2>הכפל הראשון</h2></div></div>
-  <p>יש רק הוראה אחת. עשו אותה, ותגלו מה הסרגל יודע לעשות.</p>
+  <div class="task-head"><span class="n">2</span><div><p class="kicker">מעטפה 2 מתוך 5</p><h2>הכפל הראשון</h2></div></div>
+<p>נחשו מה יעמוד מול 3 אם נזיז את 1 מול 2. ניחוש ________</p>
   <div class="box" style="font-size:13pt">
     <h3>ההוראה</h3>
     <p>מזיזים את הלשון עד שה-<b>1 הוורוד</b> שלה עומד בדיוק מול <b>2</b> על הגוף. עכשיו מחפשים <b>3</b> על הלשון. מה עומד מתחתיו, על הגוף?</p>
     <p>מתחת ל-3 עומד: <span style="display:inline-block;width:22mm;height:11mm;border:.6mm solid #111;vertical-align:middle"></span></p>
   </div>
-  <p>יצא 6? כי <span class="num">2 × 3 = 6</span>. הסרגל כפל. עכשיו נסו עוד כמה. בכל תרגיל: ה-1 של הלשון מול המספר הראשון על הגוף, וקוראים על הגוף מתחת למספר השני שעל הלשון.</p>
+<p>נסו עוד ארבע הזזות. בכל שורה העמידו את 1 של הלשון מול המספר הראשון וקראו מתחת למספר השני. איזו פעולה מתאימה לכל התוצאות?</p>
   <table class="work" id="warm"></table>
-  <h3 style="margin-top:5mm">ככה נראה <span class="num">2 × 3</span></h3>
+<h3>בדקו את ההצבה שלכם</h3>
   <svg class="rule" id="ex23" width="180mm" height="40mm"></svg>
   <div class="tip"><b>רמז</b> מי שמזיז את הלשון לא קורא. מישהו אחר מסתכל מלמעלה, ישר מעל הקו, ואומר מה הוא רואה.</div>
+  <div class="gate"><a href="https://avisalmon.github.io/escape-rooms/rooms/sargel/animation.html?step=2"><img src="qr-2.png" alt="סרטון מעטפה 2"></a><div><b>מעטפה 2 · סרקו לרמז אחרי ניסיון עצמאי</b><br>רשמו את ארבע הקריאות והציעו כלל. המשיכו לדף 4 באותה מעטפה.</div></div>
   <div class="foot"><span>סרגל החישוב · משימה 2</span><span>3 / 8</span></div>
 </section>
 
 <!-- Page 4: task 2, why -->
 <section class="sheet portrait">
-  <div class="task-head"><span class="n">2</span><div><p class="kicker">משימה שנייה, המשך</p><h2>למה זה עובד?</h2></div></div>
-  <p>הסרגל לא יודע לכפול. הוא רק מניח מרחק אחרי מרחק. אז מה יש במרחקים? בדקו בעצמכם.</p>
+  <div class="task-head"><span class="n">2</span><div><p class="kicker">מעטפה 2 מתוך 5 · המשך</p><h2>למה זה עובד?</h2></div></div>
+<p>איזה קטע ארוך יותר, מ־1 ל־2 או מ־4 ל־8? ניחוש __________. איך תבדקו?</p>
   <div class="box">
     <h3>מודדים</h3>
     <p>קחו סרגל רגיל ומדדו על הסקאלה D, בגוף, את המרחקים האלה במילימטרים:</p>
     <table class="work measure" id="measure"></table>
   </div>
   <svg class="rule" id="why" width="180mm" height="34mm"></svg>
-  <p>מה גיליתם? בכל פעם שכופלים ב-2, זזים <b>אותו מרחק</b>. המרחק על הסרגל לא סופר כמה הוספנו. הוא סופר <b>כמה פעמים כפלנו</b>.</p>
-  <p>ועכשיו ההוראה ממשימה 2: המרחק מ-1 עד 2 על הגוף, ועוד המרחק מ-1 עד 3 על הלשון, יחד נותנים את המרחק עד 6. <b>חיברנו מרחקים, וקיבלנו כפל.</b> זה כל הסוד של סרגל החישוב.</p>
+<p>השוו את שלוש המדידות הראשונות. מה נשאר קבוע במספרים, ומה נשאר קבוע במרחקים? הכלל שלנו ____________________________</p>
+<p>נבאו אם המרחק מ־1 ל־3 שווה למרחק מ־3 ל־9. מדדו על הבריסטול ורשמו ______ ו־______ מ״מ. האם הכלל שלכם עדיין מתאים?</p>
   <div class="check"><b>שאלה:</b> אם המרחק מ-1 עד 2 הוא בערך 75 מ״מ, איפה בערך יעמוד 16 על סקאלה ארוכה מספיק? <span style="display:inline-block;width:24mm;height:10mm;border:.6mm solid #111;vertical-align:middle"></span> מ״מ</div>
   <div class="box">
     <h3>למרחק הזה יש שם</h3>
-    <p>למתמטיקאים יש מילה מיוחדת ל"כמה פעמים כופלים". אתם תגלו אותה בעצמכם בסוף משימה 4.</p>
+<p>הצביעו על שני המרחקים שהלשון והגוף מחברים בתרגיל הראשון. איך חיבור אורכים הפך לכפל? את שם הרעיון תגלו בהמשך.</p>
   </div>
+  <div class="gate"><a href="https://avisalmon.github.io/escape-rooms/rooms/sargel/animation.html?step=2"><img src="qr-2.png" alt="סרטון מעטפה 2"></a><div><b>מעטפה 2 · סרקו לרמז אחרי ניסיון עצמאי</b><br>הראו למורה את המדידות והסבירו איך אפשר לנבא את המרחק הבא בלי למדוד. רק באישור המורה פתחו את המעטפה הבאה.</div></div>
   <div class="foot"><span>סרגל החישוב · משימה 2</span><span>4 / 8</span></div>
 </section>
 
 <!-- Page 5: task 3 -->
 <section class="sheet portrait">
-  <div class="task-head"><span class="n">3</span><div><p class="kicker">משימה שלישית</p><h2>כפל אמיתי</h2></div></div>
+  <div class="task-head"><span class="n">3</span><div><p class="kicker">מעטפה 3 מתוך 5</p><h2>כפל אמיתי</h2></div></div>
   <p><b>לקרוא בין המספרים.</b> השנתות <span class="en">(ticks)</span> לא שוות בכל מקום. בין 1 ל-2 כל שנתה היא <b class="num">0.02</b>, בין 2 ל-4 כל שנתה היא <b class="num">0.05</b>, ומ-4 עד 10 כל שנתה היא <b class="num">0.1</b>. כשהתשובה נופלת בין שתי שנתות, מעריכים בעין.</p>
   <div class="box">
     <h3>נפל מהקצה?</h3>
@@ -149,16 +159,17 @@
   <h3 style="margin-top:4mm">הבנק</h3>
   <div class="bank" id="bank3"></div>
   <div class="tip"><b>רמז</b> מחליפים תפקידים בכל תרגיל. כשמישהו קורא תשובה, מישהו אחר מעריך בראש אם היא הגיונית.</div>
+  <div class="gate"><a href="https://avisalmon.github.io/escape-rooms/rooms/sargel/animation.html?step=3"><img src="qr-3.png" alt="סרטון מעטפה 3"></a><div><b>מעטפה 3 · סרקו לרמז אחרי ניסיון עצמאי</b><br>הציגו למורה שלוש אותיות והסבירו מתי צריך להשתמש בקצה הוורוד 10. רק באישור המורה פתחו את המעטפה הבאה.</div></div>
   <div class="foot"><span>סרגל החישוב · משימה 3</span><span>5 / 8</span></div>
 </section>
 
 <!-- Page 6: task 4 -->
 <section class="sheet portrait">
-  <div class="task-head"><span class="n">4</span><div><p class="kicker">משימה רביעית</p><h2>הנקודה, וחילוק</h2></div></div>
+  <div class="task-head"><span class="n">4</span><div><p class="kicker">מעטפה 4 מתוך 5</p><h2>הנקודה, וחילוק</h2></div></div>
   <div class="two">
     <div>
       <h3>איפה הנקודה?</h3>
-      <p>על הסרגל יש רק 1 עד 10. כדי לכפול <b class="num">23 × 41</b> כופלים <b class="num">2.3 × 4.1</b> וקוראים <b class="num">9.43</b>. הסרגל נתן את הספרות 943. הראש מחליט איפה הנקודה: <b class="num">23 × 41</b> זה בערך <b class="num">20 × 40 = 800</b>, ולכן התשובה <b class="num">943</b>.</p>
+<p>לדוגמה, בתרגיל <b class="num">32 × 21</b> נצפה לקצת יותר מ־600. נציב <b class="num">3.2 × 2.1</b> ונקרא בערך 6.7. לכן התוצאה קרובה ל־670. חפשו בבנק את הערך הקרוב לאומדן שלכם.</p>
     </div>
     <div>
       <h3>חילוק</h3>
@@ -172,27 +183,29 @@
   <div class="bank b6" id="bank4"></div>
   <h3 style="margin-top:3mm">המילה</h3>
   <div class="word" id="word"></div>
-  <div class="check"><b>עצירה:</b> ניגשים למורה ואומרים את המילה. אם היא נכונה, המורה ייתן לכם את <b>מעטפת ההצתה</b>.</div>
+<div class="tip"><b>רמז</b> נסו לפסול שתי תשובות בעזרת האומדן בלבד.</div>
+  <div class="gate"><a href="https://avisalmon.github.io/escape-rooms/rooms/sargel/animation.html?step=4"><img src="qr-4.png" alt="סרטון מעטפה 4"></a><div><b>מעטפה 4 · סרקו לרמז אחרי ניסיון עצמאי</b><br>אמרו למורה את המילה והסבירו איך פסלתם תשובה עם נקודה במקום שגוי. רק באישור המורה פתחו את המעטפה הבאה.</div></div>
   <div class="foot"><span>סרגל החישוב · משימה 4</span><span>6 / 8</span></div>
 </section>
 
 <!-- Page 7: task 5, ignition card (envelope 2) -->
 <section class="sheet portrait">
-  <p class="envelope">מעטפה 2 · אצל המורה. נותנים לקבוצה רק אחרי המילה הנכונה.</p>
-  <div class="task-head"><span class="n">5</span><div><p class="kicker">משימה אחרונה</p><h2>כרטיס ההצתה</h2></div></div>
+
+  <div class="task-head"><span class="n">5</span><div><p class="kicker">מעטפה 5 מתוך 5</p><h2>כרטיס ההצתה</h2></div></div>
   <p>המדריך של החללית מבקש ארבעה מספרים. כל תשובה, אחרי עיגול למספר שלם, היא <b>ספרה אחת מ-1 עד 9</b>. יצא לכם 40 או 0.4? בדקו שוב את הנקודה.</p>
   <table class="work" id="t5"></table>
   <h3 style="margin-top:5mm">קוד ההפעלה</h3>
   <div class="code" id="code"></div>
   <p style="text-align:center;font-size:10pt;color:#555">הספרות נכתבות משמאל לימין, כמו כל מספר.</p>
-  <div class="check"><b>מפעילים:</b> מביאים למורה את הקוד. אם הוא נכון, המנוע נדלק.</div>
+<div class="check">אם קצב שריפת הדלק יוכפל וכמות הדלק תישאר זהה, מה יקרה למשך ההצתה? הסבירו לפני שתבדקו בסרגל.</div>
   <div class="tip"><b>רמז</b> מתחלקים: זוג אחד מחשב את שני החישובים הראשונים, זוג שני את שני האחרונים. אחר כך כל זוג בודק את השני.</div>
+  <div class="gate"><a href="https://avisalmon.github.io/escape-rooms/rooms/sargel/animation.html?step=5"><img src="qr-5.png" alt="סרטון מעטפה 5"></a><div><b>מעטפה 5 · סרקו לרמז אחרי ניסיון עצמאי</b><br>הציגו למורה את הקוד, היחידות והתחזית לגבי הדלק. אחרי האישור קבלו את דף הסיום.</div></div>
   <div class="foot"><span>סרגל החישוב · משימה 5</span><span>7 / 8</span></div>
 </section>
 
 <!-- Page 8: the end (envelope 3) -->
 <section class="sheet portrait">
-  <p class="envelope">מעטפה 3 · אצל המורה. נותנים לקבוצה אחרי הקוד הנכון.</p>
+<p class="envelope">סיום · דף אצל המורה. מקבלים אחרי אימות הקוד וההסבר.</p>
   <p style="text-align:center;margin:18mm 0 10mm"><span class="stamp" style="font-size:40pt">המנוע נדלק</span></p>
   <div class="story">
     <p>ההצתה הצליחה. החללית מסתובבת לאט, והמנוע דוחף אותה בחזרה למסלול הביתה. את כל החישובים עשיתם בעזרת שתי רצועות בריסטול, מילה אחת וקצת הערכה בראש.</p>
@@ -203,7 +216,7 @@
   </div>
   <div class="box">
     <h3>והמילה?</h3>
-    <p><b>לוגריתם</b> <span class="en">(logarithm)</span> הוא התשובה לשאלה "כמה פעמים כופלים". המרחק של כל מספר מה-1 על הסרגל שלכם הוא הלוגריתם שלו. במשך יותר מ-300 שנה מהנדסים ומדענים כפלו בעזרת הרעיון הזה, עד שהגיע המחשבון.</p>
+<p>באיזו חזקה צריך להעלות את 10 כדי לקבל מספר מסוים? לחזקה הזאת קוראים לוגריתם בבסיס 10. אצלכם המרחק מ־1 עד המספר, חלקי 250 מ״מ, הוא הלוגריתם שלו. לכן הזזה באותו מרחק כופלת תמיד באותו גורם. הסתירו את השנתות ונחשו מי באמצע בין 1 ל־10. בדקו. למה שני צעדים כאלה נותנים יחד כפל ב־10?</p>
   </div>
   <p style="text-align:center;margin-top:8mm"><span class="stamp">חזרנו הביתה</span></p>
   <div class="foot"><span>סרגל החישוב · הסוף</span><span>8 / 8</span></div>
@@ -244,7 +257,7 @@
   }
 
   rule('coverRule', 1.6, [], { vy: 12 });
-  rule('ex23', 2, [{ v: 3, on: 'C', label: '3' }, { v: 6, on: 'D', label: '6' }, { v: 2, on: 'D', label: '2' }]);
+  rule('ex23', 2, [{ v: 3, on: 'C', label: '3' }, { v: 2, on: 'D', label: '2' }]);
   rule('ex45', 0.4, [{ v: 5, on: 'C', label: '5' }, { v: 2, on: 'D', label: '2' }, { v: 4, on: 'D', label: '4' }, { v: 10, on: 'C', label: '10' }]);
   rule('ex63', 2, [{ v: 3, on: 'C', label: '3' }, { v: 1, on: 'C', label: '1' }, { v: 6, on: 'D', label: '6' }, { v: 2, on: 'D', label: '2' }]);
 
@@ -289,8 +302,8 @@
 
   // Measuring table and drawing (task 2, why)
   document.getElementById('measure').innerHTML =
-    '<tr><th>מ-</th><th>עד</th><th>כמה פעמים כפלנו ב-2?</th><th>המרחק במ״מ</th></tr>' +
-    [[1, 2, 'פעם אחת'], [2, 4, 'פעם אחת'], [4, 8, 'פעם אחת'], [1, 8, '']].map(([a, b, n]) =>
+    '<tr><th>מ-</th><th>עד</th><th>פי כמה גדל המספר?</th><th>המרחק במ״מ</th></tr>' +
+    [[1, 2, ''], [2, 4, ''], [4, 8, ''], [1, 8, '']].map(([a, b, n]) =>
       '<tr><td>' + a + '</td><td>' + b + '</td><td>' + n + '</td><td></td></tr>').join('');
   (() => {
     const el = document.getElementById('why');
@@ -299,7 +312,7 @@
       const xa = X0 + R.pos(a), xb = X0 + R.pos(b);
       s += '<path d="M' + (xa + .8) + ' 7 L' + (xb - .8) + ' 7" stroke="' + PINK + '" stroke-width="1.2"/>' +
         '<path d="M' + (xa + .8) + ' 4.5 L' + (xa + .8) + ' 9.5 M' + (xb - .8) + ' 4.5 L' + (xb - .8) + ' 9.5" stroke="' + PINK + '" stroke-width="1"/>' +
-        '<text x="' + ((xa + xb) / 2) + '" y="3.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="' + PINK + '">× 2</text>';
+        '<text x="' + ((xa + xb) / 2) + '" y="3.6" font-size="4.6" font-weight="800" text-anchor="middle" fill="' + PINK + '">?</text>';
     });
     el.setAttribute('viewBox', '0 -2 270 34');
     el.innerHTML = s;

@@ -213,9 +213,11 @@ def main() -> None:
     out_pdf.parent.mkdir(exist_ok=True)
     footer = '<div style="width:100%;text-align:center;font-size:8pt;color:#666;"><span class="pageNumber"></span></div>'
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        import shutil
+        browser = p.chromium.launch(executable_path=shutil.which('chromium'))
         page = browser.new_page()
-        page.goto(out_html.as_uri(), wait_until="networkidle")
+        page.route('http://book.test/**', lambda r: r.fulfill(path=BOOK / r.request.url.split('book.test/')[1]))
+        page.goto('http://book.test/index.html', wait_until='networkidle')
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(500)
         page.emulate_media(media="print")

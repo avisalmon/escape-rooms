@@ -1,2 +1,7 @@
 playwright
 markdown
+
+pillow
+pymupdf
+qrcode
+zxing-cpp
