@@ -4,8 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>שידור שבור · דפי בריסטול לגזירה</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="print.css" />
 <style>
   @page { size:A4 landscape; margin:0; }
@@ -15,10 +13,10 @@
   .seg { margin:0 0 9mm; direction:ltr; width:fit-content; }
   .seg .lab { display:flex; justify-content:space-between; font-size:10pt; margin-bottom:1.5mm; direction:ltr; }
   .seg .lab b { font-family:"Suez One"; font-weight:400; background:var(--yellow); padding:0 2mm; border:.4mm solid #111; }
-  .cut { display:inline-block; outline:.4mm dashed #777; outline-offset:2.5mm; }
+  .cut { display:inline-block; outline:.4mm dashed #777; outline-offset:0; line-height:0; }
   .start { color:var(--pink); font-weight:800; }
   .stencils { display:flex; gap:20mm; margin-top:4mm; align-items:flex-end; }
-  .stencil { display:flex; direction:ltr; }
+  .stencil { line-height:1; display:flex; direction:ltr; }
   .stencil span { width:10mm; height:10mm; border:.35mm solid #111; margin-left:-.35mm; display:grid; place-items:center; font-weight:800; font-size:11pt; background:var(--yellow); }
   .stencil span.par { background:#ddd; font-size:6.5pt; font-weight:500; }
   .wheel-wrap { display:flex; justify-content:center; align-items:center; gap:12mm; height:180mm; }
@@ -29,13 +27,14 @@
   .board .lbl { font-size:9.5pt; text-align:left; white-space:nowrap; }
   .board .lbl.par { font-weight:800; color:var(--blue); }
   .board .slot { display:flex; direction:ltr; }
-  .board .slot span { width:10mm; height:10mm; border:.3mm dashed #999; margin-left:-.3mm; }
+  .board .slot span { width:10mm; height:10mm; border:.3mm dashed #999; margin-left:-.35mm; }
   .board .ok { width:10mm; height:10mm; border:.5mm solid #111; border-radius:50%; }
   .board .colok { display:flex; direction:ltr; }
-  .board .colok span { width:10mm; height:10mm; margin-left:-.3mm; display:grid; place-items:center; }
+  .board .colok span { width:10mm; height:10mm; margin-left:-.35mm; display:grid; place-items:center; }
   .board .colok span i { width:7mm; height:7mm; border:.5mm solid #111; border-radius:50%; }
   .heads { display:flex; direction:ltr; font-size:8pt; color:#666; }
-  .heads span { width:10mm; text-align:center; margin-left:-.3mm; }
+  .heads span { width:10mm; text-align:center; margin-left:-.35mm; }
+.slot span:first-child,.heads span:first-child,.colok span:first-child,.stencil span:first-child{margin-left:0}
 </style>
 <script src="room.js"></script>
 </head>
@@ -56,7 +55,7 @@
 
 <section class="sheet landscape">
   <div class="wheel-wrap">
-    <div class="wheel-note"><h3>בריסטול 2 · הגלגל הגדול</h3><p>גוזרים לאורך העיגול החיצוני. המספרים הקטנים עוזרים לכוון את המפתח.</p><p>את הנקודה שבמרכז מנקבים בזהירות עם קצה העט או המספריים.</p></div>
+    <div class="wheel-note"><h3>בריסטול 2 · הגלגל הגדול</h3><p>גוזרים לאורך העיגול החיצוני. המספרים הקטנים עוזרים לכוון את המפתח.</p><p>את הנקודה שבמרכז מנקבים בזהירות בעזרת המורה.</p></div>
     <div id="outer"></div>
   </div>
 </section>

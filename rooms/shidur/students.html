@@ -4,8 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>שידור שבור · דפי התלמידים</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Karantina:wght@700&family=Rubik:wght@400;500;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="print.css" />
 <style>
   @page { size:A4 portrait; margin:0; }
@@ -15,17 +13,6 @@
   .cover-title span:nth-child(2) { background:var(--pink); color:#fff; transform:rotate(2deg); }
   .tape-art { margin:6mm 0; overflow:hidden; white-space:nowrap; }
   .story { font-size:13pt; line-height:1.6; }
-  .board { display:grid; grid-template-columns:auto auto auto; gap:0 3mm; align-items:center; justify-content:center; margin:5mm auto; }
-  .board .lbl { font-size:9.5pt; text-align:left; white-space:nowrap; }
-  .board .lbl.par { font-weight:800; color:var(--blue); }
-  .board .slot { display:flex; direction:ltr; }
-  .board .slot span { width:10mm; height:10mm; border:.3mm dashed #999; margin-left:-.3mm; }
-  .board .ok { width:10mm; height:10mm; border:.5mm solid #111; border-radius:50%; }
-  .board .colok { display:flex; direction:ltr; }
-  .board .colok span { width:10mm; height:10mm; margin-left:-.3mm; display:grid; place-items:center; }
-  .board .colok span i { width:7mm; height:7mm; border:.5mm solid #111; border-radius:50%; }
-  .heads { display:flex; direction:ltr; font-size:8pt; color:#666; }
-  .heads span { width:10mm; text-align:center; margin-left:-.3mm; }
   .work { width:100%; border-collapse:collapse; margin-top:3mm; }
   .work td, .work th { border:.4mm solid #111; padding:1mm 2mm; height:9mm; }
   .work th { background:#111; color:#fff; font-weight:500; font-size:10pt; }
@@ -38,7 +25,7 @@
   .answer span small { position:absolute; bottom:-5mm; left:0; right:0; text-align:center; font-size:8pt; color:#666; }
   .wheel-demo { display:flex; gap:6mm; align-items:center; }
   .stamp { display:inline-block; font-family:Karantina; font-size:22pt; border:1mm solid var(--pink); color:var(--pink); padding:0 4mm; transform:rotate(-4deg); }
-.gate{border-top:1mm solid #111;padding:2mm 0;font-size:10pt;margin-bottom:8mm} .sheet{padding-top:10mm;padding-bottom:18mm} .box{padding:3mm 4mm;margin:3mm 0} .tip,.check{margin:3mm 0;padding:2mm 3mm} .work td,.work th{height:7mm} .qr{display:flex;align-items:center;gap:3mm;font-size:9pt;float:left;margin:0 3mm 2mm 0}.qr img{width:24mm;height:24mm}.gate{clear:none} </style>
+.gate{border-top:1mm solid #111;padding:2mm 0;font-size:10pt;margin-bottom:8mm} .sheet{padding-top:10mm;padding-bottom:18mm} .box{padding:3mm 4mm;margin:3mm 0} .tip,.check{margin:3mm 0;padding:2mm 3mm} .work td,.work th{height:7mm} .qr{display:flex;align-items:center;gap:3mm;font-size:9pt;float:left;margin:0 3mm 2mm 0}.qr img{width:24mm;height:24mm}.gate{clear:none} .qr{width:56mm}.answer{margin-bottom:7mm} body{font-size:11pt;line-height:1.32}</style>
 <script src="room.js"></script>
 </head>
 <body>
@@ -78,27 +65,27 @@
 <!-- Page 2: task 1 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">1</span><div><p class="kicker">מעטפה 1 מתוך 5</p><h2>מטורי למקבילי</h2></div></div>
-  <p>בתקשורת <b>טורית</b> <span class="en">(serial)</span> הביטים עוברים בקו אחד, אחד אחרי השני. אבל בזיכרון המחשב הם יושבים <b>במקביל</b> <span class="en">(parallel)</span>: בשורות של 8 ביטים, ולכל שורה יש כתובת. כל שורה כזאת היא <b>מילה</b>.</p>
+  <p>כשביטים מגיעים בזה אחר זה, כמו קרונות ברכבת, זהו שידור טורי. נחלק את הסרט לקבוצות של 8 ביטים. לכל קבוצה קוראים מילה. נניח אותה בשורה כדי לראות את הביטים יחד, במקביל. מספר השורה הוא הכתובת שלה.</p>
   <p>בכל מילה בשידור שלנו: <b>7 ביטים של מידע</b> ועוד <b>ביט בדיקה אחד</b> בקצה הימני (נכיר אותו במשימה 2). משבצת שחורה היא 1, ומשבצת לבנה היא 0.</p>
   <div class="box">
     <h3>מה עושים</h3>
     <ol>
       <li>גוזרים את שלושת חלקי הסרט מדף הבריסטול הראשון.</li>
       <li>מדביקים אותם בסלוטייפ, קצה לקצה, לפי המספרים: 1, אחריו 2, אחריו 3. מקבלים סרט אחד של 72 ביטים.</li>
-      <li>מתחילים בקצה שכתוב עליו <b>התחלה</b>, סופרים 8 משבצות וגוזרים. זו מילה מספר 0.</li>
+      <li>סופרים משמאל לימין. מתחילים בקצה שכתוב עליו <b>התחלה</b>, סופרים 8 משבצות וגוזרים. זו מילה מספר 0.</li>
       <li>ממשיכים עד הסוף: 9 רצועות של 8 משבצות.</li>
       <li>מניחים כל רצועה בשורה שלה בלוח הזיכרון (בריסטול 4), לפי הסדר, ומדביקים.</li>
     </ol>
   </div>
   <p><b>לוח הזיכרון נמצא בבריסטול 4.</b> שמרו אותו לכל המשימות.</p>
   <div class="tip"><b>רמז</b> אחד סופר ומסמן בעיפרון כל 8 משבצות, השני גוזר רק אחרי שהסימון נבדק. רצועה שנגזרה לא נכון מקלקלת את כל ההמשך.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=1"><img width="90" height="90" alt="QR להסבר מעטפה 1" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Favisalmon.github.io%2Fescape-rooms%2Frooms%2Fshidur%2Fanimation.html%3Fstep%3D1"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 1:</b> הציגו למורה 9 רצועות של 8 ביטים, מודבקות לפי הסדר. לאחר אישור פתחו מעטפה 2.</div><div class="foot"><span>שידור שבור · מעטפה 1</span><span>2 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=1"><img width="90" height="90" alt="QR להסבר מעטפה 1" src="qr-1.png"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 1:</b> הציגו למורה 9 רצועות של 8 ביטים, מודבקות לפי הסדר. לאחר אישור פתחו מעטפה 2.</div><div class="foot"><span>שידור שבור · מעטפה 1</span><span>2 / 6</span></div>
 </section>
 
 <!-- Page 3: task 2 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">2</span><div><p class="kicker">מעטפה 2 מתוך 5</p><h2>מוצאים את הביט השבור</h2></div></div>
-  <p>השולח הוסיף לכל מילה <b>ביט זוגיות</b> <span class="en">(parity bit)</span>: הוא בחר אותו כך שבכל שורה, כולל ביט הזוגיות, מספר המשבצות השחורות יהיה <b>זוגי</b>. ובסוף ההודעה הוא הוסיף <b>מילת זוגיות</b>, השורה האחרונה בלוח, שעושה אותו דבר לכל <b>עמודה</b>.</p>
+  <p>נסו לחלק את המשבצות השחורות לזוגות. אם אחת נשארת לבד, המספר אי־זוגי. השולח הוסיף ביט זוגיות מימין לכל שורה ושורת בדיקה בתחתית הלוח. כך מספר השחורות בכל שורה ובכל עמודה היה זוגי לפני השידור.</p>
   <p>אם ביט אחד התהפך בדרך, השורה שלו כבר לא זוגית, וגם העמודה שלו כבר לא זוגית. איפה שהן נפגשות, שם הביט השבור.</p>
   <div class="box">
     <h3>דוגמה קטנה</h3>
@@ -115,13 +102,13 @@
   </div>
   <div class="check"><b>בדיקה עצמית:</b> אחרי התיקון כל השורות וכל העמודות צריכות להיות זוגיות. יצאו לכם יותר משורה אחת או יותר מעמודה אחת עם ✗? כנראה רצועה הונחה במקום הלא נכון או נגזרה לא נכון. חזרו למשימה 1.</div>
   <div class="tip"><b>רמז</b> מתחלקים: חצי מהקבוצה בודקת שורות, חצי בודקת עמודות. אחר כך מחליפים ובודקים אחד את השני.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=2"><img width="90" height="90" alt="QR להסבר מעטפה 2" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Favisalmon.github.io%2Fescape-rooms%2Frooms%2Fshidur%2Fanimation.html%3Fstep%3D2"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 2:</b> הציגו למורה לוח מתוקן שבו כל השורות והעמודות זוגיות. לאחר אישור פתחו מעטפה 3.</div><div class="foot"><span>שידור שבור · מעטפה 2</span><span>3 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=2"><img width="90" height="90" alt="QR להסבר מעטפה 2" src="qr-2.png"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 2:</b> הציגו למורה לוח מתוקן שבו כל השורות והעמודות זוגיות. לאחר אישור פתחו מעטפה 3.</div><div class="foot"><span>שידור שבור · מעטפה 2</span><span>3 / 6</span></div>
 </section>
 
 <!-- Page 4: task 3 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">3</span><div><p class="kicker">מעטפה 3 מתוך 5</p><h2>מבינארי לעשרוני</h2></div></div>
-  <p>מחשבים סופרים בבסיס 2 <span class="en">(binary)</span>. לכל אחד משבעת ביטי המידע יש ערך, והערכים מוכפלים פי 2 מימין לשמאל: <b class="ltr">1, 2, 4, 8, 16, 32, 64</b>. המספר של השורה הוא <b>סכום הערכים של המשבצות השחורות</b>. את ביט הזוגיות, האחרון מימין, לא סופרים.</p>
+  <p>הניחו את השבלונה מעל השורה. שחור אומר ״הוסיפו את המספר שמעליי״ ולבן אומר ״דלגו״. אלה ערכי הביטים בשיטה הבינארית. דלגו גם על משבצת הבדיקה הימנית, אפילו אם היא שחורה.</p>
   <div class="box">
     <h3>דוגמה</h3>
     <div id="binDemo"></div>
@@ -137,13 +124,13 @@
   </div>
   <table class="work" id="binWork"></table>
   <div class="tip"><b>רמז</b> 8 שורות זה הרבה לאדם אחד. כל אחד בקבוצה לוקח שתי שורות, ואחד אחר בודק את החיבור. מקבלים 8 מספרים בכמה דקות.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=3"><img width="90" height="90" alt="QR להסבר מעטפה 3" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Favisalmon.github.io%2Fescape-rooms%2Frooms%2Fshidur%2Fanimation.html%3Fstep%3D3"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 3:</b> הציגו למורה את 8 המספרים לפי סדר הכתובות. לאחר אישור פתחו מעטפה 4.</div><div class="foot"><span>שידור שבור · מעטפה 3</span><span>4 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=3"><img width="90" height="90" alt="QR להסבר מעטפה 3" src="qr-3.png"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 3:</b> הציגו למורה את 8 המספרים לפי סדר הכתובות. לאחר אישור פתחו מעטפה 4.</div><div class="foot"><span>שידור שבור · מעטפה 3</span><span>4 / 6</span></div>
 </section>
 
 <!-- Page 5: task 4 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">4</span><div><p class="kicker">מעטפה 4 מתוך 5</p><h2>ממספרים לאותיות</h2></div></div>
-  <p>מחשב שומר כל אות כמספר. הטבלה שקובעת איזה מספר הוא איזו אות נקראת <b>טבלת ASCII</b>. ב-ASCII המקורי יש רק אותיות לטיניות (אנגלית), ספרות וסימנים. לעברית יש טבלה משלה <span class="en">(Hebrew-7)</span>, וזה החלק שלה שאנחנו צריכים:</p>
+  <p>לכל סימן יש קוד מספרי. בטבלה שלנו יש קודי ASCII לאנגלית ולספרות וקודים מיוחדים לעברית. למשל, לצד 96 תמצאו את האות א. חפשו כך כל מספר שקיבלתם.</p>
   <div class="ascii" id="ascii"></div>
   <div class="box">
     <h3>מה עושים</h3>
@@ -153,7 +140,7 @@
   </div>
   <div class="check"><b>עצירה:</b> מראים למורה את 8 הסימנים. אם הם נכונים, המורה ייתן לכם את <b>מפתח ההצפנה</b>. כתבו אותו כאן: <span style="display:inline-block;width:20mm;height:10mm;border:.6mm solid #111;vertical-align:middle"></span></div>
   <div class="tip"><b>רמז</b> אחד קורא את המספרים בקול, השני מחפש בטבלה, השלישי כותב.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=4"><img width="90" height="90" alt="QR להסבר מעטפה 4" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Favisalmon.github.io%2Fescape-rooms%2Frooms%2Fshidur%2Fanimation.html%3Fstep%3D4"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 4:</b> רק לאחר שהמורה אישר את הסימנים ונתן לכם מפתח, פתחו מעטפה 5.</div><div class="foot"><span>שידור שבור · מעטפה 4</span><span>5 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=4"><img width="90" height="90" alt="QR להסבר מעטפה 4" src="qr-4.png"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 4:</b> רק לאחר שהמורה אישר את הסימנים ונתן לכם מפתח, פתחו מעטפה 5.</div><div class="foot"><span>שידור שבור · מעטפה 4</span><span>5 / 6</span></div>
 </section>
 
 <!-- Page 6: task 5 -->
@@ -179,7 +166,7 @@
   </div>
   <div class="check" style="margin-top:9mm"><b>בורחים:</b> ניגשים למורה ואומרים לו את ההודעה בקול.</div>
   <p style="text-align:center;margin-top:6mm"><span class="stamp">השידור שוחזר</span></p>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=5"><img width="90" height="90" alt="QR להסבר מעטפה 5" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=https%3A%2F%2Favisalmon.github.io%2Fescape-rooms%2Frooms%2Fshidur%2Fanimation.html%3Fstep%3D5"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 5:</b> הציגו למורה את ההודעה המפוענחת.</div><div class="foot"><span>שידור שבור · מעטפה 5</span><span>6 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=5"><img width="90" height="90" alt="QR להסבר מעטפה 5" src="qr-5.png"></a><span>סרקו לצפייה בהסבר מונפש ללא קול</span></div><div class="gate"><b>סיום מעטפה 5:</b> הציגו למורה את ההודעה המפוענחת.</div><div class="foot"><span>שידור שבור · מעטפה 5</span><span>6 / 6</span></div>
 </section>
 
 <script>
@@ -202,7 +189,7 @@
   const colsBad = [0, 1, 2, 3, 4].map((c) => cnt(all.map((r) => r[c])) % 2);
   document.getElementById('parityDemo').innerHTML =
     '<div>' + demo + '<div class="bits small ltr" style="font-size:9pt">' + colsBad.map((x) => '<span style="width:6mm;text-align:center">' + (x ? '✗' : '✓') + '</span>').join('') + '</div></div>' +
-    '<p style="max-width:85mm;font-size:10.5pt">שורה 1 יצאה אי זוגית, ועמודה 2 יצאה אי זוגית. הביט במסגרת הוורודה הוא זה שהתהפך. כאן ההודעה היא 3 מילים של 4 ביטים, אצלכם 8 מילים של 7.</p>';
+    '<p style="max-width:85mm;font-size:10.5pt">בשורה השנייה ובטור השלישי מספר השחורים אי־זוגי. הביט במסגרת הוורודה הוא זה שהתהפך. כאן ההודעה היא 3 מילים של 4 ביטים, אצלכם 8 מילים של 7.</p>';
 
   // binary demo: 13
   const ex = [0, 0, 0, 1, 1, 0, 1, 1];

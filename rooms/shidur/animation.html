@@ -1,1 +1,36 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>שידור שבור — הסבר מונפש</title><style>body{font:20px Arial;background:#fff;color:#111;text-align:center;margin:20px}h1{background:#ffe800;padding:12px}#scene{min-height:180px;display:grid;place-items:center}#scene div{animation:appear .6s both}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}button{font:inherit;padding:12px;margin:8px}svg{width:min(90vw,420px);height:150px}.bits{display:flex;direction:ltr;justify-content:center}.bit{width:24px;height:24px;border:1px solid #111}.b1{background:#111}</style><script src="room.js"></script><h1 id="title"></h1><div id="scene"></div><p id="caption"></p><button onclick="go(-1)">הקודם</button><button onclick="go(1)">הבא</button><button onclick="i=0;render()">מהתחלה</button><script>const titles=["גזירה והדבקה","תיקון שגיאה","המרה למספרים","המרה לאותיות","פענוח"],steps=[["חברו את שלושת חלקי הסרט לפי המספרים.","ספרו שמונה משבצות בכל פעם וגזרו.","הדביקו כל רצועה בכתובת המתאימה בלוח."],["ספרו את השחורים בכל שורה ובכל עמודה.","מצאו שורה ועמודה אי זוגיות.","הפכו את הביט בהצטלבות ובדקו שוב."],["יישרו את השבלונה מעל השורה.","חברו רק את ערכי המשבצות השחורות.","רשמו את המספר. אל תספרו את ביט הבדיקה."],["קחו מספר אחד מהטבלה שלכם.","חפשו אותו בטבלת הקודים.","כתבו את הסימן לפי סדר הכתובות."],["גזרו את שני הגלגלים וחברו במרכז.","כוונו את א׳ בגלגל הקטן מול המפתח.","קראו כל סימן מהגלגל הגדול אל הקטן."]];const n=Math.max(0,Math.min(4,Number(new URLSearchParams(location.search).get('step')||1)-1));let i=0;const sample=[1,0,1,0,0,1,1,0];const bits=()=>bitRow(sample);const grid=()=>Array.from({length:3},(_,j)=>'<div>'+bitRow(sample.map((x,k)=>(x+j+k)%2))+'</div>').join('');const wheel=()=>'<svg viewBox="0 0 300 150"><circle cx="150" cy="75" r="70" fill="#ffe800" stroke="#111"/><circle cx="150" cy="75" r="48" fill="#bfe3ff" stroke="#111"/><g style="transform-origin:150px 75px;animation:spin 3s both"><text x="150" y="45" text-anchor="middle">א</text><path d="M150 52l-5 10h10z" fill="#ff48b0"/></g><circle cx="150" cy="75" r="3"/><style>@keyframes spin{to{transform:rotate(100deg)}}</style></svg>';function render(){document.getElementById('title').textContent='מעטפה '+(n+1)+' · '+titles[n];document.getElementById('caption').textContent=steps[n][i];let v=n===0?(i===0?bits()+bits()+bits():i===1?bits():grid()):n===1?grid():n===2?'<div dir="ltr">64　32　16　8　4　2　1　בדיקה</div>'+bits():n===3?'<div>מספר לדוגמה: 96 ← א</div>':wheel();document.getElementById('scene').innerHTML='<div>'+v+'</div>'}function go(d){i=(i+d+3)%3;render()}render();setInterval(()=>{if(i<2){i++;render()}},7000);</script></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שידור שבור · סרטוני הדרכה</title>
+<style>
+body{font:18px system-ui;text-align:center;background:#f6f2ea;margin:1rem}
+h1{font-size:1.35rem}
+video{display:block;width:min(100%,52vh,720px);margin:auto;border:3px solid;box-sizing:border-box;box-shadow:5px 5px #ff48b0;background:white}
+a{display:inline-block;padding:.75rem;color:#064c79}
+nav a{background:#ffe800;border:2px solid #111;margin:.2rem;color:#111}
+</style>
+<h1>שידור שבור</h1>
+<video controls playsinline muted preload="metadata" aria-label="הדגמה ללא קול עם כתוביות בעברית"></video>
+<p>לחצו להפעלה. אפשר לעצור בכל שלב ולנסות על הדף.</p>
+<a id="direct">פתיחת הסרטון ישירות (MP4)</a>
+<nav aria-label="בחירת מעטפה" hidden></nav>
+<script>
+const titles = ['מטורי למקבילי','מוצאים את הביט השבור','מבינארי לעשרוני','ממספרים לאותיות','גלגל ההצפנה'];
+const step = new URLSearchParams(location.search).get('step');
+if (/^[1-5]$/.test(step)) {
+  document.title = document.querySelector('h1').textContent = 'מעטפה ' + step + ' · ' + titles[step-1];
+  document.querySelector('video').src = document.querySelector('#direct').href = 'step-' + step + '.mp4';
+} else {
+  document.querySelectorAll('video,p,#direct').forEach(el => el.remove());
+  const nav = document.querySelector('nav');
+  nav.hidden = false;
+  titles.forEach((title,i) => {
+    const a = document.createElement('a');
+    a.href = '?step=' + (i+1);
+    a.textContent = (i+1) + ' · ' + title;
+    nav.append(a);
+  });
+}
+</script>
+</html>
