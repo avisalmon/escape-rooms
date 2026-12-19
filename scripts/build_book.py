@@ -8,6 +8,9 @@ The Markdown files are the source; never edit the HTML or PDF by hand.
 import datetime
 import html
 import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import markdown
@@ -91,6 +94,14 @@ p.print-sources { display: none; }
 @media print {
   body { background: #fff; font-size: 10.5pt; }
   main { max-width: none; padding: 0; }
+  .cover .t span { color: black; background: white; box-shadow: none; border-bottom: 5px solid black; }
+  .cover .s, h3, h2.adv::after, div.try::before, div.sum::before { color: black; }
+  h2::before, figcaption::before { background: black; }
+  div.try, div.say, h2.adv { border-color: black; }
+  blockquote, div.sum { background: #eee; }
+  div.try, pre { background: white; color: black; }
+  figure svg { filter: grayscale(1); }
+  figure svg text[fill="#0078bf"], figure svg text[fill="#ff48b0"] { fill: #222; }
   .toolbar { display: none; }
   .cover { min-height: 190mm; border: 0; break-after: page; }
   nav.toc { break-after: page; }
@@ -212,8 +223,11 @@ def main() -> None:
     out_pdf = BOOK / "pdf" / "escape-rooms-book.pdf"
     out_pdf.parent.mkdir(exist_ok=True)
     footer = '<div style="width:100%;text-align:center;font-size:8pt;color:#666;"><span class="pageNumber"></span></div>'
-    with sync_playwright() as p:
-        import shutil
+    gs = shutil.which("gs") or shutil.which("gswin64c") or shutil.which("gswin32c")
+    if not gs:
+        raise RuntimeError("Install Ghostscript to build the grayscale print edition")
+    with TemporaryDirectory() as tmp, sync_playwright() as p:
+        proof = Path(tmp) / "proof.pdf"
         browser = p.chromium.launch(executable_path=shutil.which('chromium'))
         page = browser.new_page()
         page.route('http://book.test/**', lambda r: r.fulfill(path=BOOK / r.request.url.split('book.test/')[1]))
@@ -221,9 +235,15 @@ def main() -> None:
         page.evaluate("document.fonts.ready")
         page.wait_for_timeout(500)
         page.emulate_media(media="print")
-        page.pdf(path=str(out_pdf), prefer_css_page_size=True, print_background=True,
+        # Preserve vector artwork and selectable Hebrew in the press PDF.
+        # Browser print previews use the CSS grayscale filter instead.
+        page.add_style_tag(content="figure svg {filter:none}")
+        page.pdf(path=str(proof), prefer_css_page_size=True, print_background=True,
                  display_header_footer=True, header_template="<span></span>", footer_template=footer)
         browser.close()
+        subprocess.run([gs, "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE", "-sDEVICE=pdfwrite",
+                        "-sColorConversionStrategy=Gray", "-dProcessColorModel=/DeviceGray",
+                        "-dAutoRotatePages=/None", f"-sOutputFile={out_pdf}", str(proof)], check=True)
     print(f"{out_html.relative_to(ROOT)}")
     print(f"{out_pdf.relative_to(ROOT)}  {out_pdf.stat().st_size // 1024} KB")
 

@@ -81,7 +81,7 @@
     <div class="sample" id="serialExample"></div>
     <div class="sample" id="memoryExample"></div>
   </div>
-  <p>בכל אחת משמונה המילים הראשונות יש שבעה ביטים של מידע וביט בדיקה מימין. המילה התשיעית כולה מוקדשת לבדיקה. מה יקרה לכל המילים הבאות אם תתחילו לספור משבצת אחת מאוחר מדי?</p>
+  <p>בכל אחת משמונה המילים הראשונות יש שבעה ביטים של מידע וביט בדיקה מימין. המילה התשיעית כולה מוקדשת לבדיקה. התחלה במשבצת הלא נכונה תזיז את הגבולות של כל המילים הבאות.</p>
   <div class="box">
     <h3>ועכשיו תורכם לבנות את הזיכרון</h3>
     <ol>
@@ -94,7 +94,7 @@
   </div>
   <p><b>לוח הזיכרון נמצא בבריסטול 4.</b> שמרו אותו לכל המשימות.</p>
   <div class="tip"><b>רמז</b> אחד סופר ומסמן בעיפרון כל 8 משבצות, השני גוזר רק אחרי שהסימון נבדק. רצועה שנגזרה לא נכון מקלקלת את כל ההמשך.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=1"><img width="90" height="90" alt="QR להסבר מעטפה 1" src="qr-1.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 1:</b> הציגו למורה 9 רצועות של 8 ביטים, מודבקות לפי הסדר. מה ישתנה אם נחליף שתי רצועות? לאחר אישור פתחו מעטפה 2.</div><div class="foot"><span>שידור שבור · מעטפה 1</span><span>2 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=1"><img width="90" height="90" alt="QR להסבר מעטפה 1" src="qr-1.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 1:</b> הציגו למורה 9 רצועות של 8 ביטים, מודבקות לפי הסדר. לאחר אישור פתחו מעטפה 2.</div><div class="foot"><span>שידור שבור · מעטפה 1</span><span>2 / 6</span></div>
 </section>
 
 <!-- Page 3: task 2 -->
@@ -102,10 +102,10 @@
   <div class="task-head"><span class="n">2</span><div><p class="kicker">מעטפה 2 מתוך 5</p><h2>מוצאים את הביט השבור</h2></div></div>
   <h3>איך נדע אם השידור הגיע בשלום?</h3>
   <p>הפכתם את השידור הטורי לשורות בזיכרון. בדרך התהפך ביט אחד. אולי 0 הפך ל־1 ואולי להפך. איך אפשר לגלות מה השתנה בלי לראות את ההודעה המקורית?</p>
-  <p>לשם כך המשדר שמר את המקום הימני ביותר בכל שורה ל<b>ביט זוגיות</b> <bdi dir="ltr">(Parity Bit)</b>. הוא בחר 0 או 1 כך שמספר האחדים בשורה כולה יהיה זוגי.</p>
+  <p>לשם כך המשדר שמר את המקום הימני ביותר בכל שורה ל<b>ביט זוגיות</b> <bdi dir="ltr"><span class="en">(Parity Bit)</span></b>. הוא בחר 0 או 1 כך שמספר האחדים בשורה כולה יהיה זוגי.</p>
   <div class="example pairs"><span><bdi dir="ltr">1011000<span class="extra">1</span></bdi> לשלושה אחדים מוסיפים 1</span><span><bdi dir="ltr">1101100<span class="extra">0</span></bdi> לארבעה אחדים מוסיפים 0</span></div>
   <p>בשתי הדוגמאות יש עכשיו ארבעה אחדים. אם המקלט סופר מספר אי־זוגי של אחדים, הוא יודע באיזו שורה קרתה הטעות. <b>אבל איזה ביט בשורה התהפך?</b></p>
-  <p>לכן המשדר הוסיף בסוף השידור שורה שלמה, <b>מילת זוגיות</b> <bdi dir="ltr">(Parity Word)</b>. כל ביט בה משלים את מספר האחדים בעמודה שמעליו למספר זוגי. עכשיו אפשר לבדוק גם מלמעלה למטה. איך תשלבו את שתי הבדיקות?</p>
+  <p>לכן המשדר הוסיף בסוף השידור שורה שלמה, <b>מילת זוגיות</b> <bdi dir="ltr"><span class="en">(Parity Word)</span></b>. כל ביט בה משלים את מספר האחדים בעמודה שמעליו למספר זוגי. עכשיו אפשר לבדוק גם מלמעלה למטה.</p>
   <div class="box">
     <h3>דוגמה קטנה</h3>
     <div class="wheel-demo" id="parityDemo"></div>
@@ -115,20 +115,20 @@
     <ol>
       <li>ספרו את השחורות בכל אחת מתשע השורות. סמנו בעיגול ✓ למספר זוגי או ✗ למספר אי־זוגי.</li>
       <li>בדקו כך גם את שמונה העמודות, כולל השורה האחרונה. סמנו בעיגולים שבתחתית הלוח.</li>
-      <li>איזו משבצת אחת כדאי להפוך כדי לתקן את כל הבדיקות? מדוע השכנה שלה לא תתאים?</li>
+      <li>מצאו משבצת אחת שהיפוך הצבע שלה יתקן את כל הבדיקות שסימנתם ב־✗.</li>
       <li>מתקנים: אם הוא שחור, מדביקים עליו ריבוע לבן. אם הוא לבן, צובעים אותו בשחור.</li>
     </ol>
   </div>
   <div class="check"><b>בדקו שוב.</b> בכל שורה ובכל עמודה צריך להיות מספר זוגי של שחורות. אם נשאר ✗, בדקו את הספירה ואת החיתוך לרצועות.</div>
   <div class="tip"><b>רמז</b> חלק מהקבוצה יבדוק שורות והשאר עמודות. אחר כך החליפו תפקידים.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=2"><img width="90" height="90" alt="QR להסבר מעטפה 2" src="qr-2.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 2:</b> הציגו למורה לוח מתוקן שבו כל השורות והעמודות זוגיות. מדוע דווקא המשבצת הזאת? לאחר אישור פתחו מעטפה 3.</div><div class="foot"><span>שידור שבור · מעטפה 2</span><span>3 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=2"><img width="90" height="90" alt="QR להסבר מעטפה 2" src="qr-2.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 2:</b> הציגו למורה לוח מתוקן שבו כל השורות והעמודות זוגיות. לאחר אישור פתחו מעטפה 3.</div><div class="foot"><span>שידור שבור · מעטפה 2</span><span>3 / 6</span></div>
 </section>
 
 <!-- Page 4: task 3 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">3</span><div><p class="kicker">מעטפה 3 מתוך 5</p><h2>מבינארי לעשרוני</h2></div></div>
   <h3>איך קוראים מספר שכתוב רק באפסים ובאחדים?</h3>
-  <p>תיקנתם את השידור. האם שתי שורות עם אותו מספר אחדים מייצגות אותו מספר?</p>
+  <p>תיקנתם את השידור. כדי לקרוא את המספר ששלחו, חשוב לדעת באילו משבצות מופיע 1.</p>
   <p>חשבו על 12 ועל 21. אותן ספרות, אבל המקום משנה את הערך. בשיטה העשרונית כל צעד שמאלה מכפיל את ערך המקום ב־10. בשיטה <b>הבינארית</b> יש רק שתי ספרות, וכל צעד שמאלה מכפיל את הערך ב־2.</p>
   <p>מתחילים בערך 1 ליד ביט הבדיקה. מחברים רק את ערכי המידע שמעל משבצות שחורות.</p>
   <div class="box">
@@ -146,7 +146,7 @@
   </div>
   <table class="work" id="binWork"></table>
   <div class="tip"><b>רמז</b> חלקו ביניכם את השורות והחליפו חישובים לבדיקה.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=3"><img width="90" height="90" alt="QR להסבר מעטפה 3" src="qr-3.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 3:</b> הציגו למורה את 8 המספרים לפי סדר הכתובות. מה יקרה לסכום אם רק ביט הבדיקה ישתנה? לאחר אישור פתחו מעטפה 4.</div><div class="foot"><span>שידור שבור · מעטפה 3</span><span>4 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=3"><img width="90" height="90" alt="QR להסבר מעטפה 3" src="qr-3.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 3:</b> הציגו למורה את 8 המספרים לפי סדר הכתובות. לאחר אישור פתחו מעטפה 4.</div><div class="foot"><span>שידור שבור · מעטפה 3</span><span>4 / 6</span></div>
 </section>
 
 <!-- Page 5: task 4 -->
@@ -154,17 +154,17 @@
   <div class="task-head"><span class="n">4</span><div><p class="kicker">מעטפה 4 מתוך 5</p><h2>ממספרים לאותיות</h2></div></div>
   <h3>קיבלנו מספרים. איפה האותיות?</h3>
   <p>חישבתם שמונה מספרים, אבל מי ששלח את השידור רצה להעביר הודעה במילים. לשם כך המשדר והמקלט צריכים להסכים מה מייצג כל מספר. להסכמה הזאת קוראים <b>קידוד תווים</b>. גם רווח הוא תו ויש לו קוד משלו.</p>
-  <p>בטבלה שלנו הקודים לאנגלית ולספרות מבוססים על ASCII, ולעברית הוספנו קודים משלה. למשל, המשדר כותב 96 במקום א. המקלט עושה את הדרך ההפוכה. חפשו את 96 בטבלה ובדקו איזו אות תתקבל אם יגיע 97.</p>
+  <p>בטבלה שלנו הקודים לאנגלית ולספרות מבוססים על ASCII, ולעברית הוספנו קודים משלה. למשל, המשדר כותב 96 במקום א. המקלט עושה את הדרך ההפוכה. כשמגיע 96 הוא קורא א, וכשמגיע 97 הוא קורא ב.</p>
   <div class="ascii" id="ascii"></div>
   <div class="box">
     <h3>ועכשיו תורכם לשחזר את הסימנים</h3>
     <p>מוצאים בטבלה את 8 המספרים ממשימה 3, וכותבים מתחת לכל מספר את האות שלו, לפי הסדר (שורה 0 מימין).</p>
     <div class="answer" id="ans4"></div>
-    <p style="margin-top:7mm">אם קיבלתם רצף שקשה לקרוא, בדקו שמספרים זהים נתנו סימנים זהים. מה עוד יכול להסביר את התוצאה?</p>
+    <p style="margin-top:7mm">אם קיבלתם רצף שקשה לקרוא, בדקו שמספרים זהים נתנו סימנים זהים.</p>
   </div>
   <div class="check"><b>עצירה:</b> מראים למורה את 8 הסימנים. אם הם נכונים, המורה ייתן לכם את <b>מפתח ההצפנה</b>. כתבו אותו כאן: <span style="display:inline-block;width:20mm;height:10mm;border:.6mm solid #111;vertical-align:middle"></span></div>
   <div class="tip"><b>רמז</b> אחד קורא את המספרים בקול, השני מחפש בטבלה, השלישי כותב.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=4"><img width="90" height="90" alt="QR להסבר מעטפה 4" src="qr-4.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 4:</b> מדוע מספר שחוזר נותן אותו סימן? רק לאחר שהמורה אישר את הסימנים ונתן לכם מפתח, פתחו מעטפה 5.</div><div class="foot"><span>שידור שבור · מעטפה 4</span><span>5 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=4"><img width="90" height="90" alt="QR להסבר מעטפה 4" src="qr-4.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 4:</b> רק לאחר שהמורה אישר את הסימנים ונתן לכם מפתח, פתחו מעטפה 5.</div><div class="foot"><span>שידור שבור · מעטפה 4</span><span>5 / 6</span></div>
 </section>
 
 <!-- Page 6: task 5 -->
@@ -175,7 +175,7 @@
   <p>בשיטה הזאת, שנקראת <b>הצפנת הזזה</b>, מתקדמים על הגלגל אותו מספר צעדים מכל סימן. מספר הצעדים הוא <b>המפתח</b>. גם הרווח תופס מקום בגלגל, ואחריו חוזרים לאות א.</p>
   <div class="example"><b>דוגמה עם מפתח 2</b> · בהצפנה מתקדמים שני צעדים
     <div class="path">א ← ב ← ג</div>
-    אם קיבלנו ג, חוזרים שני צעדים ומגלים א. איזו אות מסתתרת מאחורי ד באותו מפתח?
+    אם קיבלנו ג, חוזרים שני צעדים ומגלים א.
   </div>
   <p>הגלגלים יחסכו לכם את הספירה בכל פעם מחדש. כשתכוונו אותם לפי המפתח שקיבלתם מהמורה, כל סימן מוצפן יעמוד מול הסימן המקורי שלו.</p>
   <div class="box">
@@ -195,9 +195,8 @@
     </ol>
     <div class="answer" id="ans5"></div>
   </div>
-<p><b>מקרה חדש</b> שני ביטים באותה שורה התהפכו. אילו בדיקות יבחינו בכך?</p>
   <div class="tip"><b>רמז</b> בדקו שהחץ הוורוד נשאר מול המפתח גם כשעוברים לאות הבאה.</div>
-  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=5"><img width="90" height="90" alt="QR להסבר מעטפה 5" src="qr-5.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 5:</b> הציגו למורה את ההודעה המפוענחת ואת ההסבר למקרה החדש.</div><div class="foot"><span>שידור שבור · מעטפה 5</span><span>6 / 6</span></div>
+  <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=5"><img width="90" height="90" alt="QR להסבר מעטפה 5" src="qr-5.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 5:</b> אמרו למורה את ההודעה שפענחתם. אם ההודעה נכונה, ברחתם!</div><div class="foot"><span>שידור שבור · מעטפה 5</span><span>6 / 6</span></div>
 </section>
 
 <script>
@@ -225,7 +224,7 @@
   const colsBad = [0, 1, 2, 3, 4].map((c) => cnt(all.map((r) => r[c])) % 2);
   document.getElementById('parityDemo').innerHTML =
     '<div>' + demo + '<div class="bits small ltr" style="font-size:9pt">' + colsBad.map((x) => '<span style="width:6mm;text-align:center">' + (x ? '✗' : '✓') + '</span>').join('') + '</div></div>' +
-    '<p style="max-width:85mm;font-size:10.5pt">בדוגמה הקטנה נסו לכסות משבצת אחת באצבע ולדמיין שצבעה התחלף. האם כל הבדיקות מסתדרות? נסו לפני הצפייה בסרטון.</p>';
+    '<p style="max-width:85mm;font-size:10.5pt">בדוגמה הקטנה סימנו ✓ ליד מספר זוגי של משבצות שחורות ו־✗ ליד מספר אי־זוגי. כך תסמנו גם בלוח שלכם.</p>';
 
   // binary demo: 13
   const ex = [0, 0, 0, 1, 1, 0, 1, 1];

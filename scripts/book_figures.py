@@ -494,7 +494,7 @@ def f_lesson():
             s += line(x - w, 30, x - w, 96, PINK, 4)
             s += t(x - w, 146, "מפתח 7 + מעטפה 5", 12, weight=800, fill=PINK)
         x -= w
-    s += t(660, 146, "▲ הסבר קצר לכל הכיתה בסוף השלב", 11.5, anchor="end", fill=BLUE)
+    s += t(660, 146, "▲ נושא אפשרי לשיחת הסיכום", 11.5, anchor="end", fill=BLUE)
     return svg(W, 160, s, "מהלך השיעור")
 
 

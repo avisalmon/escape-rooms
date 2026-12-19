@@ -18,7 +18,7 @@ Served from `index.html` at https://avisalmon.github.io/escape-rooms/
 
 [למידה דרך גילוי](docs/method.md) · [מחזור העבודה](docs/plan.md) · [מצב הבדיקות](HANDOFF.md)
 
-התקינו בנוסף Chromium או `python -m playwright install chromium`, את FFmpeg עם libx264 ואת DejaVu Sans. להפקת עברית בסרטונים נדרשת תמיכת RAQM ב־Pillow. הפעילו משורש הפרויקט.
+התקינו בנוסף Chromium או `python -m playwright install chromium`, את Ghostscript להפקת הספר בשחור־לבן, את FFmpeg עם libx264 ואת DejaVu Sans. להפקת עברית בסרטונים נדרשת תמיכת RAQM ב־Pillow. הפעילו משורש הפרויקט.
 
 ```sh
 python scripts/build_book.py
