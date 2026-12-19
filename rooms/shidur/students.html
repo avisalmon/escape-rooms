@@ -25,7 +25,16 @@
   .answer span small { position:absolute; bottom:-5mm; left:0; right:0; text-align:center; font-size:8pt; color:#666; }
   .wheel-demo { display:flex; gap:6mm; align-items:center; }
   .stamp { display:inline-block; font-family:Karantina; font-size:22pt; border:1mm solid var(--pink); color:var(--pink); padding:0 4mm; transform:rotate(-4deg); }
-.gate{border-top:1mm solid #111;padding:2mm 0;font-size:10pt;margin-bottom:8mm} .sheet{padding-top:10mm;padding-bottom:18mm} .box{padding:3mm 4mm;margin:3mm 0} .tip,.check{margin:3mm 0;padding:2mm 3mm} .work td,.work th{height:7mm} .qr{display:flex;align-items:center;gap:3mm;font-size:9pt;float:left;margin:0 3mm 2mm 0}.qr img{width:24mm;height:24mm}.gate{clear:none} .qr{width:56mm}.answer{margin-bottom:7mm} body{font-size:11pt;line-height:1.32}</style>
+.gate{border-top:1mm solid #111;padding:2mm 0;font-size:10pt;margin-bottom:8mm} .sheet{padding-top:10mm;padding-bottom:18mm} .box{padding:3mm 4mm;margin:3mm 0} .tip,.check{margin:3mm 0;padding:2mm 3mm} .work td,.work th{height:7mm} .qr{display:flex;align-items:center;gap:3mm;font-size:9pt;float:left;margin:0 3mm 2mm 0}.qr img{width:24mm;height:24mm}.gate{clear:none} .qr{width:56mm}.answer{margin-bottom:7mm} body{font-size:11pt;line-height:1.32}
+  .example {background:#f6f2ea;border-right:1.4mm solid #0078bf;padding:2mm 3mm;margin:2mm 0}
+  .sample,.pairs {display:flex;align-items:center;justify-content:space-around;gap:2mm}
+  .sample {margin:2mm 0}
+  .pairs bdi {font:bold 12pt monospace}
+  .extra {background:#ffe800;border:1px solid;padding:0 1mm}
+  .path {text-align:center;font-size:15pt;font-weight:bold;color:#005688}
+  h3 {margin-bottom:1.5mm}
+  .task-head + h3 {font-family:inherit;font-weight:bold;color:#005688}
+</style>
 <script src="room.js"></script>
 </head>
 <body>
@@ -65,10 +74,16 @@
 <!-- Page 2: task 1 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">1</span><div><p class="kicker">מעטפה 1 מתוך 5</p><h2>מטורי למקבילי</h2></div></div>
-  <p>כשביטים מגיעים בזה אחר זה, כמו קרונות ברכבת, זהו שידור טורי. נחלק את הסרט לקבוצות של 8 ביטים. לכל קבוצה קוראים מילה. נניח אותה בשורה כדי לראות את הביטים יחד, במקביל. מספר השורה הוא הכתובת שלה.</p>
-  <p>בכל מילה בשידור שלנו: <b>7 ביטים של מידע</b> ועוד <b>ביט בדיקה אחד</b> בקצה הימני (נכיר אותו במשימה 2). משבצת שחורה היא 1, ומשבצת לבנה היא 0.</p>
+  <h3>איפה נגמרת מילה אחת ומתחילה הבאה?</h3>
+  <p>תחנת הקשר קלטה 72 ביטים בזה אחר זה. כך נראה <b>שידור טורי</b>. כל ביט הוא 0 או 1. בסרט שלכם משבצת לבנה מייצגת 0 ושחורה מייצגת 1. אין רווחים בין המילים, וגם החיבורים בין חלקי הסרט אינם מסמנים את הגבולות שלהן.</p>
+  <p>למרבה המזל, המשדר והמקלט סיכמו מראש שכל <b>מילה</b> בשידור הזה כוללת שמונה ביטים. המקלט אוסף שמונה ביטים ואז אפשר לקרוא את כולם יחד, <b>במקביל</b>. בזיכרון שלכם לכל מילה יש שורה משלה. מספר השורה נקרא <b>כתובת</b>, והכתובת הראשונה היא 0.</p>
+  <div class="example"><b>שתי מילים לדוגמה</b> · קוראים משמאל לימין
+    <div class="sample" id="serialExample"></div>
+    <div class="sample" id="memoryExample"></div>
+  </div>
+  <p>בכל אחת משמונה המילים הראשונות יש שבעה ביטים של מידע וביט בדיקה מימין. המילה התשיעית כולה מוקדשת לבדיקה. מה יקרה לכל המילים הבאות אם תתחילו לספור משבצת אחת מאוחר מדי?</p>
   <div class="box">
-    <h3>מה עושים</h3>
+    <h3>ועכשיו תורכם לבנות את הזיכרון</h3>
     <ol>
       <li>גוזרים את שלושת חלקי הסרט מדף הבריסטול הראשון.</li>
       <li>מדביקים אותם בסלוטייפ, קצה לקצה, לפי המספרים: 1, אחריו 2, אחריו 3. מקבלים סרט אחד של 72 ביטים.</li>
@@ -85,58 +100,67 @@
 <!-- Page 3: task 2 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">2</span><div><p class="kicker">מעטפה 2 מתוך 5</p><h2>מוצאים את הביט השבור</h2></div></div>
-  <p>נסו לחלק את המשבצות השחורות לזוגות. אם אחת נשארת לבד, המספר אי־זוגי. השולח הוסיף ביט זוגיות מימין לכל שורה ושורת בדיקה בתחתית הלוח. כך מספר השחורות בכל שורה ובכל עמודה היה זוגי לפני השידור.</p>
-<p><b>לפני הספירה</b> ביט אחד השתנה. אילו בדיקות לדעתכם ירגישו בכך? השערה ____________</p>
+  <h3>איך נדע אם השידור הגיע בשלום?</h3>
+  <p>הפכתם את השידור הטורי לשורות בזיכרון. בדרך התהפך ביט אחד. אולי 0 הפך ל־1 ואולי להפך. איך אפשר לגלות מה השתנה בלי לראות את ההודעה המקורית?</p>
+  <p>לשם כך המשדר שמר את המקום הימני ביותר בכל שורה ל<b>ביט זוגיות</b> <bdi dir="ltr">(Parity Bit)</b>. הוא בחר 0 או 1 כך שמספר האחדים בשורה כולה יהיה זוגי.</p>
+  <div class="example pairs"><span><bdi dir="ltr">1011000<span class="extra">1</span></bdi> לשלושה אחדים מוסיפים 1</span><span><bdi dir="ltr">1101100<span class="extra">0</span></bdi> לארבעה אחדים מוסיפים 0</span></div>
+  <p>בשתי הדוגמאות יש עכשיו ארבעה אחדים. אם המקלט סופר מספר אי־זוגי של אחדים, הוא יודע באיזו שורה קרתה הטעות. <b>אבל איזה ביט בשורה התהפך?</b></p>
+  <p>לכן המשדר הוסיף בסוף השידור שורה שלמה, <b>מילת זוגיות</b> <bdi dir="ltr">(Parity Word)</b>. כל ביט בה משלים את מספר האחדים בעמודה שמעליו למספר זוגי. עכשיו אפשר לבדוק גם מלמעלה למטה. איך תשלבו את שתי הבדיקות?</p>
   <div class="box">
     <h3>דוגמה קטנה</h3>
     <div class="wheel-demo" id="parityDemo"></div>
   </div>
   <div class="box">
-    <h3>מה עושים</h3>
+    <h3>ועכשיו תורכם לאתר את התקלה</h3>
     <ol>
-      <li>לכל שורה בלוח הזיכרון (כל 9 השורות): סופרים את השחורים. זוגי? מסמנים ✓ בעיגול שליד השורה. אי זוגי? מסמנים ✗.</li>
-      <li>לכל עמודה (8 העמודות): סופרים את השחורים מלמעלה עד למטה, כולל מילת הזוגיות. מסמנים בעיגול שמתחת לעמודה.</li>
-<li>בחרו משבצת אחת שהיפוך שלה יתקן את כל הסימונים השגויים יחד. הצביעו עליה והסבירו מה יקרה אם תבחרו בשכנה שלה.</li>
+      <li>ספרו את השחורות בכל אחת מתשע השורות. סמנו בעיגול ✓ למספר זוגי או ✗ למספר אי־זוגי.</li>
+      <li>בדקו כך גם את שמונה העמודות, כולל השורה האחרונה. סמנו בעיגולים שבתחתית הלוח.</li>
+      <li>איזו משבצת אחת כדאי להפוך כדי לתקן את כל הבדיקות? מדוע השכנה שלה לא תתאים?</li>
       <li>מתקנים: אם הוא שחור, מדביקים עליו ריבוע לבן. אם הוא לבן, צובעים אותו בשחור.</li>
     </ol>
   </div>
-  <div class="check"><b>בדיקה עצמית:</b> אחרי התיקון כל השורות וכל העמודות צריכות להיות זוגיות. יצאו לכם יותר משורה אחת או יותר מעמודה אחת עם ✗? בדקו מחדש את הספירה ואת נקודות החיתוך. חזרו למשימה 1.</div>
-  <div class="tip"><b>רמז</b> מתחלקים: חצי מהקבוצה בודקת שורות, חצי בודקת עמודות. אחר כך מחליפים ובודקים אחד את השני.</div>
+  <div class="check"><b>בדקו שוב.</b> בכל שורה ובכל עמודה צריך להיות מספר זוגי של שחורות. אם נשאר ✗, בדקו את הספירה ואת החיתוך לרצועות.</div>
+  <div class="tip"><b>רמז</b> חלק מהקבוצה יבדוק שורות והשאר עמודות. אחר כך החליפו תפקידים.</div>
   <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=2"><img width="90" height="90" alt="QR להסבר מעטפה 2" src="qr-2.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 2:</b> הציגו למורה לוח מתוקן שבו כל השורות והעמודות זוגיות. מדוע דווקא המשבצת הזאת? לאחר אישור פתחו מעטפה 3.</div><div class="foot"><span>שידור שבור · מעטפה 2</span><span>3 / 6</span></div>
 </section>
 
 <!-- Page 4: task 3 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">3</span><div><p class="kicker">מעטפה 3 מתוך 5</p><h2>מבינארי לעשרוני</h2></div></div>
-  <p>הניחו את השבלונה מעל השורה. שחור אומר ״הוסיפו את המספר שמעליי״ ולבן אומר ״דלגו״. אלה ערכי הביטים בשיטה הבינארית. דלגו גם על משבצת הבדיקה הימנית, אפילו אם היא שחורה.</p>
+  <h3>איך קוראים מספר שכתוב רק באפסים ובאחדים?</h3>
+  <p>תיקנתם את השידור. האם שתי שורות עם אותו מספר אחדים מייצגות אותו מספר?</p>
+  <p>חשבו על 12 ועל 21. אותן ספרות, אבל המקום משנה את הערך. בשיטה העשרונית כל צעד שמאלה מכפיל את ערך המקום ב־10. בשיטה <b>הבינארית</b> יש רק שתי ספרות, וכל צעד שמאלה מכפיל את הערך ב־2.</p>
+  <p>מתחילים בערך 1 ליד ביט הבדיקה. מחברים רק את ערכי המידע שמעל משבצות שחורות.</p>
   <div class="box">
     <h3>דוגמה</h3>
     <div id="binDemo"></div>
   </div>
   <div class="box">
-    <h3>מה עושים</h3>
+    <h3>ועכשיו תורכם לקרוא שמונה מספרים</h3>
     <ol>
       <li>גוזרים את <b>השבלונה</b> מדף הבריסטול הראשון.</li>
-      <li>מניחים אותה בצמוד לשורה 0, מעליה ולא על הביטים, כך שכל ערך מיושר למשבצת שלו.</li>
+      <li>יישרו את השבלונה מעל שורה 0 בלי לכסות את הביטים.</li>
       <li>מחברים את המספרים שמעל המשבצות השחורות, וכותבים את התוצאה בטבלה.</li>
-      <li>עוברים לשורה הבאה. את השורה האחרונה, מילת הזוגיות, לא מחשבים.</li>
+      <li>חשבו רק את שורות 0 עד 7. דלגו על ביט הבדיקה בכל שורה ועל מילת הזוגיות כולה.</li>
     </ol>
   </div>
   <table class="work" id="binWork"></table>
-  <div class="tip"><b>רמז</b> 8 שורות זה הרבה לאדם אחד. כל אחד בקבוצה לוקח שתי שורות, ואחד אחר בודק את החיבור. מקבלים 8 מספרים בכמה דקות.</div>
+  <div class="tip"><b>רמז</b> חלקו ביניכם את השורות והחליפו חישובים לבדיקה.</div>
   <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=3"><img width="90" height="90" alt="QR להסבר מעטפה 3" src="qr-3.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 3:</b> הציגו למורה את 8 המספרים לפי סדר הכתובות. מה יקרה לסכום אם רק ביט הבדיקה ישתנה? לאחר אישור פתחו מעטפה 4.</div><div class="foot"><span>שידור שבור · מעטפה 3</span><span>4 / 6</span></div>
 </section>
 
 <!-- Page 5: task 4 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">4</span><div><p class="kicker">מעטפה 4 מתוך 5</p><h2>ממספרים לאותיות</h2></div></div>
-  <p>לכל סימן יש קוד מספרי. בטבלה שלנו יש קודי ASCII לאנגלית ולספרות וקודים מיוחדים לעברית. למשל, לצד 96 תמצאו את האות א. חפשו כך כל מספר שקיבלתם.</p>
+  <h3>קיבלנו מספרים. איפה האותיות?</h3>
+  <p>חישבתם שמונה מספרים, אבל מי ששלח את השידור רצה להעביר הודעה במילים. לשם כך המשדר והמקלט צריכים להסכים מה מייצג כל מספר. להסכמה הזאת קוראים <b>קידוד תווים</b>. גם רווח הוא תו ויש לו קוד משלו.</p>
+  <p>בטבלה שלנו הקודים לאנגלית ולספרות מבוססים על ASCII, ולעברית הוספנו קודים משלה. למשל, המשדר כותב 96 במקום א. המקלט עושה את הדרך ההפוכה. חפשו את 96 בטבלה ובדקו איזו אות תתקבל אם יגיע 97.</p>
   <div class="ascii" id="ascii"></div>
   <div class="box">
-    <h3>מה עושים</h3>
+    <h3>ועכשיו תורכם לשחזר את הסימנים</h3>
     <p>מוצאים בטבלה את 8 המספרים ממשימה 3, וכותבים מתחת לכל מספר את האות שלו, לפי הסדר (שורה 0 מימין).</p>
     <div class="answer" id="ans4"></div>
-    <p style="margin-top:7mm">יצא ג'יבריש? מצוין, ככה זה אמור להיראות. ההודעה עדיין מוצפנת.</p>
+    <p style="margin-top:7mm">אם קיבלתם רצף שקשה לקרוא, בדקו שמספרים זהים נתנו סימנים זהים. מה עוד יכול להסביר את התוצאה?</p>
   </div>
   <div class="check"><b>עצירה:</b> מראים למורה את 8 הסימנים. אם הם נכונים, המורה ייתן לכם את <b>מפתח ההצפנה</b>. כתבו אותו כאן: <span style="display:inline-block;width:20mm;height:10mm;border:.6mm solid #111;vertical-align:middle"></span></div>
   <div class="tip"><b>רמז</b> אחד קורא את המספרים בקול, השני מחפש בטבלה, השלישי כותב.</div>
@@ -146,9 +170,16 @@
 <!-- Page 6: task 5 -->
 <section class="sheet portrait">
   <div class="task-head"><span class="n">5</span><div><p class="kicker">מעטפה 5 מתוך 5</p><h2>גלגל ההצפנה</h2></div></div>
-  <p>השולח השתמש ב<b>הצפנת הזזה</b> <span class="en">(shift cipher)</span>, אחת ההצפנות העתיקות בעולם: כל סימן הוחלף בסימן שנמצא כמה מקומות אחריו. גם הרווח הוא סימן, והוא הוזז כמו כל אות. <b>המפתח</b> הוא מספר המקומות. כדי לפענח, מזיזים בחזרה.</p>
+  <h3>אם קראנו את האותיות נכון, למה ההודעה לא מובנת?</h3>
+  <p>המורה אישר את שמונת הסימנים שמצאתם. אז למה הם נשמעים כמו ג׳יבריש? עוד לפני שהמשדר הפך את האותיות למספרים, השולח החליף כל סימן בסימן אחר כדי להסתיר את המסר ממי שמאזין לשידור.</p>
+  <p>בשיטה הזאת, שנקראת <b>הצפנת הזזה</b>, מתקדמים על הגלגל אותו מספר צעדים מכל סימן. מספר הצעדים הוא <b>המפתח</b>. גם הרווח תופס מקום בגלגל, ואחריו חוזרים לאות א.</p>
+  <div class="example"><b>דוגמה עם מפתח 2</b> · בהצפנה מתקדמים שני צעדים
+    <div class="path">א ← ב ← ג</div>
+    אם קיבלנו ג, חוזרים שני צעדים ומגלים א. איזו אות מסתתרת מאחורי ד באותו מפתח?
+  </div>
+  <p>הגלגלים יחסכו לכם את הספירה בכל פעם מחדש. כשתכוונו אותם לפי המפתח שקיבלתם מהמורה, כל סימן מוצפן יעמוד מול הסימן המקורי שלו.</p>
   <div class="box">
-    <h3>מרכיבים את הגלגל</h3>
+    <h3>ועכשיו תורכם להרכיב את הגלגל</h3>
     <ol>
       <li>גוזרים את הגלגל הגדול ואת הגלגל הקטן מדפי הבריסטול 2 ו-3.</li>
       <li>מניחים את הקטן במרכז הגדול, ותוקעים את הסיכה המתפצלת דרך שתי הנקודות שבמרכז. פותחים את הרגליים מאחור.</li>
@@ -165,12 +196,17 @@
     <div class="answer" id="ans5"></div>
   </div>
 <p><b>מקרה חדש</b> שני ביטים באותה שורה התהפכו. אילו בדיקות יבחינו בכך?</p>
-  <p style="text-align:center;margin-top:6mm"><span class="stamp">השידור שוחזר</span></p>
+  <div class="tip"><b>רמז</b> בדקו שהחץ הוורוד נשאר מול המפתח גם כשעוברים לאות הבאה.</div>
   <div class="qr"><a href="https://avisalmon.github.io/escape-rooms/rooms/shidur/animation.html?step=5"><img width="90" height="90" alt="QR להסבר מעטפה 5" src="qr-5.png"></a><span>אחרי ניסיון עצמאי סרקו לרמז שקט</span></div><div class="gate"><b>סיום מעטפה 5:</b> הציגו למורה את ההודעה המפוענחת ואת ההסבר למקרה החדש.</div><div class="foot"><span>שידור שבור · מעטפה 5</span><span>6 / 6</span></div>
 </section>
 
 <script>
   const R = window.ROOM;
+  const sampleWords = [[1,0,1,1,0,0,0,1], [1,1,0,1,1,0,0,0]];
+  const sampleRow = bits => bitRow(bits, { cls: 'small' });
+  document.getElementById('serialExample').innerHTML = 'בסרט' + sampleRow(sampleWords.flat());
+  document.getElementById('memoryExample').innerHTML = 'בזיכרון' +
+    '<div>' + sampleWords.map((w,i) => '<div>כתובת ' + i + ' &nbsp; ' + sampleRow(w) + '</div>').join('') + '</div>';
   // cover tape art: the real stream, small
   document.getElementById('tapeArt').innerHTML = bitRow(R.stream.slice(0, 30), { cls: 'small' });
 
@@ -197,7 +233,7 @@
   document.getElementById('binDemo').innerHTML =
     '<div class="ltr" style="display:inline-block"><div style="display:flex;font-size:9pt;color:#666">' + vals.map((v) => '<span style="width:10mm;text-align:center">' + v + '</span>').join('') + '<span style="width:10mm;text-align:center">בדיקה</span></div>' +
     bitRow(ex, { parity: true }) + '</div>' +
-    '<p style="margin-top:2mm">השחורים יושבים מתחת ל-8, ל-4 ול-1 (את משבצת הבדיקה לא סופרים). <span class="ltr">8 + 4 + 1 = 13</span>, אז השורה הזאת היא המספר <b>13</b>.</p>';
+    '<p style="margin-top:2mm">לפי השבלונה, <span class="ltr">8 + 4 + 1 = 13</span>.</p>';
 
   // work table
   let w = '<tr><th style="width:22mm">כתובת</th><th>החישוב (אילו ערכים שחורים)</th><th style="width:28mm">המספר</th></tr>';
