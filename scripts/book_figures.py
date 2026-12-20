@@ -1100,7 +1100,7 @@ def f9_lesson():
             s += line(x - w, 30, x - w, 96, PINK, 4)
             s += t(x - w, 146 if i == 4 else 166, "המילה + מעטפה 5" if i == 4 else "הקוד + דף הסיום", 12, weight=800, fill=PINK)
         x -= w
-    s += t(660, 146, "▲ הסבר קצר לכל הכיתה", 11.5, anchor="end", fill=BLUE)
+    s += t(660, 146, "▲ רעיון לשיחת הסיכום", 11.5, anchor="end", fill=BLUE)
     return svg(W, 178, s, "מהלך השיעור")
 
 
