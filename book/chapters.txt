@@ -1,4 +1,5 @@
 # 00-intro.md  (waits for its direction discussion)
 01-shidur.md
+02-sfina.md
 09-sargel.md
 12-chashuch.md
