@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הנפה · סרטוני הדרכה</title>
+<style>
+body{font:18px system-ui;text-align:center;background:#f6f2ea;margin:1rem}
+h1{font-size:1.35rem}
+video{display:block;width:min(100%,52vh,720px);margin:auto;border:3px solid;box-sizing:border-box;box-shadow:5px 5px #ff48b0;background:white}
+a{display:inline-block;padding:.75rem;color:#064c79}
+nav a{background:#ffe800;border:2px solid #111;margin:.2rem;color:#111}
+</style>
+<h1>הנפה</h1>
+<video controls playsinline muted preload="metadata" aria-label="הדגמה ללא קול עם כתוביות בעברית"></video>
+<p>לחצו להפעלה. אפשר לעצור בכל שלב ולנסות על הדף.</p>
+<a id="direct">פתיחת הסרטון ישירות <span class="en">(MP4)</span></a>
+<nav aria-label="בחירת מעטפה" hidden></nav>
+<script>
+const titles = ['המלבן הכפול', 'תשעת החוקרים', 'חותמות הריבוע', 'ארבע יריעות לשליח', 'המגילה האבודה'];
+const step = new URLSearchParams(location.search).get('step');
+if (/^[1-5]$/.test(step)) {
+  document.title = document.querySelector('h1').textContent = 'מעטפה ' + step + ' · ' + titles[step-1];
+  document.querySelector('video').src = document.querySelector('#direct').href = 'step-' + step + '.mp4';
+} else {
+  document.querySelectorAll('video,p,#direct').forEach(el => el.remove());
+  const nav = document.querySelector('nav');
+  nav.hidden = false;
+  titles.forEach((title,i) => {
+    const a = document.createElement('a');
+    a.href = '?step=' + (i+1);
+    a.textContent = (i+1) + ' · ' + title;
+    nav.append(a);
+  });
+}
+</script>
+</html>

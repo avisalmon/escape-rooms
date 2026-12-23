@@ -100,6 +100,10 @@ p.print-sources { display: none; }
   div.try, div.say, h2.adv { border-color: black; }
   blockquote, div.sum { background: #eee; }
   div.try, pre { background: white; color: black; }
+  #ch-05-nafa .adv ~ figure { margin: .55rem 0; padding: .35rem; }
+  #ch-05-nafa .adv ~ p { line-height: 1.5; }
+  #ch-05-nafa pre { break-inside: avoid; font-size: .78em; }
+  #ch-05-nafa td, #ch-05-nafa th { padding: .18rem .32rem; }
   figure svg { filter: grayscale(1); }
   figure svg text[fill="#0078bf"], figure svg text[fill="#ff48b0"] { fill: #222; }
   .toolbar { display: none; }

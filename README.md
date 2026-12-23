@@ -40,3 +40,9 @@ python scripts/check_pilots.py
 ```
 
 אפשר להעביר `--print-only` ל־sfina.py אם הסרטונים קיימים ולא השתנו חומרי ההדגמה. לבדיקה ללא כתיבה של ערכת חדר 2 בלבד הריצו `python -c "from scripts.sfina import verify; verify()"`.
+
+## חדר 5 · הנפה
+
+`python scripts/nafa.py` מפיק את הערכה, המצגת, הסרטונים, איורי הפרק ואת הספר ומריץ את בדיקות החדר. השתמשו בתלויות של חדר 2. מחולל הנפה נעזר בפונקציות ציור מ־sfina.py ובתבנית הצפייה של סרגל החישוב. מקור הפרק ב־book/05-nafa.md. הדגל `--print-only` מדלג על קידוד סרטונים שכבר קיימים. `python scripts/nafa.py --check` בודק את הקבצים הקיימים ללא בנייה. אם שונו דפי הפעילות או דוגמאות הסרטונים יש לבצע הפקה מלאה.
+
+[החלטות וחומרי הכנה](docs/rooms/nafa.md) · [דף המורה](https://avisalmon.github.io/escape-rooms/rooms/nafa/)

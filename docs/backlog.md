@@ -8,7 +8,7 @@ student pages, bristol sheets, and the PDFs.
 |---|------|-------|-----------------|
 | 3 | המכונה של הסרט | Turing machine, algorithm, state | long paper tape, paper clip as the head, each student is a state card |
 | 4 | אניגמה מנייר | rotor cipher, frequency analysis (sequel to שידור שבור) | three wheels on one split pin, first wheel steps every letter |
-| 5 | הנפה | primes, multiples, divisors | punched bristol overlays for 2, 3, 5, 7 over a 100-letter board |
+| 5 | הנפה | built, primes and divisor pairs | nine transparent sheets plus nine spares, folded multiplication table. See docs/rooms/nafa.md |
 | 6 | הדוור האבוד | graphs, shortest path, Euler path | bristol map, string and pins, string length limits the route |
 | 7 | הקוד הגנטי | DNA, codons, encoding | three-ring codon wheel on a split pin, strip cut into triplets |
 | 8 | הקרן השבורה | refraction, discovering Snell's law | protractor sheets, bristol sine ruler, refractive index names the material |

@@ -1,0 +1,32 @@
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{margin:0;background:#555;color:#111;font:11.5pt/1.44 Arial,sans-serif}
+section{width:210mm;height:297mm;margin:10mm auto;background:white;padding:12mm 15mm 18mm;position:relative;break-after:page}
+section:last-child{break-after:auto}
+header,footer,.legend{display:flex;justify-content:space-between;align-items:center}
+header{border-bottom:1.2mm solid;padding-bottom:2mm;font-weight:bold}
+header b{background:#ffe800;padding:1mm 3mm}
+footer{position:absolute;bottom:7mm;right:15mm;left:15mm;border-top:.3mm solid;padding-top:1mm;font-size:9pt}
+h1{font-size:24pt;margin:3mm 0;line-height:1.1}
+h2{font-size:15pt;margin:3mm 0 1mm;color:#005688}
+p,ol{margin:2.5mm 0}ol{padding-right:6mm}li{margin-bottom:1mm}
+svg{display:block;width:100%}.assembly,.legend{display:flex;direction:ltr}
+.assembly svg,.legend span{width:25%;text-align:center}
+.legend{font-size:10pt}.legend span{direction:rtl}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:3mm 0}
+th,td{text-align:center;border:.45mm solid;height:9mm;font-size:11pt}
+th{background:#111;color:white;direction:rtl;font-size:10pt}
+tr:nth-child(even) td{background:#f4f4f4}
+.log tr:nth-child(even) td{border-bottom:1mm solid}
+.box,.check,.hint,blockquote{border:.65mm solid;padding:2mm 3mm;margin:3mm 0}
+blockquote,.hint{background:#ffe800}blockquote{font-weight:bold;font-size:14pt}
+.check{background:#dff0ff}.fields{text-align:center;font-size:15pt;font-weight:bold}
+.gate{display:flex;gap:4mm;align-items:center;border-top:1mm solid;padding-top:1mm;font-size:10.5pt}
+.gate img{display:block;width:25mm;height:25mm}.panel{margin:2mm 0}
+@media print{body{background:white}section{margin:0}}
+figure{margin:3mm auto}figure svg{max-height:58mm}
+.board{position:absolute;top:56mm;left:15mm;width:180mm}
+.under{position:absolute;top:240mm;right:15mm;left:15mm}
+table.small td,table.small th{font-size:10pt;height:8mm}
+em{font-style:normal;background:#ffe800;font-weight:bold}
+h1{font-size:22pt}
