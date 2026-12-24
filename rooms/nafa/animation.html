@@ -16,7 +16,7 @@ nav a{background:#ffe800;border:2px solid #111;margin:.2rem;color:#111}
 <a id="direct">פתיחת הסרטון ישירות <span class="en">(MP4)</span></a>
 <nav aria-label="בחירת מעטפה" hidden></nav>
 <script>
-const titles = ['המלבן הכפול', 'תשעת החוקרים', 'חותמות הריבוע', 'ארבע יריעות לשליח', 'המגילה האבודה'];
+const titles = ['המלבן הכפול', 'תשעת החוקרים', 'ארבע יריעות לשליח', 'חותמות הריבוע', 'המגילה האבודה'];
 const step = new URLSearchParams(location.search).get('step');
 if (/^[1-5]$/.test(step)) {
   document.title = document.querySelector('h1').textContent = 'מעטפה ' + step + ' · ' + titles[step-1];

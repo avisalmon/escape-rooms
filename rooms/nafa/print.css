@@ -30,3 +30,4 @@ figure{margin:3mm auto}figure svg{max-height:58mm}
 table.small td,table.small th{font-size:10pt;height:8mm}
 em{font-style:normal;background:#ffe800;font-weight:bold}
 h1{font-size:22pt}
+.seals th:nth-child(2){width:60%}.seals td{height:10mm}
